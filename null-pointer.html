@@ -262,6 +262,18 @@
   #stack .frame{color:var(--muted);}
   #stack .crash{color:var(--err);font-weight:700;white-space:pre-wrap;}
 
+  /* ---------- receipts ---------- */
+  details.receipts{border-top:1px solid var(--blue-dim);border-bottom:1px solid var(--blue-dim);margin:0 0 50px;}
+  details.receipts summary{cursor:pointer;list-style:none;padding:18px 2px;
+    font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+  details.receipts summary::-webkit-details-marker{display:none;}
+  details.receipts summary::after{content:" +";color:var(--blue);}
+  details.receipts[open] summary::after{content:" \2212";color:var(--blue);}
+  details.receipts ul{list-style:none;padding:0 0 16px;}
+  details.receipts li{padding:11px 0;border-bottom:1px dashed var(--blue-dim);font-size:14px;color:var(--muted);max-width:66ch;}
+  details.receipts li:last-child{border-bottom:none;}
+  details.receipts li b, details.receipts li i{color:#ecffef;}
+
   footer{
     border-top:1px solid var(--blue-dim);
     padding:30px 0 60px;
@@ -449,6 +461,17 @@
     </section>
 
   </div>
+
+  <details class="receipts">
+    <summary>Receipts</summary>
+    <ul>
+      <li><b>The simulation argument.</b> Nick Bostrom, “Are You Living in a Computer Simulation?” <i>Philosophical Quarterly</i> 53, no. 211 (2003): 243–255. It argues that at least one of three things is true, the last being that we are almost certainly living in a simulation.</li>
+      <li><b>“One in billions.”</b> Elon Musk at Recode’s Code Conference, June 2016, putting the odds that we live in base reality at one in billions.</li>
+      <li><b>Turtles all the way down.</b> The old infinite-regress joke about what holds up the world; Stephen Hawking opens <i>A Brief History of Time</i> (1988) with it.</li>
+      <li><b>The null reference.</b> Tony Hoare added null references to ALGOL W in 1965 and later called them his “billion-dollar mistake” (QCon London, 2009).</li>
+      <li><b>Computation is thermodynamic.</b> Rolf Landauer, “Irreversibility and Heat Generation in the Computing Process,” <i>IBM Journal of Research and Development</i> 5, no. 3 (1961): 183–191. Erasing information has a minimum heat cost.</li>
+    </ul>
+  </details>
 
 </div>
 
