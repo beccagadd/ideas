@@ -91,9 +91,10 @@
   /* ---------- node map ---------- */
   .mapbox{padding:26px 0 8px;}
   .mapbox .hint{
-    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    font-size:14px;letter-spacing:.16em;text-transform:uppercase;
     color:var(--muted);margin-bottom:10px;
   }
+  @media (max-width:440px){ .mapbox .hint{letter-spacing:.07em;} }
   .hint b{color:var(--blue);}
   svg.map{width:100%;height:auto;display:block;}
   .edge{
@@ -130,7 +131,7 @@
   .node:focus{outline:none;}
   .node:focus circle{stroke-width:1.1;}
   #progress{
-    font-size:12px;letter-spacing:.14em;color:var(--muted);
+    font-size:14px;letter-spacing:.14em;color:var(--muted);
     text-transform:uppercase;margin:6px 0 0;
   }
   #progress b{color:var(--blue);}
@@ -371,7 +372,7 @@
 <div class="wrap">
 
   <div class="mapbox">
-    <div class="hint">&gt; dereference all six nodes_</div>
+    <div class="hint">&gt; select a node to dereference it_</div>
     <svg class="map" viewBox="0 0 100 62" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Argument node map">
       <defs>
         <pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse">
