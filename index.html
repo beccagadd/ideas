@@ -385,6 +385,26 @@
 </script>
 <script data-goatcounter="https://beccagadd.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+  // second GoatCounter site (rebeccagadd): count.js only reports to the first data-goatcounter tag,
+  // so mirror the same pageview to the second site once it has loaded.
+  (function(){
+    var sent=false, tries=0;
+    function send(){
+      if(sent) return true;
+      if(!window.goatcounter || !window.goatcounter.url) return false;
+      if('visibilityState' in document && document.visibilityState!=='visible') return false;
+      var u=window.goatcounter.url();
+      sent=true;
+      if(!u) return true;
+      u=u.replace('//beccagadd.goatcounter.com/','//rebeccagadd.goatcounter.com/');
+      try{ if(navigator.sendBeacon){ navigator.sendBeacon(u); } else { new Image().src=u; } }catch(e){}
+      return true;
+    }
+    var t=setInterval(function(){ if(send() || ++tries>600) clearInterval(t); },100);
+    document.addEventListener('visibilitychange', send);
+  })();
+</script>
 
 <div class="gm" id="gm" role="dialog" aria-modal="true" aria-labelledby="gm-title">
   <div class="gm-card">
