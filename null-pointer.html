@@ -237,14 +237,19 @@
     animation:tpop .3s ease;transition:opacity .6s ease;}
   .tclone.fade{opacity:0;}
   @keyframes tpop{from{opacity:0;}to{opacity:.95;}}
-  #tvirus-warn{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:95;
-    background:#030a06;border:1px solid var(--err);color:var(--err);
-    font-family:var(--mono);font-size:13px;letter-spacing:.06em;
-    padding:10px 16px;border-radius:6px;white-space:nowrap;
-    box-shadow:0 0 20px rgba(255,92,85,.25);transition:opacity .6s ease;}
+  #tvirus-warn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:95;
+    background:#030a06;border:2px solid var(--err);color:var(--err);
+    font-family:var(--mono);font-size:clamp(17px,4.2vw,26px);font-weight:700;letter-spacing:.06em;
+    text-align:center;line-height:1.35;width:max-content;max-width:min(88vw,640px);box-sizing:border-box;
+    padding:20px 28px;border-radius:8px;
+    box-shadow:0 0 0 4px rgba(255,92,85,.15),0 0 48px rgba(255,92,85,.55);
+    text-shadow:0 0 10px rgba(255,92,85,.6);
+    animation:warnpulse 1s ease-in-out infinite;transition:opacity .6s ease;}
+  @keyframes warnpulse{50%{box-shadow:0 0 0 6px rgba(255,92,85,.25),0 0 72px rgba(255,92,85,.8);}}
   #tvirus-warn.fade{opacity:0;}
   @media (prefers-reduced-motion: reduce){
     .tclone{animation:none;}
+    #tvirus-warn{animation:none;}
   }
   @keyframes surface{
     from{opacity:0;transform:translate(-50%,-40%);}
@@ -523,7 +528,7 @@
       if(running) return; running=true;
       const warn=document.createElement('div');
       warn.id='tvirus-warn';
-      warn.textContent='WARNING: turtle.exe is replicating';
+      warn.textContent='⚠ WARNING: turtle.exe is replicating';
       document.body.appendChild(warn);
       const N=48, clones=[];
       for(let i=0;i<N;i++){
@@ -541,7 +546,7 @@
           clones.push(c);
         }, i*55);
       }
-      setTimeout(()=>{ warn.textContent='RecursionError: turtles all the way down.'; }, N*55+250);
+      setTimeout(()=>{ warn.textContent='⚠ RecursionError: turtles all the way down.'; }, N*55+250);
       setTimeout(()=>{
         clones.forEach(c=>c.classList.add('fade'));
         warn.classList.add('fade');
