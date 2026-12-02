@@ -44,6 +44,8 @@
   .arrival .car{position:relative;width:100%;max-width:480px;margin:0 auto;transform:translateX(130%);}
   .arrival.go .car{animation:pullin 2.4s cubic-bezier(.15,.7,.25,1) forwards;}
   @keyframes pullin{from{transform:translateX(130%)}to{transform:translateX(0)}}
+  .arrival.go.leave .car{animation:pullout 2.4s cubic-bezier(.55,0,.9,.45) forwards;}
+  @keyframes pullout{from{transform:translateX(0)}to{transform:translateX(-140%)}}
   .arrival .car img{display:block;width:100%;height:auto;}
   .arrival .car svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
   .arrival .rail{height:4px;background:var(--ink);border-radius:2px;margin-top:-1px;}
@@ -56,11 +58,15 @@
   .arrival .count{font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
   .arrival .count b{color:var(--line);}
   .arrival .count.full{color:var(--ink);}
+  .arrival .count.next{color:var(--ink);display:flex;align-items:center;gap:9px;}
+  .arrival .count .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#0f7a4d;animation:pulse 1.4s ease-in-out infinite;}
+  .arrival .count.next b{color:#0f7a4d;}
+  @keyframes pulse{50%{opacity:.25}}
   .arrival .again{font:inherit;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:none;
-    border:2px solid var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;opacity:0;transition:opacity .4s ease;}
+    border:2px solid var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;opacity:0;transition:opacity .4s ease;white-space:nowrap;}
   .arrival .again.show{opacity:1;}
   @media (prefers-reduced-motion: reduce){
-    .arrival .car,.arrival.go .car{animation:none;transform:none;}
+    .arrival .car,.arrival.go .car,.arrival.go.leave .car{animation:none;transform:none;}
     .arrival .pax{transition:none;} .arrival .door{transition:none;}
   }
   /* ---------- header ---------- */
@@ -657,9 +663,9 @@
     const later = (fn, ms) => timers.push(setTimeout(fn, calm ? 0 : ms));
     function reset(){
       timers.forEach(clearTimeout); timers = [];
-      box.classList.remove('go'); void car.offsetWidth;
+      box.classList.remove('go','leave'); void car.offsetWidth;
       people.forEach(p => p.classList.remove('in')); drs.forEach(d => d.classList.remove('open'));
-      count.classList.remove('full'); count.innerHTML = '<b>10</b> empty seats'; again.classList.remove('show');
+      count.classList.remove('full','next'); count.innerHTML = '<b>10</b> empty seats'; again.classList.remove('show');
     }
     function run(){
       reset();
@@ -672,7 +678,9 @@
         if(!left){ count.classList.add('full'); }
       }, 3100 + i * 260));
       later(() => drs.forEach(d => d.classList.remove('open')), 3100 + people.length * 260 + 400);
-      later(() => again.classList.add('show'), 3100 + people.length * 260 + 900);
+      later(() => box.classList.add('leave'), 3100 + people.length * 260 + 1300);
+      later(() => { count.classList.remove('full'); count.classList.add('next'); count.innerHTML = '<span class="dot"></span><span style="white-space:nowrap">Next train: <b>4 min</b></span>'; }, 3100 + people.length * 260 + 3700);
+      later(() => again.classList.add('show'), 3100 + people.length * 260 + 4300);
     }
     again.addEventListener('click', run);
     if('IntersectionObserver' in window){
