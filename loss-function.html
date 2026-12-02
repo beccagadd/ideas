@@ -733,7 +733,7 @@ html.is-sheet-open { overflow: hidden; }
     for (var i = 0; i < N; i++) {
       if (fill[i] >= 1) { n++; } else if (nx < 0) { nx = i; }
     }
-    prog.innerHTML = '<b>' + n + '/' + N + '</b> cells filled' + (n === N ? '. The comb holds.' : '');
+    prog.innerHTML = '<b>' + n + '/' + N + '</b> cells filled' + (n === N ? '. The honeycomb holds.' : '');
     prog.classList.toggle('is-done', n === N);
     cells.forEach(function (c, j) {
       c.el.setAttribute('aria-label', 'Step ' + steps[j].num + ': ' + steps[j].title + (fill[j] >= 1 ? ', read' : ''));
