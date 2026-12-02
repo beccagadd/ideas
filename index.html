@@ -313,6 +313,7 @@
   <div class="wrap">
     <p class="sig">This index will grow at the speed of conviction. <span class="heart">♥</span></p>
     <p>It either changes how you see it or it doesn't. That's the whole business model, which is to say there isn't one.</p>
+    <p style="margin-top:18px;"><a href="author.html" style="color:var(--pink);font-weight:700;text-decoration:none;">Who's arguing? &rarr;</a></p>
     <p style="margin-top:18px;font-size:13px;"><a href="https://www.puzzmo.com/game/bongo" style="color:var(--pink);text-decoration:none;">Bongo time</a></p>
   </div>
 </footer>
@@ -417,16 +418,18 @@
 (function(){
   var SLUGS=['loss-function','null-pointer','empty-seats','shuffle-off'];
   var gm=document.getElementById('gm');
+  /* a refresh of the home page starts the collection over */
+  try{ var nav=performance.getEntriesByType('navigation')[0]; if(nav&&nav.type==='reload'){ sessionStorage.removeItem('arguments-seen'); sessionStorage.removeItem('arguments-grandmaster'); } }catch(e){}
   function run(){
-  var seen=[]; try{seen=JSON.parse(localStorage.getItem('arguments-seen')||'[]');}catch(e){}
+  var seen=[]; try{seen=JSON.parse(sessionStorage.getItem('arguments-seen')||'[]');}catch(e){}
   document.querySelectorAll('a.entry').forEach(function(a){
     var slug=(a.getAttribute('href')||'').replace('.html','');
     if(seen.indexOf(slug)>-1){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.classList.add('seen'); }); }); }
   });
   document.querySelectorAll('.gm-berries span').forEach(function(s){ s.style.backgroundImage=getComputedStyle(document.querySelector('.estatus'),'::after').backgroundImage; });
   var all=SLUGS.every(function(s){ return seen.indexOf(s)>-1; }), done=false;
-  try{ done=localStorage.getItem('arguments-grandmaster')==='1'; }catch(e){}
-  if(all && !done){ setTimeout(function(){ gm.classList.add('open'); try{localStorage.setItem('arguments-grandmaster','1');}catch(e){} },900); }
+  try{ done=sessionStorage.getItem('arguments-grandmaster')==='1'; }catch(e){}
+  if(all && !done){ setTimeout(function(){ gm.classList.add('open'); try{sessionStorage.setItem('arguments-grandmaster','1');}catch(e){} },900); }
   }
   function close(){ gm.classList.remove('open'); }
   gm.addEventListener('click',close);

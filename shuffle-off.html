@@ -565,6 +565,6 @@
     document.addEventListener('visibilitychange', send);
   })();
 </script>
-<script>try{var k='arguments-seen',a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf('shuffle-off')<0){a.push('shuffle-off');localStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
+<script>try{var k='arguments-seen',a=JSON.parse(sessionStorage.getItem(k)||'[]');if(a.indexOf('shuffle-off')<0){a.push('shuffle-off');sessionStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
 </body>
 </html>

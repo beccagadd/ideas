@@ -729,6 +729,6 @@
     document.addEventListener('visibilitychange', send);
   })();
 </script>
-<script>try{var k='arguments-seen',a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf('null-pointer')<0){a.push('null-pointer');localStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
+<script>try{var k='arguments-seen',a=JSON.parse(sessionStorage.getItem(k)||'[]');if(a.indexOf('null-pointer')<0){a.push('null-pointer');sessionStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
 </body>
 </html>

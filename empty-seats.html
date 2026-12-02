@@ -709,6 +709,6 @@
     } else { run(); }
   })();
 </script>
-<script>try{var k='arguments-seen',a=JSON.parse(localStorage.getItem(k)||'[]');if(a.indexOf('empty-seats')<0){a.push('empty-seats');localStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
+<script>try{var k='arguments-seen',a=JSON.parse(sessionStorage.getItem(k)||'[]');if(a.indexOf('empty-seats')<0){a.push('empty-seats');sessionStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
 </body>
 </html>
