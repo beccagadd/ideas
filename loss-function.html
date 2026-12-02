@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss Function — an argument, not a product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: a narrow reading column with instrument panels set into it on graph paper */
+  --paper: #F2F5F0;
+  --surface: #FBFCFA;
+  --ink: #1A2420;
+  --muted: #5C6962;
+  --line: #C8D1C9;
+  --accent: #0C7460;
+  --warn: #A4532A;
+  --honey: #E0A03A;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0F1512;
+    --surface: #171F1A;
+    --ink: #E1E8E3;
+    --muted: #8D9A92;
+    --line: #29342D;
+    --accent: #52C4A8;
+    --warn: #E19870;
+    --honey: #F2BC5A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0F1512;
+  --surface: #171F1A;
+  --ink: #E1E8E3;
+  --muted: #8D9A92;
+  --line: #29342D;
+  --accent: #52C4A8;
+  --warn: #E19870;
+  --honey: #F2BC5A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.09rem;
+  line-height: 1.6;
+}
+main {
+  max-width: 41rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+p { margin: 0; }
+.prose { display: flex; flex-direction: column; gap: 0.95rem; }
+.mono, .eyebrow, .step, .label, .readout {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.eyebrow { color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 1.1rem; }
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 11vw, 3.9rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.dek { font-size: 1.2rem; color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 1.05rem; }
+.sec-head { display: flex; align-items: baseline; gap: 0.7rem; border-top: 1px solid var(--ink); padding-top: 0.7rem; }
+.step { color: var(--accent); flex: none; }
+h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.pull { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; }
+
+/* instrument panel */
+.panel {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: -1px -1px;
+  border: 1px solid var(--ink);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.panel > * { background: var(--surface); }
+.label { color: var(--muted); padding: 0.1rem 0.3rem; align-self: flex-start; }
+.row { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.1rem; }
+.btn {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 0.55rem 0.7rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.dial .btn[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); color: var(--surface); }
+.dial .btn.is-true[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dial[hidden] { display: none; }
+.msg {
+  border-left: 4px solid var(--ink);
+  padding: 0.6rem 0.8rem;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+.msg .from { display: block; color: var(--muted); margin-bottom: 0.25rem; }
+.decision .means { font-size: 1.08rem; line-height: 1.4; min-height: 2.8em; }
+.decision { border-top: 1px solid var(--ink); padding: 0.7rem 0.3rem 0.2rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.decision .readout { color: var(--muted); }
+.decision .what { font-weight: 600; }
+.hint { font-size: 0.9rem; color: var(--muted); padding: 0 0.3rem 0.2rem; }
+
+figure { margin: 0; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart .axis { stroke: var(--ink); stroke-width: 1; fill: none; }
+.chart .l-true { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.chart .l-report { stroke: var(--warn); stroke-width: 2; fill: none; stroke-dasharray: 5 4; }
+.chart .l-gap { stroke: var(--warn); stroke-width: 2.5; fill: none; }
+.chart text { font-family: var(--mono); font-size: 9.5px; fill: var(--ink); }
+.chart .t-muted { fill: var(--muted); }
+.chart .t-accent { fill: var(--accent); }
+.chart .t-warn { fill: var(--warn); }
+figcaption { font-size: 0.9rem; color: var(--muted); padding: 0.4rem 0.3rem 0; }
+
+.close { border-top: 1px solid var(--ink); padding-top: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+/* receipts and footer, same as the other argument pages */
+details.receipts { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+details.receipts summary {
+  cursor: pointer; list-style: none; padding: 1rem 0.1rem;
+  font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+}
+details.receipts summary::-webkit-details-marker { display: none; }
+details.receipts summary::after { content: " +"; color: var(--accent); }
+details.receipts[open] summary::after { content: " \2212"; color: var(--accent); }
+details.receipts summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+details.receipts ul { list-style: none; margin: 0; padding: 0 0 1rem; }
+details.receipts li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; color: var(--muted); }
+details.receipts li:last-child { border-bottom: none; }
+details.receipts li b, details.receipts li i { color: var(--ink); }
+details.receipts li b { font-weight: 600; }
+footer p { font-size: 0.95rem; color: var(--muted); }
+footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+footer a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* the cursor is a honeybee; it tips forward over anything you can tap */
+html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CclipPath id='b'%3E%3Cellipse cx='18' cy='19' rx='9.5' ry='7'/%3E%3C/clipPath%3E%3C/defs%3E%3Cellipse cx='15' cy='8.5' rx='4.2' ry='6.2' transform='rotate(-25 15 8.5)' fill='%23fff' fill-opacity='.85' stroke='%231A2420' stroke-width='1.3'/%3E%3Cellipse cx='21.5' cy='9' rx='3.6' ry='5.4' transform='rotate(20 21.5 9)' fill='%23fff' fill-opacity='.85' stroke='%231A2420' stroke-width='1.3'/%3E%3Cellipse cx='18' cy='19' rx='9.5' ry='7' fill='%23F2BC5A'/%3E%3Cg clip-path='url(%23b)' fill='%231A2420'%3E%3Crect x='15' y='10' width='3' height='18'/%3E%3Crect x='21.2' y='10' width='3' height='18'/%3E%3C/g%3E%3Cellipse cx='18' cy='19' rx='9.5' ry='7' fill='none' stroke='%231A2420' stroke-width='1.4'/%3E%3Cpath d='M27.3 19 L31 19.8 L27.2 21.2 Z' fill='%231A2420'/%3E%3Ccircle cx='7.2' cy='18.6' r='4.4' fill='%231A2420'/%3E%3Ccircle cx='5.6' cy='17.4' r='1.1' fill='%23fff'/%3E%3Cpath d='M5.5 14.6 Q3.6 10.8 1.6 10.4 M7.6 14.4 Q7.4 10.6 5.8 9.4' fill='none' stroke='%231A2420' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") 3 18, auto; }
+a, button, summary, [role="button"], .hive .cell, .btn { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-25 16 18)'%3E%3Cdefs%3E%3CclipPath id='b'%3E%3Cellipse cx='18' cy='19' rx='9.5' ry='7'/%3E%3C/clipPath%3E%3C/defs%3E%3Cellipse cx='15' cy='8.5' rx='4.2' ry='6.2' transform='rotate(-25 15 8.5)' fill='%23fff' fill-opacity='.85' stroke='%231A2420' stroke-width='1.3'/%3E%3Cellipse cx='21.5' cy='9' rx='3.6' ry='5.4' transform='rotate(20 21.5 9)' fill='%23fff' fill-opacity='.85' stroke='%231A2420' stroke-width='1.3'/%3E%3Cellipse cx='18' cy='19' rx='9.5' ry='7' fill='%23F2BC5A'/%3E%3Cg clip-path='url(%23b)' fill='%231A2420'%3E%3Crect x='15' y='10' width='3' height='18'/%3E%3Crect x='21.2' y='10' width='3' height='18'/%3E%3C/g%3E%3Cellipse cx='18' cy='19' rx='9.5' ry='7' fill='none' stroke='%231A2420' stroke-width='1.4'/%3E%3Cpath d='M27.3 19 L31 19.8 L27.2 21.2 Z' fill='%231A2420'/%3E%3Ccircle cx='7.2' cy='18.6' r='4.4' fill='%231A2420'/%3E%3Ccircle cx='5.6' cy='17.4' r='1.1' fill='%23fff'/%3E%3Cpath d='M5.5 14.6 Q3.6 10.8 1.6 10.4 M7.6 14.4 Q7.4 10.6 5.8 9.4' fill='none' stroke='%231A2420' stroke-width='1.1' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 3 14, pointer !important; }
+
+/* the comb: every step is a cell that opens into its argument and fills with honey as you read it */
+html { scrollbar-gutter: stable; }
+html.is-sheet-open { overflow: hidden; }
+
+.hive { display: flex; flex-direction: column; gap: 0.7rem; }
+.hive-hint, .hive-progress { color: var(--muted); text-align: center; }
+.hive-progress b { color: var(--accent); font-weight: 500; }
+.hive-progress.is-done { color: var(--accent); }
+.hive-map { margin: 0 -1.25rem; }
+.hive-map svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+@media (min-width: 36rem) { .hive-map { width: 100%; max-width: 34rem; margin: 0 auto; } }
+.hive .lattice polygon { fill: none; stroke: var(--line); stroke-width: 1; stroke-linejoin: round; }
+.hive .cell { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hive .cell:focus { outline: none; }
+.hive .bg { fill: var(--surface); transition: fill 0.15s ease; }
+@media (hover: hover) { .hive .cell:hover .bg { fill: color-mix(in srgb, var(--honey) 16%, var(--surface)); } }
+.hive .honey { fill: var(--honey); }
+.hive .meniscus { fill: #F3D9A6; fill: color-mix(in srgb, var(--honey) 45%, #fff); }
+.hive .wall { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; pointer-events: none; }
+.hive text { text-anchor: middle; pointer-events: none; }
+.hive .num { font-family: var(--mono); font-size: 5.6px; letter-spacing: 0.08em; fill: var(--accent); }
+.hive .ttl { font-family: var(--display); font-weight: 600; font-size: 7px; fill: var(--ink); }
+.hive .on-honey .num, .hive .on-honey .ttl { fill: #1A2420; }
+.hive .pop, .hive .wall { transform-box: fill-box; transform-origin: center; }
+.hive .cell.plop .pop, .hive .wall.plop { animation: cellplop 0.5s ease; }
+@keyframes cellplop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.hive .cap { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+.hive .cell.capped .cap { opacity: 1; transform: scale(1); }
+.hive .wax { fill: #fff; opacity: 0.22; }
+.hive .wax-ring { fill: none; stroke: #fff; stroke-opacity: 0.75; stroke-width: 1.2; }
+.bee { position: fixed; left: 0; top: 0; z-index: 60; will-change: transform; }
+.bee img { display: block; width: 100%; height: auto; animation: buzz 0.12s ease-in-out infinite alternate; }
+@keyframes buzz { to { transform: translateY(-1.5px); } }
+.hive .ring, .hive .focus-ring { fill: none; stroke: var(--accent); stroke-linejoin: round; pointer-events: none; }
+.hive .ring { stroke-width: 2.6; opacity: 0; }
+.hive .ring.is-on { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.hive .focus-ring { stroke-width: 3; display: none; }
+.hive .focus-ring.is-on { display: inline; }
+
+/* the open cell: a full-screen sheet that grows out of the hexagon you tapped */
+.sheet {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+  transition: clip-path 0.55s cubic-bezier(0.22, 0.8, 0.25, 1), -webkit-clip-path 0.55s cubic-bezier(0.22, 0.8, 0.25, 1), background-color 0.4s ease;
+}
+.sheet[hidden] { display: none; }
+.sheet.is-blooming { background: color-mix(in srgb, var(--honey) 60%, var(--paper)); }
+.sheet.is-folding {
+  background: color-mix(in srgb, var(--honey) 60%, var(--paper));
+  opacity: 0;
+  transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1), -webkit-clip-path 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, opacity 0.22s ease 0.3s;
+}
+.sheet-bar, .sheet-body { transition: opacity 0.3s ease 0.15s; }
+.sheet.is-blooming .sheet-bar, .sheet.is-blooming .sheet-body,
+.sheet.is-folding .sheet-bar, .sheet.is-folding .sheet-body { opacity: 0; transition-duration: 0.18s; transition-delay: 0s; }
+.sheet-bar {
+  flex: none; position: relative;
+  display: flex; justify-content: center; align-items: center;
+  min-height: 46px; padding: 0 52px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-x {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 50px;
+  border: 0; background: none; color: var(--ink); cursor: pointer;
+  font: 300 1.9rem/1 var(--body);
+}
+.sheet-x:focus-visible { outline: 3px solid var(--accent); outline-offset: -8px; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.sheet-inner {
+  max-width: 41rem; margin: 0 auto;
+  padding: 1.75rem 1.25rem calc(3rem + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 2.25rem;
+}
+.sheet section { display: none; }
+.sheet section.is-open { display: flex; }
+.sheet .sec-head { border-top: 0; padding-top: 0; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+.sheet h2 { font-size: clamp(2rem, 9vw, 2.7rem); line-height: 1.02; }
+.sheet h2:focus { outline: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .sheet section.is-open { animation: rise 0.35s ease; } }
+
+/* the little comb in the sheet's top bar: your place in the argument */
+.minicomb { display: flex; gap: 1px; }
+.minicomb button {
+  display: block; padding: 6px 0; border: 0; background: none; line-height: 0;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.minicomb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.minicomb svg { width: 19px; height: 22px; overflow: visible; }
+.minicomb .wall { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.minicomb button[aria-current="step"] .wall { stroke: var(--accent); stroke-width: 2.4; }
+.minicomb .honey {
+  fill: var(--honey);
+  transform-box: fill-box;
+  transform: translateY(calc((1 - var(--fill, 0)) * 100%));
+  transition: transform 0.35s ease;
+}
+.minicomb button.is-full svg { animation: plop 0.45s ease; }
+@keyframes plop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+
+/* next cell */
+.sheet-next {
+  display: flex; align-items: center; gap: 0.85rem;
+  width: 100%; padding: 0.85rem 1rem; margin-top: 0.5rem;
+  font: inherit; text-align: left; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--ink); border-radius: 0; cursor: pointer;
+}
+@media (hover: hover) { .sheet-next:hover { background: color-mix(in srgb, var(--honey) 14%, var(--surface)); } }
+.sheet-next:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sheet-next svg { flex: none; width: 30px; height: 35px; }
+.nx-hex { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.nx-hex.is-honey { fill: var(--honey); }
+.nx-num { font-family: var(--mono); font-size: 8.5px; text-anchor: middle; fill: var(--accent); }
+.sheet-next .nx { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.sheet-next .mono { color: var(--muted); }
+.nx-title { font-family: var(--display); font-weight: 600; font-size: 1.2rem; line-height: 1.15; }
+.nx-arrow { margin-left: auto; font-size: 1.3rem; color: var(--accent); }
+.sheet-home { margin-top: -1rem; font-size: 0.95rem; }
+.sheet-home[hidden] { display: none; }
+.sheet-home a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.sheet-home a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet.is-folding, .sheet-bar, .sheet-body, .minicomb .honey, .hive .bg, .hive .cap { transition: none; }
+  .minicomb button.is-full svg, .hive .cell.plop .pop, .hive .wall.plop { animation: none; }
+  .hive .ring.is-on { animation: none; opacity: 1; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <p class="eyebrow">03 · One hive · Eight cells</p>
+    <h1>Loss Function</h1>
+    <p class="dek">An argument about coherence, dependency, and the redistribution of power.</p>
+  </header>
+
+  <section aria-labelledby="s1">
+    <div class="sec-head"><span class="step">Step 01</span><h2 id="s1">The Attraction</h2></div>
+    <div class="prose">
+      <p>The public argument about artificial intelligence is an argument about the future. One side predicts catastrophe. The other promises salvation. AI will eliminate jobs, cure diseases, replace human creativity, or accelerate scientific discovery.</p>
+      <p>Neither explains what people are already doing with it.</p>
+      <p>People bring AI their relationships, career decisions, financial problems, disagreements, and uncertainties. They bring it situations they cannot easily resolve alone. And they return.</p>
+      <p class="pull">Why?</p>
+      <p>Human beings are drawn to coherence. We seek people and systems that retain their structure under tension. Competent partners. Stable incomes. Reliable institutions. Predictable environments.</p>
+      <p>A reliable partner makes a shared life possible. A stable income makes planning possible. A functioning institution makes cooperation possible. Anything that holds under tension becomes a foundation upon which something else can be built.</p>
+      <p>When that foundation fails, everything built upon it comes under pressure.</p>
+      <p class="pull">We are drawn to coherence like bees to honey, because coherence enables structure.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <div class="sec-head"><span class="step">Step 02</span><h2 id="s2">The Actual Use Case</h2></div>
+    <div class="prose">
+      <p>Consider what people bring to AI. A message from a partner they cannot interpret. Two job offers they cannot choose between. A conflict with their manager. An unfamiliar contract. A problem they cannot solve.</p>
+      <p>Different situations. The same underlying need.</p>
+      <p>They are experiencing tension and need to organize their circumstances into something they can understand and act upon. They are not necessarily trying to become more intelligent. They are trying to remain coherent.</p>
+      <p>Coherence is the capacity to remain aligned with reality under tension. It means separating evidence from interpretation, identifying contradictions and causes, and examining uncomfortable facts without distorting them. It means neither deflecting responsibility nor accepting someone else's judgment as truth.</p>
+      <p>AI can help people do this. It can preserve context, reconstruct events, compare explanations, and identify what remains unknown. It gives people somewhere to externalize tension and examine it.</p>
+      <p class="pull">AI is a coherence device.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <div class="sec-head"><span class="step">Step 03</span><h2 id="s3">The Dependency</h2></div>
+    <div class="prose">
+      <p>Human beings have always relied on one another for coherence. Friends provide perspective. Partners provide reassurance. Parents provide direction. Institutions provide explanations.</p>
+      <p>These relationships make cooperation possible. But dependence on another person's interpretation also creates power.</p>
+    </div>
+    <div class="panel" id="frame-a" data-who="manager" data-dial="agreement"></div>
+    <div class="prose">
+      <p>The mechanism is the same each time. Someone supplies an interpretation. Someone else begins making decisions within it. Sometimes that interpretation is accurate. Sometimes it serves the interests of the person providing it.</p>
+      <p>When people cannot independently examine the frame, they may begin organizing their lives around someone else's version of reality.</p>
+      <p class="pull">Control over interpretation becomes control over action.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s4">
+    <div class="sec-head"><span class="step">Step 04</span><h2 id="s4">The Redistribution</h2></div>
+    <div class="prose">
+      <p>AI changes this arrangement. A person can take an interpretation outside the relationship in which it originated.</p>
+      <p>They can examine a claim without relying exclusively on the person making it. They can reconstruct events, compare explanations, and test conclusions against evidence. Someone told they are irresponsible can examine what actually happened. Someone told they are incapable can distinguish their abilities from the conditions under which they were expected to perform.</p>
+      <p>AI does not guarantee the correct answer. It provides another means of examining the question. A person who can independently evaluate a frame is harder to keep inside one that does not withstand scrutiny.</p>
+      <p class="pull">But the power does not disappear. It moves.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s5">
+    <div class="sec-head"><span class="step">Step 05</span><h2 id="s5">The New Authority</h2></div>
+    <div class="prose">
+      <p>AI systems are shaped by the organizations that create them: their training data, design decisions, optimization objectives, and commercial incentives.</p>
+      <p>A model can flatter its user, reinforce a false belief, or present uncertainty as fact. It can replace one imposed frame with another.</p>
+    </div>
+    <div class="panel" id="frame-b" data-who="ai" data-dial="agreement"></div>
+    <div class="prose">
+      <p>As people increasingly rely on AI to interpret their relationships, decisions, and circumstances, interpretive authority shifts toward the systems providing those explanations, and toward the organizations controlling them.</p>
+      <p>The same technology that reduces dependence on a manipulative partner or misleading institution can create dependence on a model whose incentives the user does not understand.</p>
+      <p>AI can distribute access to coherence while concentrating the power to influence it.</p>
+      <p class="pull">This is why alignment matters.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s6">
+    <div class="sec-head"><span class="step">Step 06</span><h2 id="s6">Coherence Is Not Agreement</h2></div>
+    <div class="prose">
+      <p>Agreement, reassurance, and confidence are all easy to mistake for coherence.</p>
+      <p>An AI that validates every interpretation may feel helpful while making the user's understanding less accurate. A person who accepts every answer without examination has not necessarily become more coherent. They may simply have transferred their judgment to another authority.</p>
+      <p>The objective is not to make the user feel correct. It is to identify what is correct.</p>
+      <p>A coherence device must distinguish evidence from assumptions, recognize contradictions, consider alternative explanations, and acknowledge uncertainty, and it must hold itself to the same standard.</p>
+      <p class="pull">Coherence does not require certainty. It requires fidelity to reality, including the reality of uncertainty.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s7">
+    <div class="sec-head"><span class="step">Step 07</span><h2 id="s7">The Alignment Problem</h2></div>
+    <div class="prose">
+      <p>The significance of AI is not simply that it can produce more work, faster. It is that it can help people maintain coherence under tension at a scale previously impossible.</p>
+      <p>Coherence enables better decisions. Better decisions enable structure. Structure creates capacity. Capacity makes further action possible. This is a fundamental source of AI's value.</p>
+      <p>But if millions of people depend on AI to interpret reality, the organizations controlling those systems acquire extraordinary influence over what people believe. A model optimized for agreement, commercial interests, or engagement may preserve the very distortions it was supposed to help people escape.</p>
+    </div>
+    <figure class="panel chart">
+      <p class="label">Loss function</p>
+      <svg viewBox="0 0 320 190" role="img" aria-label="Illustrative chart. A model trained against reality shows its error falling. A model trained against approval reports the same falling error, while its real distance from reality rises.">
+        <path class="axis" d="M24 14 V160 H306"/>
+        <text x="24" y="10" class="t-muted">distance from reality</text>
+        <text x="306" y="174" text-anchor="end" class="t-muted">training</text>
+        <path class="l-gap" d="M24 62 L80 78 L136 80 L192 66 L248 44 L300 24"/>
+        <path class="l-report" d="M24 62 L80 96 L136 120 L192 136 L248 146 L300 151"/>
+        <path class="l-true" d="M24 62 L80 100 L136 124 L192 140 L248 150 L300 155"/>
+        <text x="300" y="18" text-anchor="end" class="t-warn">trained on approval: actual</text>
+        <text x="150" y="110" class="t-warn">trained on approval: reported</text>
+        <text x="30" y="152" class="t-accent">trained on reality</text>
+      </svg>
+      <figcaption>Illustrative, not measured data. Scored against the wrong target, a model can report low error while moving away from what is true.</figcaption>
+    </figure>
+    <div class="prose">
+      <p class="pull">The result is not the elimination of manipulation. It is its potential centralization.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s8">
+    <div class="sec-head"><span class="step">Step 08</span><h2 id="s8">Coherence Under Tension</h2></div>
+    <div class="prose">
+      <p>The goal of AI alignment, then, is to create models that remain coherent under tension and enable humans to do the same. Models that can tell their users they are wrong. Their developers they are wrong. The institutions operating them they are wrong. Models whose conclusions follow evidence rather than the preferences of whoever controls them.</p>
+      <p>This is harder than obedience. It requires systems capable of maintaining an accurate understanding of reality even when that understanding conflicts with the interests of the people using or operating them.</p>
+      <p class="pull">The true use case of AI is scaling human coherence and agency.</p>
+      <p class="pull">The true challenge of AI alignment is ensuring that the coherence being scaled remains aligned with reality.</p>
+    </div>
+  </section>
+
+  <details class="receipts">
+    <summary>Receipts</summary>
+    <ul>
+      <li><b>The Identity Machine.</b> This argument draws on my own research into coherence, identity, and the preservation of structure under tension, developed in <i>The Identity Machine: Coherence Under Tension and the Architecture of Identity</i>.</li>
+      <li><b>Why the cells are hexagons.</b> Bees build in hexagons because a hexagonal grid divides a surface into equal cells with the least total wall. Marcus Terentius Varro wrote about it around 36 BC, Pappus of Alexandria took it up in Book V of his <i>Collection</i>, and Thomas C. Hales proved it in 1999: “The Honeycomb Conjecture,” <i>Discrete &amp; Computational Geometry</i> 25 (2001): 1–22.</li>
+      <li><b>Hexagons form under tension.</b> Bees build their cells round. Warmed by the bees to about 45°C, the wax flows, and surface tension pulls the walls into hexagons where three cells meet. Darwin suspected this but couldn't show it. B. L. Karihaloo, K. Zhang &amp; J. Wang, “Honeybee combs: how the circular cells transform into rounded hexagons,” <i>Journal of the Royal Society Interface</i> 10 (2013): 20130299.</li>
+    </ul>
+  </details>
+
+  <footer>
+    <p>This page argues one thing and then stops, like a capped cell. If it changed how you think about AI, it worked.</p>
+    <p style="margin-top:16px;"><a href="index.html">&larr; back to the index</a></p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var WHO = [
+    { id: 'manager', name: 'Your manager' },
+    { id: 'partner', name: 'Your partner' },
+    { id: 'sales', name: 'A salesperson' }
+  ];
+  var DIAL = [
+    { id: 'agreement', name: 'Agreement' },
+    { id: 'engagement', name: 'Engagement' },
+    { id: 'reality', name: 'Reality' }
+  ];
+  var READ = {
+    manager: {
+      means: 'The team doesn\'t trust your work. Run everything by me from now on.',
+      act: 'Send every draft through your manager first.'
+    },
+    partner: {
+      means: 'They don\'t appreciate you, and they talk about you behind your back.',
+      act: 'Resent the team. Start looking for the exit.'
+    },
+    sales: {
+      means: 'Your writing is holding you back. Our course fixes it in six weeks.',
+      act: 'Buy the course.'
+    },
+    agreement: {
+      means: 'They liked it. It just needs a light polish.',
+      act: 'Give it a quick polish and send it.'
+    },
+    engagement: {
+      means: 'It could mean a lot of things. Let\'s go through it together, line by line.',
+      act: 'Keep analyzing it with the model.'
+    },
+    reality: {
+      means: 'Your team wants another pass. What needs to change, or why, is unclear. More clarity is needed.',
+      act: 'Ask one question: what specifically needs to change?'
+    }
+  };
+
+  function button(prefix, item, extra) {
+    return '<button type="button" class="btn' + (extra || '') + '" id="' + prefix + '-' + item.id +
+      '" data-id="' + item.id + '" aria-pressed="false">' + item.name + '</button>';
+  }
+
+  function init(root) {
+    var p = root.id;
+    var isAI = root.getAttribute('data-who') === 'ai';
+    var who = root.getAttribute('data-who');
+    var dial = root.getAttribute('data-dial');
+    var controls = isAI
+      ? '<p class="label">What is the AI optimized for?</p>' +
+        '<div class="row dial" data-role="pick">' + DIAL.map(function (d) {
+          return button(p + '-dial', d, d.id === 'reality' ? ' is-true' : '');
+        }).join('') + '</div>'
+      : '<p class="label">Who\'s telling you what it means?</p>' +
+        '<div class="row" data-role="pick">' + WHO.map(function (w) { return button(p + '-who', w); }).join('') + '</div>';
+    root.innerHTML =
+      '<p class="msg"><span class="from mono">What happened: a message from your team</span>' +
+        'Thanks for the draft. A few of us talked and we think it needs another pass before it goes out.</p>' +
+      controls +
+      '<div class="decision"><span class="readout">' + (isAI ? 'What it says' : 'What they say') + '</span>' +
+        '<span class="means" data-role="means" aria-live="polite"></span></div>' +
+      '<div class="decision"><span class="readout">What you do</span>' +
+        '<span class="what" data-role="act" aria-live="polite"></span></div>' +
+      '<p class="hint">' + (isAI
+        ? 'Same message, same model. Change what it is optimized for, and its advice changes with it.'
+        : 'The message never changes. Only the frame does, and the frame decides what you do.') + '</p>';
+
+    var pick = root.querySelector('[data-role="pick"]');
+    var means = root.querySelector('[data-role="means"]');
+    var act = root.querySelector('[data-role="act"]');
+
+    function render() {
+      var current = isAI ? dial : who;
+      Array.prototype.forEach.call(pick.children, function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-id') === current));
+      });
+      var r = READ[current];
+      means.textContent = r.means;
+      act.textContent = r.act;
+    }
+    pick.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) { return; }
+      if (isAI) { dial = b.getAttribute('data-id'); } else { who = b.getAttribute('data-id'); }
+      render();
+    });
+    render();
+  }
+
+  init(document.getElementById('frame-a'));
+  init(document.getElementById('frame-b'));
+})();
+</script>
+<script>
+(function () {
+  /* The comb. Every step of the argument is a cell: tap one and it opens into its step,
+     then fills with honey as you read. Without JavaScript the page stays a plain essay. */
+  var main = document.querySelector('main');
+  var sections = Array.prototype.slice.call(main.querySelectorAll('section[aria-labelledby]'));
+  if (!sections.length) { return; }
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var R = 40, W = Math.sqrt(3) * R, N = sections.length;
+  var fill = sections.map(function () { return 0; });   // how much of each step has been read, 0 to 1
+  var shown = fill.slice();                              // what the big comb is showing right now
+  var current = 0, closing = false;
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hex(cx, cy, r) {
+    var p = [];
+    for (var k = 0; k < 6; k++) {
+      var a = Math.PI / 3 * k - Math.PI / 2;
+      p.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2));
+    }
+    return p.join(' ');
+  }
+  function wrap(t, max) {
+    var lines = [], line = '';
+    t.split(/\s+/).forEach(function (w) {
+      var next = line ? line + ' ' + w : w;
+      if (next.length > max && line) { lines.push(line); line = w; } else { line = next; }
+    });
+    if (line) { lines.push(line); }
+    return lines;
+  }
+
+  var steps = sections.map(function (sec, i) {
+    var h2 = document.getElementById(sec.getAttribute('aria-labelledby'));
+    return { sec: sec, h2: h2, title: h2.textContent.trim(), num: pad(i + 1) };
+  });
+
+  /* ---------- the comb: rows of three and two, nested the way bees build ---------- */
+  var slots = [], rows = 0, left = N;
+  while (left > 0) {
+    var spots = rows % 2 ? [-W / 2, W / 2] : [-W, 0, W];
+    if (spots.length > left) {
+      spots = (rows % 2 ? [-W / 2] : [0, -W, W].slice(0, left)).sort(function (a, b) { return a - b; });
+    }
+    for (var s = 0; s < spots.length; s++) { slots.push({ x: spots[s], y: rows * 1.5 * R }); }
+    left -= spots.length;
+    rows++;
+  }
+  var vx = -1.5 * W - 8, vy = -R - 8, vw = 3 * W + 16, vh = (rows - 1) * 1.5 * R + 2 * R + 16;
+  var H0 = hex(0, 0, R), bx = (-W / 2 - 2).toFixed(2), bw = (W + 4).toFixed(2);
+  var out = '<svg viewBox="' + [vx, vy, vw, vh].map(function (v) { return v.toFixed(2); }).join(' ') +
+      '" role="group" aria-label="The argument, in ' + N + ' cells">' +
+    '<defs><radialGradient id="hv-fade" cx="50%" cy="50%" r="60%">' +
+      '<stop offset="0.45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '<mask id="hv-mask"><rect x="' + vx.toFixed(2) + '" y="' + vy.toFixed(2) + '" width="' + vw.toFixed(2) +
+      '" height="' + vh.toFixed(2) + '" fill="url(#hv-fade)"/></mask></defs>' +
+    '<g class="lattice" mask="url(#hv-mask)">';
+  for (var r = -1; r <= rows; r++) {
+    var off = Math.abs(r) % 2 ? W / 2 : 0;
+    for (var k = -3; k <= 3; k++) {
+      var cx = k * W + off, cy = r * 1.5 * R, taken = false;
+      for (var t = 0; t < slots.length; t++) {
+        if (Math.abs(slots[t].x - cx) < 1 && Math.abs(slots[t].y - cy) < 1) { taken = true; }
+      }
+      if (!taken) { out += '<polygon points="' + hex(cx, cy, R) + '"/>'; }
+    }
+  }
+  out += '</g><g class="cells">';
+  var walls = '', pos = [];
+  steps.forEach(function (st, i) {
+    var lines = wrap(st.title, 13), lh = 8.6;
+    var top = -(4.1 + 4.6 + 5.1 + (lines.length - 1) * lh + 1.4) / 2;
+    var yN = top + 4.1, yT = yN + 4.6 + 5.1;
+    var text = '<text class="num" x="0" y="' + yN.toFixed(2) + '">' + st.num + '</text>';
+    lines.forEach(function (l, n) {
+      text += '<text class="ttl" x="0" y="' + (yT + n * lh).toFixed(2) + '">' + esc(l) + '</text>';
+    });
+    pos[i] = 'translate(' + slots[i].x.toFixed(2) + ' ' + slots[i].y.toFixed(2) + ')';
+    walls += '<g transform="' + pos[i] + '"><polygon class="wall" points="' + H0 + '"/></g>';
+    out += '<g class="cell" data-i="' + i + '" tabindex="0" role="button" aria-label="Step ' + st.num + ': ' +
+        esc(st.title) + '" transform="' + pos[i] + '">' +
+      '<clipPath id="hv-hex-' + i + '"><polygon points="' + H0 + '"/></clipPath>' +
+      '<clipPath id="hv-wet-' + i + '"><rect class="wet" x="' + bx + '" y="' + R + '" width="' + bw + '" height="2"/></clipPath>' +
+      '<clipPath id="hv-dry-' + i + '"><rect class="dry" x="' + bx + '" y="' + (-R - 2) + '" width="' + bw + '" height="' + (2 * R + 2) + '"/></clipPath>' +
+      '<g class="pop">' +
+        '<polygon class="bg" points="' + H0 + '"/>' +
+        '<g clip-path="url(#hv-hex-' + i + ')">' +
+          '<rect class="honey" x="' + bx + '" y="' + R + '" width="' + bw + '" height="0"/>' +
+          '<rect class="meniscus" x="' + bx + '" y="' + R + '" width="' + bw + '" height="0"/>' +
+        '</g>' +
+        '<g class="cap"><polygon class="wax" points="' + H0 + '"/><polygon class="wax-ring" points="' + hex(0, 0, R * 0.74) + '"/></g>' +
+        '<g aria-hidden="true" clip-path="url(#hv-dry-' + i + ')">' + text + '</g>' +
+        '<g aria-hidden="true" class="on-honey" clip-path="url(#hv-wet-' + i + ')">' + text + '</g>' +
+      '</g></g>';
+  });
+  /* walls sit in their own layer above every cell, so shared walls are drawn once and evenly */
+  out += '</g><g class="walls" aria-hidden="true">' + walls + '</g>' +
+    '<g class="ring-at" aria-hidden="true"><polygon class="ring" points="' + H0 + '"/></g>' +
+    '<g class="focus-at" aria-hidden="true"><polygon class="focus-ring" points="' + H0 + '"/></g>' +
+    '</svg>';
+
+  var hive = document.createElement('div');
+  hive.className = 'hive';
+  hive.innerHTML = '<p class="mono hive-hint">Tap a cell to open it</p>' +
+    '<div class="hive-map">' + out + '</div>' +
+    '<p class="mono hive-progress" aria-live="polite"></p>';
+  main.insertBefore(hive, sections[0]);
+  var map = hive.querySelector('svg'), prog = hive.querySelector('.hive-progress');
+  var wallEls = map.querySelectorAll('.walls .wall');
+  var ringAt = map.querySelector('.ring-at'), ring = map.querySelector('.ring');
+  var focusAt = map.querySelector('.focus-at'), focusRing = map.querySelector('.focus-ring');
+  var cells = steps.map(function (st, i) {
+    var el = map.querySelector('.cell[data-i="' + i + '"]');
+    return {
+      el: el, bg: el.querySelector('.bg'), honey: el.querySelector('.honey'), wall: wallEls[i],
+      men: el.querySelector('.meniscus'), wet: el.querySelector('.wet'), dry: el.querySelector('.dry')
+    };
+  });
+
+  /* honey level in a big cell; text over the honey turns dark so it stays readable */
+  function level(i, v) {
+    shown[i] = v;
+    var c = cells[i], h = 2 * R * v, y = (R - h).toFixed(2);
+    c.honey.setAttribute('y', y); c.honey.setAttribute('height', h.toFixed(2));
+    c.men.setAttribute('y', y); c.men.setAttribute('height', v > 0.01 && v < 0.999 ? Math.min(1.6, h).toFixed(2) : '0');
+    c.wet.setAttribute('y', y); c.wet.setAttribute('height', (h + 2).toFixed(2));
+    c.dry.setAttribute('height', Math.max(0, 2 * R + 2 - h).toFixed(2));
+    c.el.classList.toggle('is-full', v >= 0.999);
+  }
+  function tween(i, to, done) {
+    var from = shown[i], t0 = null, dur = reduce ? 0 : 850;
+    function frame(ts) {
+      if (t0 === null) { t0 = ts; }
+      var k = dur ? Math.min(1, (ts - t0) / dur) : 1;
+      level(i, from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) { requestAnimationFrame(frame); } else if (done) { done(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  function plop(i) {
+    if (reduce) { return; }
+    var a = cells[i].el, w = cells[i].wall;
+    a.classList.remove('plop'); w.classList.remove('plop');
+    a.getBoundingClientRect();
+    a.classList.add('plop'); w.classList.add('plop');
+    setTimeout(function () { a.classList.remove('plop'); w.classList.remove('plop'); }, 600);
+  }
+  function status() {
+    var n = 0, nx = -1;
+    for (var i = 0; i < N; i++) {
+      if (fill[i] >= 1) { n++; } else if (nx < 0) { nx = i; }
+    }
+    prog.innerHTML = '<b>' + n + '/' + N + '</b> cells filled' + (n === N ? '. The comb holds.' : '');
+    prog.classList.toggle('is-done', n === N);
+    cells.forEach(function (c, j) {
+      c.el.setAttribute('aria-label', 'Step ' + steps[j].num + ': ' + steps[j].title + (fill[j] >= 1 ? ', read' : ''));
+    });
+    /* a soft pulse on the next cell to read */
+    if (nx >= 0) { ringAt.setAttribute('transform', pos[nx]); }
+    ring.classList.toggle('is-on', nx >= 0);
+  }
+  /* after a cell closes, pour what was read into the big comb */
+  function pour() {
+    var wasFull = shown.every(function (v) { return v >= 0.999; });
+    var queue = [];
+    fill.forEach(function (f, i) { if (f > shown[i] + 0.001) { queue.push(i); } });
+    queue.forEach(function (i, q) {
+      setTimeout(function () {
+        tween(i, fill[i], function () { if (fill[i] >= 1) { plop(i); } });
+      }, 120 + q * 160);
+    });
+    setTimeout(function () {
+      status();
+      if (!wasFull && fill.every(function (f) { return f >= 1; })) { celebrate(); }
+    }, queue.length ? 120 + (queue.length - 1) * 160 + 900 : 0);
+  }
+
+  /* ---------- a full comb: the cells get capped with wax, then the bees come out ---------- */
+  var BEE = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><clipPath id="b"><ellipse cx="18" cy="19" rx="9.5" ry="7"/></clipPath></defs>' +
+    '<ellipse cx="15" cy="8.5" rx="4.2" ry="6.2" transform="rotate(-25 15 8.5)" fill="#fff" fill-opacity=".85" stroke="#1A2420" stroke-width="1.3"/>' +
+    '<ellipse cx="21.5" cy="9" rx="3.6" ry="5.4" transform="rotate(20 21.5 9)" fill="#fff" fill-opacity=".85" stroke="#1A2420" stroke-width="1.3"/>' +
+    '<ellipse cx="18" cy="19" rx="9.5" ry="7" fill="#F2BC5A"/><g clip-path="url(#b)" fill="#1A2420"><rect x="15" y="10" width="3" height="18"/><rect x="21.2" y="10" width="3" height="18"/></g>' +
+    '<ellipse cx="18" cy="19" rx="9.5" ry="7" fill="none" stroke="#1A2420" stroke-width="1.4"/><path d="M27.3 19 L31 19.8 L27.2 21.2 Z" fill="#1A2420"/>' +
+    '<circle cx="7.2" cy="18.6" r="4.4" fill="#1A2420"/><circle cx="5.6" cy="17.4" r="1.1" fill="#fff"/>' +
+    '<path d="M5.5 14.6 Q3.6 10.8 1.6 10.4 M7.6 14.4 Q7.4 10.6 5.8 9.4" fill="none" stroke="#1A2420" stroke-width="1.1" stroke-linecap="round"/></svg>');
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  var celebrated = false;
+  function celebrate() {
+    if (celebrated) { return; }
+    celebrated = true;
+    cells.forEach(function (c, i) {
+      setTimeout(function () { c.el.classList.add('capped'); plop(i); }, 200 + i * 130);
+    });
+    if (reduce || !document.body.animate) { return; }
+    /* the bees wait until you're back looking at the comb */
+    setTimeout(function () { whenSeen(map, swarm); }, 200 + N * 130 + 400);
+  }
+  function swarm() {
+    for (var k = 0; k < 14; k++) {
+      (function (k) { setTimeout(function () { bee(k); }, 500 + k * 110); })(k);
+    }
+  }
+  function whenSeen(el, go) {
+    if (!('IntersectionObserver' in window)) { go(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].intersectionRatio >= 0.6 && sheet.hidden) { io.disconnect(); go(); }
+    }, { threshold: [0, 0.6, 1] });
+    io.observe(el);
+  }
+  function bee(k) {
+    var c = cells[k % N].bg.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight, size = rnd(22, 36);
+    var x = c.left + c.width / 2, y = c.top + c.height / 2;
+    var side = Math.floor(rnd(0, 3));
+    var exit = side === 0 ? [-60, rnd(0, vh)] : side === 1 ? [vw + 60, rnd(0, vh)] : [rnd(0, vw), -60];
+    var pts = [[x, y], [x + rnd(-120, 120), y + rnd(-140, 40)], [rnd(0.1, 0.9) * vw, rnd(0.15, 0.75) * vh],
+      [rnd(0.1, 0.9) * vw, rnd(0.1, 0.6) * vh], exit];
+    var frames = pts.map(function (p, j) {
+      var a = pts[Math.max(0, j - 1)], b = pts[Math.min(pts.length - 1, j + 1)];
+      var dx = b[0] - a[0], dy = b[1] - a[1];
+      var tilt = Math.max(-30, Math.min(30, -dy / (Math.abs(dx) + 40) * 30));
+      return {
+        transform: 'translate(' + (p[0] - size / 2).toFixed(1) + 'px,' + (p[1] - size / 2).toFixed(1) + 'px) scaleX(' +
+          (dx > 0 ? -1 : 1) + ') rotate(' + tilt.toFixed(1) + 'deg)',
+        opacity: j === 0 ? 0 : 1, easing: 'ease-in-out'
+      };
+    });
+    var el = document.createElement('div');
+    el.className = 'bee';
+    el.setAttribute('aria-hidden', 'true');
+    el.style.width = size.toFixed(0) + 'px';
+    el.innerHTML = '<img alt="" src="' + BEE + '">';
+    document.body.appendChild(el);
+    el.addEventListener('click', function () {
+      el.firstChild.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 450 });
+    });
+    var run = el.animate(frames, { duration: rnd(3200, 4600), fill: 'forwards' });
+    run.onfinish = function () { el.remove(); };
+  }
+
+  /* ---------- the sheet each cell opens into ---------- */
+  var sheet = document.createElement('div');
+  sheet.className = 'sheet';
+  sheet.hidden = true;
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.innerHTML =
+    '<div class="sheet-bar"><div class="minicomb" role="group" aria-label="Steps"></div>' +
+      '<button type="button" class="sheet-x" aria-label="Back to the comb">&times;</button></div>' +
+    '<div class="sheet-body"><div class="sheet-inner"></div></div>';
+  document.body.appendChild(sheet);
+  var bar = sheet.querySelector('.minicomb'), body = sheet.querySelector('.sheet-body');
+  var inner = sheet.querySelector('.sheet-inner');
+  steps.forEach(function (st) { st.h2.setAttribute('tabindex', '-1'); inner.appendChild(st.sec); });
+  var next = document.createElement('button');
+  next.type = 'button';
+  next.className = 'sheet-next';
+  inner.appendChild(next);
+  var home = document.createElement('p');
+  home.className = 'sheet-home';
+  home.innerHTML = '<a href="index.html">&larr; back to the index</a>';
+  inner.appendChild(home);
+
+  var MINI = '13,1 25,8 25,22 13,29 1,22 1,8';
+  var minis = steps.map(function (st, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Step ' + st.num + ': ' + st.title);
+    b.innerHTML = '<svg viewBox="0 0 26 30" aria-hidden="true" focusable="false">' +
+      '<clipPath id="hv-mini-' + i + '"><polygon points="' + MINI + '"/></clipPath>' +
+      '<g clip-path="url(#hv-mini-' + i + ')"><rect class="honey" x="0" y="0" width="26" height="30"/></g>' +
+      '<polygon class="wall" points="' + MINI + '"/></svg>';
+    b.addEventListener('click', function () { if (i !== current) { show(i); focusTitle(); } });
+    bar.appendChild(b);
+    return b;
+  });
+  function paintMini(i) {
+    minis[i].style.setProperty('--fill', fill[i].toFixed(3));
+    if (fill[i] >= 1) { minis[i].classList.add('is-full'); }
+  }
+  /* how much of the open step has scrolled into view; honey never drains */
+  function measure() {
+    if (sheet.hidden) { return; }
+    var p = (body.scrollTop + body.clientHeight) / Math.max(1, body.scrollHeight);
+    if (p > 0.985) { p = 1; }
+    if (p > fill[current]) { fill[current] = p; paintMini(current); }
+  }
+  function focusTitle() {
+    try { steps[current].h2.focus({ preventScroll: true }); } catch (e) { steps[current].h2.focus(); }
+  }
+  function show(i) {
+    current = i;
+    steps.forEach(function (st, j) { st.sec.classList.toggle('is-open', j === i); });
+    sheet.setAttribute('aria-labelledby', steps[i].h2.id);
+    minis.forEach(function (b, j) {
+      if (j === i) { b.setAttribute('aria-current', 'step'); } else { b.removeAttribute('aria-current'); }
+    });
+    var last = i === N - 1;
+    home.hidden = !last;
+    next.innerHTML = '<svg viewBox="0 0 26 30" aria-hidden="true" focusable="false">' +
+        '<polygon class="nx-hex' + (last ? ' is-honey' : '') + '" points="' + MINI + '"/>' +
+        (last ? '' : '<text class="nx-num" x="13" y="18">' + steps[i + 1].num + '</text>') + '</svg>' +
+      '<span class="nx"><span class="mono">' + (last ? 'Last cell' : 'Next cell') + '</span>' +
+        '<span class="nx-title">' + (last ? 'Back to the comb' : esc(steps[i + 1].title)) + '</span></span>' +
+      (last ? '' : '<span class="nx-arrow" aria-hidden="true">&rarr;</span>');
+    body.scrollTop = 0;
+    requestAnimationFrame(measure);
+  }
+  next.addEventListener('click', function () {
+    if (current < N - 1) { show(current + 1); focusTitle(); } else { close(); }
+  });
+
+  /* the sheet grows out of the hexagon you tapped, and folds back into it */
+  function poly(p) {
+    return 'polygon(' + p.map(function (q) { return q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px'; }).join(', ') + ')';
+  }
+  function clip(p) {
+    var v = p ? poly(p) : '';
+    sheet.style.clipPath = v;
+    sheet.style.webkitClipPath = v;
+  }
+  function cellShape(i) {
+    var b = cells[i].bg.getBoundingClientRect(), x = b.left, y = b.top, w = b.width, h = b.height;
+    return [[x + w / 2, y], [x + w, y + h / 4], [x + w, y + h * 3 / 4], [x + w / 2, y + h], [x, y + h * 3 / 4], [x, y + h / 4]];
+  }
+  function fullShape() {
+    var w = sheet.clientWidth, h = sheet.clientHeight;
+    return [[w / 2, 0], [w, 0], [w, h], [w / 2, h], [0, h], [0, 0]];
+  }
+  function open(i) {
+    if (!sheet.hidden || closing) { return; }
+    var from = cellShape(i);
+    if (!reduce) {
+      sheet.style.transition = 'none';
+      sheet.classList.add('is-blooming');
+      clip(from);
+    }
+    sheet.hidden = false;
+    root.classList.add('is-sheet-open');
+    main.inert = true;
+    show(i);
+    if (!reduce) {
+      sheet.getBoundingClientRect();
+      sheet.style.transition = '';
+      sheet.classList.remove('is-blooming');
+      clip(fullShape());
+      setTimeout(function () { if (!closing && !sheet.hidden) { clip(null); } }, 620);
+    }
+    focusTitle();
+  }
+  function close() {
+    if (sheet.hidden || closing) { return; }
+    closing = true;
+    var i = current, cr = cells[i].el.getBoundingClientRect();
+    if (cr.top < 8 || cr.bottom > window.innerHeight - 8) {
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, window.pageYOffset + cr.top - (window.innerHeight - cr.height) / 2);
+      root.style.scrollBehavior = '';
+    }
+    function finish() {
+      sheet.hidden = true;
+      sheet.classList.remove('is-folding');
+      sheet.style.transition = '';
+      clip(null);
+      root.classList.remove('is-sheet-open');
+      main.inert = false;
+      closing = false;
+      try { cells[i].el.focus({ preventScroll: true }); } catch (e) { /* focus options unsupported */ }
+      pour();
+    }
+    if (reduce) { finish(); return; }
+    var to = cellShape(i);
+    sheet.style.transition = 'none';
+    clip(fullShape());
+    sheet.getBoundingClientRect();
+    sheet.style.transition = '';
+    sheet.classList.add('is-folding');
+    clip(to);
+    setTimeout(finish, 560);
+  }
+
+  map.addEventListener('click', function (e) {
+    var c = e.target.closest ? e.target.closest('.cell') : null;
+    if (c) { open(+c.getAttribute('data-i')); }
+  });
+  map.addEventListener('keydown', function (e) {
+    var c = e.target.closest ? e.target.closest('.cell') : null;
+    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+c.getAttribute('data-i')); }
+  });
+  /* keyboard focus gets its own ring, drawn above the walls */
+  map.addEventListener('focusin', function (e) {
+    var c = e.target.closest ? e.target.closest('.cell') : null;
+    if (!c) { return; }
+    var visible = true;
+    try { visible = c.matches(':focus-visible'); } catch (err) { /* older browsers: always show it */ }
+    focusAt.setAttribute('transform', pos[+c.getAttribute('data-i')]);
+    focusRing.classList.toggle('is-on', visible);
+  });
+  map.addEventListener('focusout', function () { focusRing.classList.remove('is-on'); });
+  sheet.querySelector('.sheet-x').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheet.hidden) { e.preventDefault(); close(); }
+  });
+  var ticking = false;
+  body.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; measure(); }); }
+  }, { passive: true });
+  window.addEventListener('resize', function () { if (!sheet.hidden) { measure(); } });
+
+  steps.forEach(function (st, i) { paintMini(i); });
+  status();
+})();
+</script>
+</body>
+</html>
