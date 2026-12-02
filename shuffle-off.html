@@ -138,6 +138,12 @@
   .shufflebar .msg b{color:var(--ink);font-weight:700;}
   .shufbtn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
     color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;}
+  .shufflebar.locked .shufbtn{opacity:.38;cursor:not-allowed;border-style:dashed;}
+  .shufflebar.locked .msg b{color:var(--muted);}
+  .shufbtn .lock{display:none;}
+  .shufflebar.locked .shufbtn .lock{display:inline;}
+  .shufflebar.unlocking .shufbtn{animation:unlockpop .6s cubic-bezier(.3,1.6,.5,1);}
+  @keyframes unlockpop{0%{transform:scale(.9)}50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,77,141,.18)}100%{transform:none;box-shadow:none}}
   .shufbtn:focus-visible{outline:2px solid var(--violet);outline-offset:3px;}
   .shufbtn svg{width:18px;height:18px;overflow:visible;}
   .shufbtn .slash{stroke:var(--hot);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s ease;}
@@ -303,11 +309,11 @@
 
   </div>
 
-  <div class="shufflebar" aria-live="polite">
-    <span class="msg">All five played. <b>Now shuffle.</b></span>
-    <button type="button" class="shufbtn" aria-label="Shuffle the playlist">
+  <div class="shufflebar show locked" aria-live="polite">
+    <span class="msg">Play all five to unlock.</span>
+    <button type="button" class="shufbtn" aria-label="Shuffle the playlist (locked until all five tracks are played)" disabled>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c4 0 6-10 10-10h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg>
-      <span class="lbl">Shuffle</span>
+      <span class="lbl">Shuffle</span><span class="lock" aria-hidden="true">&#128274;</span>
     </button>
   </div>
 
@@ -362,7 +368,14 @@
   const list = document.querySelector('.playlist');
   function played(tr){
     heard.add(tr.dataset.name);
-    if(heard.size === tracks.length && !bar.classList.contains('show')){ setTimeout(()=>bar.classList.add('show'), 600); }
+    if(heard.size === tracks.length && bar.classList.contains('locked')){
+      setTimeout(() => {
+        bar.classList.remove('locked'); bar.classList.add('unlocking');
+        btn.disabled = false; btn.setAttribute('aria-label', 'Shuffle the playlist');
+        bar.querySelector('.msg').innerHTML = 'All five played. <b>Now shuffle.</b>';
+        setTimeout(() => bar.classList.remove('unlocking'), 700);
+      }, 500);
+    }
   }
   function flip(order){
     const first = new Map(tracks.map(t => [t, t.getBoundingClientRect().top]));
