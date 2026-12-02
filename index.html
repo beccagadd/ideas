@@ -158,6 +158,30 @@
     .eno{font-size:20px;}
   }
 
+
+  /* ---------- read marks ---------- */
+  .etitle .t{position:relative;}
+  /* grand master pop-up */
+  .gm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(23,17,20,.42);opacity:0;pointer-events:none;transition:opacity .3s ease;}
+  .gm.open{opacity:1;pointer-events:auto;cursor:pointer;}
+  .gm-card{position:relative;width:min(290px,100%);background:#fffaf7;border:2px solid var(--ink);border-radius:18px;padding:22px 20px 20px;text-align:center;box-shadow:0 12px 32px rgba(23,17,20,.18);transform:scale(.92);transition:transform .3s ease;}
+  .gm.open .gm-card{transform:scale(1);}
+  .gm-berries{display:flex;justify-content:center;gap:4px;margin-bottom:10px;}
+  .gm-berries span{width:24px;height:24px;display:block;background-size:contain;background-repeat:no-repeat;opacity:0;transform:translateY(-14px) rotate(-20deg);}
+  .gm.open .gm-berries span{animation:berry .45s cubic-bezier(.2,1.5,.4,1) forwards;}
+  .gm.open .gm-berries span:nth-child(2){animation-delay:.12s}
+  .gm.open .gm-berries span:nth-child(3){animation-delay:.24s}
+  .gm.open .gm-berries span:nth-child(4){animation-delay:.36s}
+  @keyframes berry{to{opacity:1;transform:translateY(0) rotate(var(--r,0deg));}}
+  .gm-kicker{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
+  .gm-title{margin-top:8px;font-size:21px;font-weight:800;line-height:1.1;letter-spacing:-.015em;}
+  .gm-title b{box-shadow:inset 0 -0.42em 0 var(--pink);}
+  .gm-sub{margin-top:12px;font-size:15px;color:var(--muted);}
+  .gm-btn{margin-top:22px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;}
+
+  .etitle .t{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M3 15 C40 12 120 14 197 11 L198 38 C140 40 60 39 2 40 Z" fill="%23f7a1c2" opacity=".9"/></svg>');background-repeat:no-repeat;background-position:-6px 100%;background-size:0% 100%;padding:0 4px;margin:0 -4px;transition:background-size .7s cubic-bezier(.6,0,.2,1);}
+  .entry.seen .etitle .t{background-size:calc(100% + 12px) 100%;}
+
   /* ---------- rules of the site ---------- */
   .rules{padding:40px 0;}
   .rules h2{font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;}
@@ -218,7 +242,7 @@
       <a class="entry" href="loss-function.html">
         <span class="eno">01</span>
         <span>
-          <span class="etitle">Loss Function</span>
+          <span class="etitle"><span class="t">Loss Function</span></span>
           <span class="ethesis" style="display:block">AI is neither doom nor hype. It's a coherence device.</span>
         </span>
         <span class="estatus live">Argued</span>
@@ -229,7 +253,7 @@
       <a class="entry" href="null-pointer.html">
         <span class="eno">02</span>
         <span>
-          <span class="etitle">Null Pointer</span>
+          <span class="etitle"><span class="t">Null Pointer</span></span>
           <span class="ethesis" style="display:block">Simulation theory is a cop out. Turtles with extra steps.</span>
         </span>
         <span class="estatus live">Argued</span>
@@ -240,7 +264,7 @@
       <a class="entry" href="empty-seats.html">
         <span class="eno">03</span>
         <span>
-          <span class="etitle">Empty Seats</span>
+          <span class="etitle"><span class="t">Empty Seats</span></span>
           <span class="ethesis" style="display:block">Cars make no sense. Public transit needs dignity.</span>
         </span>
         <span class="estatus live">Argued</span>
@@ -251,7 +275,7 @@
       <a class="entry" href="shuffle-off.html">
         <span class="eno">04</span>
         <span>
-          <span class="etitle">Shuffle Off</span>
+          <span class="etitle"><span class="t">Shuffle Off</span></span>
           <span class="ethesis" style="display:block">Playlists are emotional architecture. Shuffle deletes the journey.</span>
         </span>
         <span class="estatus live">Argued</span>
@@ -262,7 +286,7 @@
       <div class="entry pending">
         <span class="eno">05</span>
         <span>
-          <span class="etitle">Load Bearing</span>
+          <span class="etitle"><span class="t">Load Bearing</span></span>
           <span class="ethesis" style="display:block">A life does not fail for lack of effort. It fails for lack of structure.</span>
         </span>
         <span class="estatus pending">Coming Soon</span>
@@ -361,5 +385,34 @@
 </script>
 <script data-goatcounter="https://beccagadd.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+
+<div class="gm" id="gm" role="dialog" aria-modal="true" aria-labelledby="gm-title">
+  <div class="gm-card">
+    <div class="gm-berries" aria-hidden="true"><span style="--r:-10deg"></span><span style="--r:6deg"></span><span style="--r:-4deg"></span><span style="--r:12deg"></span></div>
+    <div class="gm-kicker">4 / 4 read</div>
+    <div class="gm-title" id="gm-title">Congrats, you're an<br><b style="white-space:nowrap">argument grand master</b>.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var SLUGS=['loss-function','null-pointer','empty-seats','shuffle-off'];
+  var gm=document.getElementById('gm');
+  function run(){
+  var seen=[]; try{seen=JSON.parse(localStorage.getItem('arguments-seen')||'[]');}catch(e){}
+  document.querySelectorAll('a.entry').forEach(function(a){
+    var slug=(a.getAttribute('href')||'').replace('.html','');
+    if(seen.indexOf(slug)>-1){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.classList.add('seen'); }); }); }
+  });
+  document.querySelectorAll('.gm-berries span').forEach(function(s){ s.style.backgroundImage=getComputedStyle(document.querySelector('.estatus'),'::after').backgroundImage; });
+  var all=SLUGS.every(function(s){ return seen.indexOf(s)>-1; }), done=false;
+  try{ done=localStorage.getItem('arguments-grandmaster')==='1'; }catch(e){}
+  if(all && !done){ setTimeout(function(){ gm.classList.add('open'); try{localStorage.setItem('arguments-grandmaster','1');}catch(e){} },900); }
+  }
+  function close(){ gm.classList.remove('open'); }
+  gm.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  window.addEventListener('pageshow',run);
+})();
+</script>
 </body>
 </html>
