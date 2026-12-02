@@ -90,7 +90,7 @@
   .sub b{color:var(--ink);font-weight:700;}
 
   /* ---------- route spine ---------- */
-  .route{position:relative;padding:24px 0 60px;}
+  .route{position:relative;padding:24px 24px 60px 0;}
   .route::before{
     content:"";position:absolute;left:12px;top:0;bottom:0;
     width:6px;background:var(--line);border-radius:3px;
@@ -136,8 +136,8 @@
     font-variant-numeric:tabular-nums;
   }
   .board .row:last-child{border-bottom:none;}
-  .board .label{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
-  .board .val{font-size:22px;font-weight:800;}
+  .board .label{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex:1;min-width:0;}
+  .board .val{font-size:22px;font-weight:800;white-space:nowrap;text-align:right;padding-left:14px;}
   .val.car{color:var(--car);} .val.bus{color:var(--bus);} .val.red{color:var(--line);}
 
   /* ---------- xray strip ---------- */
@@ -269,6 +269,9 @@
 
   @media (max-width:560px){
     section.stop{padding-left:44px;}
+    .route{padding-right:18px;}
+    .board .val{font-size:18px;}
+    .board .label{font-size:12px;}
     .route::before{left:8px;}
     section.stop::before{left:0;}
   }
