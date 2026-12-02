@@ -129,6 +129,25 @@
   @media (max-width:560px){.eq{gap:2px;}}
 
   /* receipts */
+
+  /* ---------- finale: play all five, then try shuffle ---------- */
+  .shufflebar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:18px 0 6px;
+    opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;}
+  .shufflebar.show{opacity:1;transform:none;pointer-events:auto;}
+  .shufflebar .msg{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex:1;min-width:12ch;}
+  .shufflebar .msg b{color:var(--ink);font-weight:700;}
+  .shufbtn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;}
+  .shufbtn:focus-visible{outline:2px solid var(--violet);outline-offset:3px;}
+  .shufbtn svg{width:18px;height:18px;overflow:visible;}
+  .shufbtn .slash{stroke:var(--hot);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s ease;}
+  .shufbtn.off{border-color:var(--hot);color:var(--hot);}
+  .shufbtn.off .slash{stroke-dashoffset:0;}
+  .track.scrambled .tname{color:var(--hot);}
+  .playlist.shuffling .track{transition:transform .55s cubic-bezier(.3,.8,.3,1);}
+  h1.flash{animation:titleflash 1.4s ease;}
+  @keyframes titleflash{0%{color:var(--ink)}20%{color:var(--hot);transform:scale(1.03)}60%{color:var(--violet)}100%{color:var(--ink);transform:none}}
+  @media (prefers-reduced-motion: reduce){ .playlist.shuffling .track{transition:none;} h1.flash{animation:none;} }
   details.receipts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 40px;}
   details.receipts summary{cursor:pointer;list-style:none;padding:18px 2px;
     font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);}
@@ -242,21 +261,6 @@
     </div>
 
     <!-- 4 -->
-    <div class="track" data-name="The Route" data-len="5:41">
-      <div class="thead" role="button" tabindex="0" aria-expanded="false">
-        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="tname">The Route</span>
-        <span class="tqual">sequence</span>
-        <span class="tlen">5:41</span>
-      </div>
-      <div class="body"><div class="inner"><div class="bodyin">
-        <p class="big">A playlist is a sequence — an emotional journey with an order.</p>
-        <p>The people who make them know this. A good playlist is built: it opens somewhere, moves you through, and puts you down somewhere else. It's not just a collection of songs anyone likes. It's a route, arranged on purpose. This is measurable — across tens of thousands of albums, professionals sequence the same way: high-energy openers and closers, a lower-energy middle, consecutive tracks pushing and pulling against each other. Tension and release, engineered into the order.</p>
-        <p>But the people who never "make" a playlist are doing the same thing. Add songs to a liked list over years and you're sequencing too — just unconsciously, one track at a time, in the order the feelings arrived. The journey builds itself.</p>
-        <p>Shuffle it and you lose the journey. The songs survive. The order — the meaning — does not.</p>
-      </div></div></div>
-    </div>
-
     <div class="track" data-name="The Archive" data-len="6:20">
       <div class="thead" role="button" tabindex="0" aria-expanded="false">
         <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
@@ -281,6 +285,30 @@
       </div></div></div>
     </div>
 
+    <!-- 5 -->
+    <div class="track" data-name="The Route" data-len="5:41">
+      <div class="thead" role="button" tabindex="0" aria-expanded="false">
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="tname">The Route</span>
+        <span class="tqual">sequence</span>
+        <span class="tlen">5:41</span>
+      </div>
+      <div class="body"><div class="inner"><div class="bodyin">
+        <p class="big">A playlist is a sequence — an emotional journey with an order.</p>
+        <p>The people who make them know this. A good playlist is built: it opens somewhere, moves you through, and puts you down somewhere else. It's not just a collection of songs anyone likes. It's a route, arranged on purpose. This is measurable — across tens of thousands of albums, professionals sequence the same way: high-energy openers and closers, a lower-energy middle, consecutive tracks pushing and pulling against each other. Tension and release, engineered into the order.</p>
+        <p>But the people who never "make" a playlist are doing the same thing. Add songs to a liked list over years and you're sequencing too — just unconsciously, one track at a time, in the order the feelings arrived. The journey builds itself.</p>
+        <p>Shuffle it and you lose the journey. The songs survive. The order — the meaning — does not.</p>
+      </div></div></div>
+    </div>
+
+  </div>
+
+  <div class="shufflebar" aria-live="polite">
+    <span class="msg">All five played. <b>Now shuffle.</b></span>
+    <button type="button" class="shufbtn" aria-label="Shuffle the playlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h4c4 0 6 10 10 10h4M3 17h4c4 0 6-10 10-10h4M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line class="slash" x1="3" y1="3" x2="21" y2="21"/></svg>
+      <span class="lbl">Shuffle</span>
+    </button>
   </div>
 
   <div class="wrap">
@@ -315,6 +343,7 @@
       tr.classList.add('open');
       tr.querySelector('.thead').setAttribute('aria-expanded','true');
       document.getElementById('npnow').textContent = tr.dataset.name;
+      played(tr);
     } else {
       document.getElementById('npnow').textContent = 'Select a track';
     }
@@ -325,6 +354,74 @@
     h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTrack(tr);}});
   });
 
+
+  // finale: once all five are played, offer shuffle, and show what it does
+  const heard = new Set();
+  const bar = document.querySelector('.shufflebar');
+  const btn = document.querySelector('.shufbtn');
+  const list = document.querySelector('.playlist');
+  function played(tr){
+    heard.add(tr.dataset.name);
+    if(heard.size === tracks.length && !bar.classList.contains('show')){ setTimeout(()=>bar.classList.add('show'), 600); }
+  }
+  function flip(order){
+    const first = new Map(tracks.map(t => [t, t.getBoundingClientRect().top]));
+    order.forEach(t => list.appendChild(t));
+    tracks.forEach(t => {
+      const d = first.get(t) - t.getBoundingClientRect().top;
+      t.style.transition = 'none'; t.style.transform = 'translateY(' + d + 'px)';
+    });
+    list.getBoundingClientRect();
+    tracks.forEach(t => { t.style.transition = ''; t.style.transform = ''; });
+  }
+  function chaosTo(target, ms){
+    const from = window.waveChaos || 0, t0 = performance.now();
+    (function step(now){
+      const k = Math.min(1, (now - t0) / ms);
+      window.waveChaos = from + (target - from) * (1 - Math.pow(1 - k, 3));
+      if(k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function mixWords(name){
+    const w = name.split(' ');
+    if(w.length < 2) return name;
+    let out;
+    do { out = w.slice().sort(() => Math.random() - .5); } while(out.join(' ') === w.join(' '));
+    return out.join(' ');
+  }
+  function setTitle(t, text){ t.querySelector('.tname').textContent = text; }
+  let busy = false;
+  btn.addEventListener('click', () => {
+    if(busy) return; busy = true;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const now = document.getElementById('npnow');
+    const msg = bar.querySelector('.msg');
+    tracks.forEach(t => t.classList.remove('open'));
+    list.classList.add('shuffling');
+    let order;
+    do { order = tracks.slice().sort(() => Math.random() - .5); } while(order.filter((t, i) => t === tracks[i]).length > 1);
+    flip(order);
+    tracks.forEach(t => { t.classList.add('scrambled'); setTitle(t, mixWords(t.dataset.name)); });
+    msg.innerHTML = 'Same songs. <b>No journey.</b>';
+    if(!calm) chaosTo(1, 500);
+    let n = 0;
+    const spin = setInterval(() => { now.textContent = mixWords(order[Math.floor(Math.random()*order.length)].dataset.name); if(++n > 14) clearInterval(spin); }, 110);
+    setTimeout(() => {
+      btn.classList.add('off'); btn.querySelector('.lbl').textContent = 'Shuffle off'; btn.setAttribute('aria-label', 'Shuffle off');
+      setTimeout(() => {
+        flip(tracks);
+        tracks.forEach(t => { t.classList.remove('scrambled'); setTitle(t, t.dataset.name); });
+        chaosTo(0, 1400);
+        now.textContent = 'Select a track';
+        msg.innerHTML = 'Back in order. <b>The route is the point.</b>';
+        const h1 = document.querySelector('h1'); h1.classList.remove('flash'); h1.getBoundingClientRect(); h1.classList.add('flash');
+        setTimeout(() => {
+          list.classList.remove('shuffling'); busy = false;
+          btn.classList.remove('off'); btn.querySelector('.lbl').textContent = 'Shuffle'; btn.setAttribute('aria-label', 'Shuffle the playlist');
+        }, calm ? 0 : 2600);
+      }, calm ? 0 : 700);
+    }, calm ? 0 : 2600);
+  });
   // waveform: purple bars, pink at climax
   document.querySelectorAll('[data-wf]').forEach(wf=>{
     const N=64;
@@ -388,7 +485,9 @@
       let d='M0 '+(midY - A*Math.sin(phase)).toFixed(2);
       for(let i=1;i<=N;i++){
         const x=i*dx;
-        d += ' L '+x.toFixed(1)+' '+(midY - A*Math.sin(k*x + phase)).toFixed(2);
+        const c = window.waveChaos || 0;
+        const jag = c ? (Math.random()*2-1) * A * 1.6 * c + Math.sin(k*x*3.7 + phase*5) * A * .6 * c : 0;
+        d += ' L '+x.toFixed(1)+' '+(midY - A*Math.sin(k*x + phase)*(1-c*.5) - jag).toFixed(2);
       }
       wave.setAttribute('d', d);
     }
