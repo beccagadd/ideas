@@ -220,6 +220,24 @@
 
   .xray.closed .when-xray{display:none;}
   .xray:not(.closed) .when-closed{display:none;}
+
+  /* ---------- x-ray street, restyled to match the page: warm paper road, ink people, soft seats ---------- */
+  .xray svg rect[fill="#d9dce1"]{fill:#E9E2D5;}
+  .xray svg rect[fill="#e7e2d4"]{fill:#F3ECE0;}
+  .xray svg rect[fill="#b9bec7"]{fill:#D6CCBA;}
+  .xray svg rect[fill="rgba(0,0,0,0.02)"]{fill:none;}
+  .xray svg rect[fill="rgba(60,60,50,0.07)"]{fill:rgba(120,100,70,.10);}
+  .xray svg rect[fill="rgba(255,255,255,0.85)"]{fill:#FBF8F3;}
+  .xray svg [fill="#57606f"]{fill:#3a3134;}
+  .xray svg circle[fill="#a9cba4"]{fill:#B9D3A8;}
+  .xray svg circle[stroke="#7fae84"]{stroke:#93B884;}
+  #person ellipse{fill:#1a1416;}
+  #person circle{fill:#1a1416;}
+  #seat rect{fill:rgba(230,51,47,.07);stroke:rgba(230,51,47,.28);stroke-dasharray:none;stroke-width:1.2;}
+  #busseat rect{fill:rgba(15,122,77,.07);stroke:rgba(15,122,77,.28);stroke-dasharray:none;stroke-width:1.2;}
+  .xray .car-body{stroke-width:2.4;}
+  .xray svg{box-shadow:0 0 0 3px #1a1416;border-radius:10px !important;}
+  .xray .glass{fill:#F4EADA;}
   .xray.no-anim *{transition:none !important;}
   @media (prefers-reduced-motion: reduce){ .xray *{transition:none !important;} }
 
