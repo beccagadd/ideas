@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Load Bearing — an argument, not a product</title>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><g transform='rotate(12 13 13)'><path d='M20.5 6.5 C23 4.5 25 5 25.5 5.5 C24.5 7.5 23 8.2 21.5 8.5 C23 9.5 23.4 11 23.2 12 C20.8 11.8 19.4 10.6 18.8 9.2 Z' fill='%237fae84' stroke='%235e8f64' stroke-width='0.9'/><path d='M13 5.6 C6.8 5.6 2.4 10 2.6 14.6 C2.8 19.6 8 24 13 24 C18 24 22.4 19 22.4 14 C22.4 9.4 18.4 5.6 13 5.6 Z' fill='%23e6332f' stroke='%23b2211e' stroke-width='1.2'/><g fill='%23fdf3c9'><circle cx='8.4' cy='11.4' r='1.1'/><circle cx='13.4' cy='9.8' r='1.1'/><circle cx='17.8' cy='12.2' r='1.1'/><circle cx='6.9' cy='16.2' r='1.1'/><circle cx='11.6' cy='14.6' r='1.1'/><circle cx='16.2' cy='16.8' r='1.1'/><circle cx='10.2' cy='19.6' r='1.1'/><circle cx='14.6' cy='20.6' r='1.1'/></g></g></svg>">
+<meta name="description" content="You're not broken. You're in a structure that can't hold you. An argument about failure, structure, and what holds a life up.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Load Bearing">
+<meta property="og:description" content="You're not broken. You're in a structure that can't hold you.">
+<meta property="og:url" content="https://beccagadd.github.io/ideas/load-bearing.html">
+<meta property="og:image" content="https://beccagadd.github.io/ideas/og-card-load-bearing.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Load Bearing">
+<meta name="twitter:description" content="You're not broken. You're in a structure that can't hold you.">
+<meta name="twitter:image" content="https://beccagadd.github.io/ideas/og-card-load-bearing.png">
+<style>
+  :root{
+    --bp:#173d6e;
+    --bp2:#12325b;
+    --line:rgba(214,232,255,.85);
+    --faint:rgba(214,232,255,.16);
+    --ink:#eef5ff;
+    --dim:#b4c9e6;
+    --muted:#86a2c8;
+    --lamp:#ffd166;
+    --crack:#ff7a6b;
+    --mono:"SF Mono","Cascadia Code","Fira Code","Courier New",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background-color:var(--bp);
+    background-image:
+      linear-gradient(var(--faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--faint) 1px, transparent 1px),
+      linear-gradient(rgba(214,232,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(214,232,255,.06) 1px, transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+  header{padding:64px 0 18px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:700;}
+  h1{font-size:clamp(46px,11vw,84px);line-height:.95;letter-spacing:-.02em;margin:14px 0 14px;font-weight:800;}
+  .sub{font-size:19px;color:var(--dim);max-width:34ch;}
+
+  /* ---------- the house ---------- */
+  .plan{margin:26px 0 8px;border:1.5px solid var(--line);border-radius:6px;padding:14px 12px 16px;position:relative;background:rgba(10,30,60,.25);}
+  .plan .corner{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;}
+  .plan .tl{top:8px;left:12px}.plan .tr{top:8px;right:12px}
+  .house{display:block;width:100%;height:auto;margin-top:10px;overflow:visible;}
+  .house .stroke{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+  .house .ghost{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4;opacity:0;transition:opacity .4s;}
+  .wall{cursor:pointer;outline:none;}
+  .wall .body{fill:rgba(214,232,255,.10);stroke:var(--line);stroke-width:2;}
+  .wall .brick{stroke:var(--line);stroke-width:1;opacity:.55;}
+  .wall .crack{fill:none;stroke:var(--crack);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .35s;}
+  .wall .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;fill:var(--dim);text-anchor:middle;transition:fill .3s;}
+  .wall:focus-visible .body{stroke:var(--lamp);stroke-width:3;}
+  .wall.down .ghost{opacity:.75;}
+  .wall.down .lbl{fill:var(--crack);}
+  .wall .standing{transform-box:fill-box;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .5s;}
+  .wall.down .standing{transform:rotate(var(--fall,80deg)) scaleY(.98);opacity:0;pointer-events:none;}
+  .wall .rubble{opacity:0;transition:opacity .3s .4s;}
+  .wall.down .rubble{opacity:1;}
+  .lamp-glow{transition:opacity .5s;}
+  #glowEl,#person,#lampG,#roof,#beam,#roofG{pointer-events:none;}
+  #roofG{transform-box:view-box;transition:transform .85s cubic-bezier(.6,0,.8,.4);}
+  #roofG.fallen{transition:transform .7s cubic-bezier(.7,0,1,.6);}
+  #lampG{transition:opacity .3s;}
+  .lamphit{fill:transparent;pointer-events:all;cursor:pointer;outline:none;}
+  .lamphit:focus-visible{stroke:var(--lamp);stroke-width:2;}
+  .flicker{animation:flick .9s steps(1,end);}
+  @keyframes flick{0%{opacity:1}12%{opacity:.15}22%{opacity:.9}34%{opacity:.1}48%{opacity:.7}60%{opacity:.05}100%{opacity:inherit}}
+  .bulb.flicker{animation:flickBulb .9s steps(1,end);}
+  @keyframes flickBulb{0%{fill:#ffd166}12%{fill:#5b6f8f}22%{fill:#ffd166}34%{fill:#5b6f8f}48%{fill:#e7c35a}60%{fill:#5b6f8f}}
+  .wall .hit{fill:transparent;pointer-events:all;}
+  .bulb{fill:var(--lamp);transition:fill .4s;}
+  .person{transition:transform .6s ease;transform-box:view-box;}
+  .person *{transition:transform .6s ease;}
+  .status{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding:0 4px;flex-wrap:wrap;}
+  .same{font-size:22px;font-weight:800;letter-spacing:-.01em;}
+  .count{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
+  .hint{font-family:var(--mono);font-size:13px;color:var(--muted);margin:10px 4px 0;}
+  .hint b{color:var(--lamp);font-weight:700;}
+
+  /* ---------- the argument ---------- */
+  .step{padding:34px 0 6px;border-top:1px solid rgba(214,232,255,.22);margin-top:34px;}
+  .step:first-of-type{border-top:none;}
+  .num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--lamp);font-weight:700;}
+  .step h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:8px 0 14px;font-weight:800;}
+  .step p{color:var(--ink);max-width:62ch;margin-bottom:14px;}
+  .step p.quiet{color:var(--dim);}
+  .pull{margin:18px 0 6px;padding:2px 0 2px 16px;border-left:3px solid var(--lamp);font-size:21px;line-height:1.35;font-weight:800;max-width:30ch;}
+  .spec{margin:18px 0 18px;border:1.5px solid var(--line);border-radius:4px;background:rgba(10,30,60,.35);font-family:var(--mono);font-size:13px;}
+  .spec .row{display:grid;grid-template-columns:1fr auto;column-gap:14px;padding:12px 12px 13px;border-bottom:1px dashed rgba(214,232,255,.3);}
+  .spec .row p{grid-column:1/-1;margin:7px 0 0;font-family:var(--sans);font-size:14.5px;line-height:1.55;color:var(--ink);max-width:none;}
+  .spec .row:last-child{border-bottom:none;}
+  .spec .row span{color:var(--dim);}
+  .spec .row b{color:var(--lamp);text-align:right;white-space:nowrap;}
+  @media (max-width:520px){ .spec .row{grid-template-columns:1fr;row-gap:2px;} .spec .row b{text-align:left;white-space:normal;} }
+  .spec.tabs{padding:0;}
+  .tablist{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1.5px solid var(--line);}
+  .tab{font:inherit;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:transparent;border:0;border-right:1px dashed rgba(214,232,255,.3);padding:12px 4px;cursor:pointer;}
+  .tab:last-child{border-right:0;}
+  .tab[aria-selected="true"]{color:var(--bp2);background:var(--lamp);font-weight:700;}
+  .tab:focus-visible{outline:2px solid var(--lamp);outline-offset:-4px;}
+  .panel{padding:16px 14px 16px;animation:panelIn .35s ease;}
+  .panel .plabel{display:block;color:var(--dim);}
+  .panel .pval{display:block;margin-top:6px;font-size:22px;color:var(--lamp);font-family:var(--sans);font-weight:800;letter-spacing:-.01em;}
+  .panel p{margin:10px 0 0;font-family:var(--sans);font-size:15px;line-height:1.6;color:var(--ink);}
+  @keyframes panelIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (max-width:400px){ .tab{font-size:10.5px;letter-spacing:.04em;} }
+  .final{margin-top:26px;font-size:clamp(26px,6vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.015em;max-width:20ch;}
+  .final span{color:var(--lamp);}
+
+  details.receipts{border-top:1px solid rgba(214,232,255,.25);border-bottom:1px solid rgba(214,232,255,.25);margin:56px 0 40px;}
+  details.receipts summary{cursor:pointer;list-style:none;padding:18px 2px;font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);font-weight:700;}
+  details.receipts summary::-webkit-details-marker{display:none;}
+  details.receipts summary::after{content:" +";color:var(--lamp);}
+  details.receipts[open] summary::after{content:" \2212";color:var(--lamp);}
+  details.receipts ul{list-style:none;padding:0 0 16px;}
+  details.receipts li{padding:11px 0;border-bottom:1px solid rgba(214,232,255,.16);font-size:14.5px;color:var(--dim);max-width:66ch;}
+  details.receipts li:last-child{border-bottom:none;}
+  details.receipts li b{color:var(--ink);font-weight:600;}
+  footer{padding:0 0 64px;color:var(--dim);font-size:15px;}
+  footer a{color:var(--lamp);text-decoration:none;font-weight:700;}
+  footer a:hover{text-decoration:underline;}
+  @media (prefers-reduced-motion:reduce){ .wall .standing,.person,.person *{transition:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">05 · One house · Four walls</div>
+    <h1>Load<br>Bearing</h1>
+    <p class="sub">An argument about failure, structure, and what holds a life up.</p>
+  </header>
+
+  <div class="plan" id="plan">
+    <span class="corner tl">Section A–A</span><span class="corner tr">Scale: 1 life = 1 house</span>
+    <svg class="house" id="house" viewBox="0 0 360 300" role="group" aria-label="A house held up by four walls: money, family, friends and home. Tap a wall to take it out; tap again to rebuild it.">
+      <defs>
+        <pattern id="bricks" width="20" height="12" patternUnits="userSpaceOnUse">
+          <path d="M0 0H20M0 6H20M5 0V6M15 6V12" class="brick" stroke="rgba(214,232,255,.55)" stroke-width="1" fill="none"/>
+        </pattern>
+        <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+          <stop offset="0" stop-color="#ffd166" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- ground -->
+      <path class="stroke" d="M8 262H352"/>
+      <path d="M8 262 l-6 8 M28 262 l-6 8 M48 262 l-6 8 M68 262 l-6 8 M88 262 l-6 8 M108 262 l-6 8 M128 262 l-6 8 M148 262 l-6 8 M168 262 l-6 8 M188 262 l-6 8 M208 262 l-6 8 M228 262 l-6 8 M248 262 l-6 8 M268 262 l-6 8 M288 262 l-6 8 M308 262 l-6 8 M328 262 l-6 8 M348 262 l-6 8" stroke="rgba(214,232,255,.45)" stroke-width="1"/>
+      <!-- light -->
+      <ellipse id="glowEl" class="lamp-glow" cx="180" cy="190" rx="120" ry="90" fill="url(#glow)"/>
+      <!-- roof + beam drawn by script -->
+      <g id="roofG">
+      <path id="roof" class="stroke" d=""/>
+      <path id="beam" class="stroke" d="" stroke-width="3"/>
+      <g id="lampG">
+        <line id="cord" x1="180" y1="110" x2="180" y2="138" stroke="var(--line)" stroke-width="1.5"/>
+        <path id="shade" class="stroke" d=""/>
+        <circle id="bulb" class="bulb" cx="180" cy="146" r="4"/>
+        <circle id="lampHit" class="lamphit" cx="180" cy="140" r="18" role="button" tabindex="0" aria-label="Lamp. Tap to try turning it on."/>
+      </g>
+      </g>
+      <!-- the person -->
+      <g id="person" class="person">
+        <circle id="head" cx="180" cy="196" r="9" class="stroke"/>
+        <circle id="eyeL" cx="177" cy="194" r="1.1" fill="var(--line)"/>
+        <circle id="eyeR" cx="183" cy="194" r="1.1" fill="var(--line)"/>
+        <path id="mouth" class="stroke" stroke-width="1.4" d=""/>
+        <path id="torso" class="stroke" d="M180 205 V236"/>
+        <path id="arms" class="stroke" d="M166 224 L180 212 L194 224"/>
+        <path id="legs" class="stroke" d="M171 262 L180 236 L189 262"/>
+      </g>
+      <!-- walls are built by script -->
+      <g id="walls"></g>
+    </svg>
+    <div class="status">
+      <span class="same" id="same">Same person.</span>
+      <span class="count" id="count">4 / 4 walls standing</span>
+    </div>
+    <p class="hint" id="hint">Tap a wall to take it out. Tap again to <b>rebuild</b> it.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="num">01</div>
+    <h2>The verdict</h2>
+    <p>When someone is failing, we look at the person: lazy, messy, unmotivated, bad with money. We rarely look at what they're standing on. The person is visible and the structure isn't, so the person takes the blame.</p>
+    <p class="quiet">Psychologists call this the fundamental attribution error: we explain other people's behavior by their character and underweight the situation they're in.</p>
+    <div class="pull">Failure gets read as a character flaw.</div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="num">02</div>
+    <h2>The verdict turns inward</h2>
+    <p>The verdict doesn't stay outside. People adopt it about themselves and respond the only way the verdict allows: they try harder. But effort can't fix a structural problem, so every failed attempt looks like more proof. Eventually, they decide they're just broken and give up.</p>
+    <p>But the problem was never effort.</p>
+    <div class="pull">The frame doesn't just get the diagnosis wrong. It hides the fix.</div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="num">03</div>
+    <h2>The walls</h2>
+    <p>A life stands on load-bearing structures. A stable family gives you support, encouragement and a safe place to develop. Money gives you a launching pad and room to make mistakes. Friends catch you when family can't. A home with a system keeps daily life from eating your attention.</p>
+    <div class="pull">You don't notice any of them while they hold. You only notice when one is gone.</div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="num">04</div>
+    <h2>Same person, different building</h2>
+    <p>The cleanest test is to hold the person constant and change the structure.</p>
+    <div class="spec tabs" id="cases">
+      <div class="tablist" role="tablist" aria-label="Same person, different structure"><button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0">Farmers</button><button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Neighborhood</button><button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">City</button><button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Casino</button></div>
+      <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+        <span class="plabel">Same farmer, before vs. after harvest</span><b class="pval">up to ~10 IQ points</b>
+        <p>Sugarcane farmers in India are paid once a year. Tested before harvest, when money was tight, they did worse on cognitive tests than after it. Nothing about the farmer changed. Worrying about money took up the bandwidth.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+        <span class="plabel">Moved to a lower-poverty area before 13</span><b class="pval">+31% income by mid-20s</b>
+        <p>Families who won a housing voucher moved out of high-poverty projects. The kids who moved young grew up to earn about a third more. Same kids, different neighborhood.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <span class="plabel">Poorest-fifth kid reaching the top fifth, Charlotte vs. San Jose</span><b class="pval">4.4% vs. 12.9%</b>
+        <p>Two kids start at the same rung. The one growing up in San Jose has nearly three times the odds of reaching the top. Same starting point, different city.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <span class="plabel">Kids' behavior problems after casino payments lifted families out of poverty</span><b class="pval">fell to never-poor levels</b>
+        <p>A casino on the Eastern Band of Cherokee reservation began paying every member a share of its revenue. Kids whose families crossed out of poverty ended up behaving like kids who had never been poor. Same families, more money.</p>
+      </div>
+    </div>
+    <p>Aravind Adiga's novel <i>The White Tiger</i> makes the same point in fiction. Its narrator, Balram, grows up in what he calls the Darkness: the poor villages of rural India, where caste and debt decide who you're allowed to become. In the city of Bangalore, he says, "if a man wants to be good, he can be good." The people are the same. The choice to be moral exists in one place and not the other.</p>
+    <div class="pull">Freedom isn't a trait. It's a choice the structure holds open.</div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="num">05</div>
+    <h2>Some load is built in</h2>
+    <p>Some people carry weight the world adds on before they've done anything. Disability, race and gender don't make a person weaker. They add load, so the same result takes more effort.</p>
+    <div class="spec">
+      <div class="row"><span>Identical résumés, white-sounding name</span><b>50% more callbacks</b></div>
+      <div class="row"><span>Equal candidates, mother vs. not (lab study)</span><b>47% vs. 84% recommended for hire</b></div>
+      <div class="row"><span>Employed, ages 16–64, with vs. without a disability</span><b>38% vs. 75%</b></div>
+    </div>
+    <p class="quiet">Fathers in the same hiring study weren't penalized. Some of them came out ahead.</p>
+    <div class="pull">It's not a flaw in the person. It's how the building was drawn.</div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="num">06</div>
+    <h2>Some structures feed on you</h2>
+    <p>Some people are inside a structure that holds them up only so it can take from them. Balram's village has plenty of structure: landlords who own the land, loans that come due the moment a family can't pay, debts that turn a whole family into servants.</p>
+    <p>Zoom out and the same shape shows up in society at large, wherever an economy keeps people working just to survive and never lets them get far enough ahead to choose. In <i>The Identity Machine</i> I call this predatory scaffolding. A healthy scaffold works toward the day you don't need it. A predatory one keeps you dependent, and treats your independence as the threat.</p>
+    <div class="pull">A structure can hold you up or hold you down.</div>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="num">07</div>
+    <h2>It compounds</h2>
+    <p>The walls hold each other up. A stable family gives you a safe place to develop and a financial floor to launch from. Money buys time and opportunity: room to learn, to take risks, and to keep a home in order. A stable home gives you a base to build everything else from. Friends catch you when family can't, and open doors money can't. Someone with all four walls doesn't have four separate advantages. Each one strengthens the others, so the gap between two people widens every year. Sociologists call this cumulative advantage.</p>
+    <p>It runs the other way too. In the largest study of childhood adversity, hardships didn't just add up, they stacked: people with four or more kinds had 4–12× the risk of addiction and depression as adults.</p>
+    <div class="pull">Structure doesn't just add up. It multiplies.</div>
+  </section>
+
+  <section class="step" id="s8">
+    <div class="num">08</div>
+    <h2>The collapse</h2>
+    <p>That's why real failure rarely has one cause. It's family, money, home and mental health coming down in the same stretch, each fall putting more weight on whatever is still standing. From outside, it looks like a person falling apart.</p>
+    <div class="pull">But it's really a building losing its load-bearing walls.</div>
+  </section>
+
+  <section class="step" id="s9">
+    <div class="num">09</div>
+    <h2>The fix is structural</h2>
+    <p>If the problem is structural, so is the fix. Trying harder inside a broken structure only wears you out. Self-control research shows this: people with high self-control don't resist temptation harder. They arrange their lives so they run into it less. What looks like willpower is mostly structure.</p>
+    <p>The same goes for a messy house. If clutter keeps coming back, cleaning harder won't fix it. Marie Kondo's solution is structural: get rid of what you don't need, then give everything left a place.</p>
+    <p>So the rebuild starts with the walls, one brick at a time. Remembering that it's the structure, not your sense of self, is what makes rebuilding possible. If failure is who you are, there's nothing to fix. If it's structure, there is.</p>
+    <p class="final">You're not broken. <span>You're in a structure that can't hold you.</span></p>
+  </section>
+
+  <details class="receipts">
+    <summary>Receipts</summary>
+    <ul>
+      <li><b>We blame character, not circumstance.</b> Lee Ross named the tendency to explain behavior by personality instead of situation the "fundamental attribution error." (Ross, "The Intuitive Psychologist and His Shortcomings," 1977.)</li>
+      <li><b>Same farmer, before and after harvest.</b> Indian sugarcane farmers scored lower on cognitive tests before harvest, when poor, than after it; the authors rule out time, nutrition, effort and stress as the cause and put the gap at up to about 10 IQ points. (Mani, Mullainathan, Shafir &amp; Zhao, "Poverty Impedes Cognitive Function," <i>Science</i>, 2013.)</li>
+      <li><b>Same kids, better neighborhood.</b> In the Moving to Opportunity experiment, children whose families used a voucher to move to a lower-poverty area before age 13 earned 31% more in their mid-twenties. (Chetty, Hendren &amp; Katz, <i>American Economic Review</i>, 2016.)</li>
+      <li><b>Same kid, different city.</b> A child born into the bottom fifth of incomes has a 4.4% chance of reaching the top fifth in Charlotte and 12.9% in San Jose. (Chetty, Hendren, Kline &amp; Saez, "Where Is the Land of Opportunity?", <i>Quarterly Journal of Economics</i>, 2014.)</li>
+      <li><b>Same families, more money.</b> When a casino opened on the Eastern Band of Cherokee reservation and paid every member an annual income supplement, behavioral symptoms among children whose families moved out of poverty fell to the level of children who had never been poor. (Costello, Compton, Keeler &amp; Angold, "Relationships Between Poverty and Psychopathology: A Natural Experiment," <i>JAMA</i>, 2003.)</li>
+      <li><b>Same people, different structure.</b> Aravind Adiga's <i>The White Tiger</i> (2008) contrasts the Darkness, where caste, debt and landlords decide a life, with Bangalore, where the narrator says a man who wants to be good can be.</li>
+      <li><b>Race.</b> Identical résumés with white-sounding names received 50% more interview callbacks than those with Black-sounding names. (Bertrand &amp; Mullainathan, "Are Emily and Greg More Employable than Lakisha and Jamal?", <i>American Economic Review</i>, 2004.)</li>
+      <li><b>Gender.</b> In a lab study, evaluators would hire 84% of equally qualified women without children but 47% of mothers; an audit of real employers found the same penalty for mothers and none for fathers. (Correll, Benard &amp; Paik, "Getting a Job: Is There a Motherhood Penalty?", <i>American Journal of Sociology</i>, 2007.)</li>
+      <li><b>Disability.</b> In 2025, 38.1% of people ages 16–64 with a disability were employed, against 74.8% of those without. (U.S. Bureau of Labor Statistics, "People with a Disability: Labor Force Characteristics," 2026.)</li>
+      <li><b>Predatory scaffolding.</b> A structure that supports a person in a way that keeps them dependent, and treats their independence as the danger. (Gadd, <a href="https://www.researchgate.net/publication/397869701_The_Identity_Machine_Coherence_Under_Tension_and_the_Architecture_of_Identity" style="color:var(--lamp)">The Identity Machine</a>.)</li>
+      <li><b>Advantage compounds.</b> Robert K. Merton described how early advantages accumulate into larger ones over time, the "Matthew effect." (Merton, "The Matthew Effect in Science," 1968.)</li>
+      <li><b>Adversity stacks.</b> People with four or more categories of childhood adversity had 4- to 12-fold higher risks of alcoholism, drug abuse and depression than people with none, with risk rising step by step with each added category. (Felitti et al., the Adverse Childhood Experiences Study, <i>American Journal of Preventive Medicine</i>, 1998.)</li>
+      <li><b>Clutter is a system problem.</b> Marie Kondo's method discards first and organizes second, giving every remaining thing a place. (<i>The Life-Changing Magic of Tidying Up</i>, 2014.)</li>
+      <li><b>Self-control is mostly structure.</b> People high in trait self-control avoid temptation rather than merely resisting it. (Ent, Baumeister &amp; Tice, "Trait self-control and the avoidance of temptation," <i>Personality and Individual Differences</i>, 2015.)</li>
+    </ul>
+  </details>
+
+  <footer>
+    <p>This page argues one thing and then stops. If it changed how you see someone who's struggling, including yourself, it worked.</p>
+    <p style="margin-top:16px;"><a href="index.html">&larr; back to the index</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var BEAM=110, GROUND=262;
+  var W=[ {k:'family', label:'FAMILY',  x:30,  w:26, fall:'-82deg'},
+          {k:'money',  label:'MONEY',   x:112, w:22, fall:'-78deg'},
+          {k:'friends',label:'FRIENDS', x:226, w:22, fall:'78deg'},
+          {k:'home',   label:'HOME',    x:304, w:26, fall:'82deg'} ];
+  var down={}; W.forEach(function(w){down[w.k]=false;});
+  var lastOut=null;
+  var wallsG=document.getElementById('walls');
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+
+  W.forEach(function(w,i){
+    var g=el('g',{'class':'wall','role':'button','tabindex':'0','aria-pressed':'false','aria-label':w.label.toLowerCase()+' wall, standing'},wallsG);
+    g.style.setProperty('--fall',w.fall);
+    var h=GROUND-BEAM;
+    el('rect',{'class':'ghost',x:w.x,y:BEAM,width:w.w,height:h},g);
+    var st=el('g',{'class':'standing'},g);
+    el('rect',{'class':'body',x:w.x,y:BEAM,width:w.w,height:h,fill:'url(#bricks)'},st);
+    el('rect',{x:w.x,y:BEAM,width:w.w,height:h,fill:'rgba(214,232,255,.08)'},st);
+    var c1=el('path',{'class':'crack c1',d:'M'+(w.x+w.w*.3)+' '+(BEAM+30)+' l6 10 l-5 9 l7 12'},st);
+    var c2=el('path',{'class':'crack c2',d:'M'+(w.x+w.w*.7)+' '+(BEAM+70)+' l-6 9 l5 10 l-7 11 l6 9 M'+(w.x+w.w*.2)+' '+(BEAM+100)+' l8 6 l-3 9'},st);
+    var c3=el('path',{'class':'crack c3',d:'M'+(w.x+2)+' '+(BEAM+8)+' l'+(w.w-4)+' 14 M'+(w.x+w.w-2)+' '+(BEAM+128)+' l-'+(w.w-6)+' 10'},st);
+    var rub=el('g',{'class':'rubble'},g);
+    for(var r=0;r<7;r++){
+      el('rect',{x:w.x-10+r*((w.w+20)/7),y:GROUND-8-(r%3)*5,width:9,height:5,'class':'body',transform:'rotate('+((r*37)%30-15)+' '+(w.x+r*5)+' '+(GROUND-6)+')'},rub);
+    }
+    el('text',{'class':'lbl',x:w.x+w.w/2,y:GROUND+24},g).textContent=w.label;
+    el('rect',{'class':'hit',x:w.x-8,y:BEAM,width:w.w+16,height:GROUND-BEAM+32},g);
+    w.g=g; w.cracks=[c1,c2,c3]; w.st=st;
+    function toggle(){
+      if(w.busy) return;
+      if(!down[w.k]){ down[w.k]=true; lastOut=w; g.classList.add('down'); update(); }
+      else rebuild(w);
+    }
+    g.addEventListener('click',toggle);
+    g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+  });
+
+  // rebuild brick by brick: the wall rises in courses from the ground
+  function rebuild(w){
+    w.busy=true;
+    var clipId='clip-'+w.k, defs=document.querySelector('#house defs');
+    var cp=el('clipPath',{id:clipId},defs); var cr=el('rect',{x:w.x-30,y:GROUND,width:w.w+60,height:0},cp);
+    down[w.k]=false;
+    w.g.classList.remove('down');
+    w.st.style.transition='none'; w.st.style.transform='none'; w.st.style.opacity='1';
+    w.st.setAttribute('clip-path','url(#'+clipId+')');
+    var courses=Math.ceil((GROUND-BEAM)/6), i=0;
+    var t=setInterval(function(){
+      i++; var hgt=Math.min(i*6,GROUND-BEAM);
+      cr.setAttribute('y',GROUND-hgt); cr.setAttribute('height',hgt);
+      if(i>=courses){ clearInterval(t); w.st.removeAttribute('clip-path'); cp.remove();
+        w.st.style.transition=''; w.st.style.transform=''; w.st.style.opacity=''; w.busy=false; update(); }
+    }, 28);
+    update(true);
+  }
+
+  var roof=document.getElementById('roof'), beam=document.getElementById('beam');
+  var cord=document.getElementById('cord'), shade=document.getElementById('shade'), bulb=document.getElementById('bulb');
+  var glow=document.getElementById('glowEl'), person=document.getElementById('person');
+  var head=document.getElementById('head'), torso=document.getElementById('torso'), arms=document.getElementById('arms'), legs=document.getElementById('legs');
+  var same=document.getElementById('same'), count=document.getElementById('count');
+
+  function update(rebuilding){
+    var nDown=W.filter(function(w){return down[w.k];}).length;
+    var roofG=document.getElementById('roofG'), lampG=document.getElementById('lampG');
+    // one wall out: the beam sags over the gap. two out: the roof tips. three or more: it comes down.
+    var drop= nDown===1 ? 8 : 0;
+    var pts=[[14,BEAM]].concat(W.map(function(w){
+      return [w.x+w.w/2, BEAM+(down[w.k]? drop : 0)];
+    })).concat([[346,BEAM+((nDown===1 && down[W[3].k])? drop : 0)]]);
+    if(nDown===1 && down[W[0].k]) pts[0][1]=BEAM+drop;
+    var d='M'+pts[0][0]+' '+pts[0][1];
+    for(var i=1;i<pts.length;i++){ var p0=pts[i-1],p1=pts[i],mx=(p0[0]+p1[0])/2; d+=' Q'+mx+' '+((p0[1]+p1[1])/2)+' '+p1[0]+' '+p1[1]; }
+    beam.setAttribute('d',d);
+    var mid=(pts[2][1]+pts[3][1])/2;
+    roof.setAttribute('d','M'+pts[0][0]+' '+pts[0][1]+' L180 40 L'+pts[pts.length-1][0]+' '+pts[pts.length-1][1]);
+    // which way does it tip? away from the walls still standing
+    var standing=W.filter(function(w){return !down[w.k];});
+    var dir=1;
+    if(standing.length){
+      var mean=standing.reduce(function(a,w){return a+w.x+w.w/2;},0)/standing.length;
+      if(Math.abs(mean-180)>6) dir = mean>180 ? -1 : 1;
+      else dir = (lastOut && lastOut.x+lastOut.w/2<180) ? -1 : 1;
+    } else dir = (lastOut && lastOut.x+lastOut.w/2<180) ? -1 : 1;
+    roofG.classList.toggle('fallen', nDown>=3);
+    var mean2 = standing.length ? standing.reduce(function(a,w){return a+w.x+w.w/2;},0)/standing.length : 180;
+    var balanced = nDown===2 && Math.abs(mean2-180)<=6;
+    if(balanced){
+      roofG.style.transform='none';
+      var middleOut = down[W[1].k] && down[W[2].k];
+      // middle out: the roof caves in. ends out: both eaves fold down.
+      var bp = middleOut
+        ? [[14,BEAM],[43,BEAM],[120,BEAM+34],[180,BEAM+58],[240,BEAM+34],[317,BEAM],[346,BEAM]]
+        : [[14,BEAM+58],[43,BEAM+46],[123,BEAM],[180,BEAM+4],[237,BEAM],[317,BEAM+46],[346,BEAM+58]];
+      var bd='M'+bp[0][0]+' '+bp[0][1]; for(var j=1;j<bp.length;j++) bd+=' L'+bp[j][0]+' '+bp[j][1];
+      beam.setAttribute('d',bd);
+      roof.setAttribute('d', middleOut
+        ? 'M14 '+BEAM+' L120 '+(BEAM-30)+' L180 '+(BEAM+50)+' L240 '+(BEAM-30)+' L346 '+BEAM
+        : 'M14 '+(BEAM+58)+' L123 '+(BEAM-40)+' L180 64 L237 '+(BEAM-40)+' L346 '+(BEAM+58));
+      mid = middleOut ? BEAM+58 : BEAM+4;
+    } else if(nDown===2){
+      var edge = dir<0 ? standing.reduce(function(a,w){return w.x<a.x?w:a;}) : standing.reduce(function(a,w){return w.x>a.x?w:a;});
+      var px = dir<0 ? edge.x : edge.x+edge.w;
+      roofG.style.transformOrigin=px+'px '+BEAM+'px';
+      roofG.style.transform='rotate('+(dir*17)+'deg)';
+    } else if(nDown>=3){
+      roofG.style.transformOrigin='180px '+BEAM+'px';
+      roofG.style.transform='translate('+(dir*34)+'px,'+(nDown===4?132:118)+'px) rotate('+(dir*(nDown===4?3:9))+'deg) scale(.92)';
+    } else {
+      roofG.style.transform='none';
+    }
+    lampG.style.opacity = (nDown>=3 || (balanced && down[W[1].k] && down[W[2].k])) ? 0 : 1;
+    cord.setAttribute('y1',mid); cord.setAttribute('y2',mid+26);
+    shade.setAttribute('d','M171 '+(mid+38)+' L174 '+(mid+28)+' L186 '+(mid+28)+' L189 '+(mid+38)+' Z');
+    bulb.setAttribute('cy',mid+40);
+    var light=[1,.55,.12,0,0][nDown];
+    glow.style.opacity=light; bulb.style.fill= nDown===0 ? 'var(--lamp)' : (nDown<3 ? '#b8a067' : 'rgba(214,232,255,.25)');
+    // cracks spread: every standing wall carries more as others fall
+    W.forEach(function(w){
+      var lvl= down[w.k] ? 0 : nDown;
+      w.cracks.forEach(function(c,j){ c.style.opacity = lvl>j ? 1 : 0; });
+      w.g.setAttribute('aria-pressed', down[w.k] ? 'true':'false');
+      w.g.setAttribute('aria-label', w.label.toLowerCase()+' wall, '+(down[w.k]?'down. Tap to rebuild':'standing. Tap to take it out'));
+    });
+    // the person: same person, carrying more
+    var slump=[0,3,7,12,20][nDown];
+    head.setAttribute('cy',196+slump+ (nDown>=3?2:0)); head.setAttribute('cx',180+(nDown>=2?3:0)+(nDown>=4?2:0));
+    // the face: smile with the walls up, frown as they come down
+    var hx=+head.getAttribute('cx'), hy=+head.getAttribute('cy');
+    document.getElementById('eyeL').setAttribute('cx',hx-3); document.getElementById('eyeL').setAttribute('cy',hy-2);
+    document.getElementById('eyeR').setAttribute('cx',hx+3); document.getElementById('eyeR').setAttribute('cy',hy-2);
+    var my = nDown===0 ? hy+2.5 : nDown===1 ? hy+3.5 : hy+4.5;
+    var curve = [3.2, 0, -2.6, -3.2, -3.2][nDown];
+    document.getElementById('mouth').setAttribute('d','M'+(hx-3.5)+' '+my+' Q'+hx+' '+(my+curve)+' '+(hx+3.5)+' '+my);
+    torso.setAttribute('d','M180 '+(205+slump)+' Q'+(180+nDown*2)+' '+(222+slump/2)+' 180 236');
+    arms.setAttribute('d', nDown<2 ? 'M166 '+(224+slump)+' L180 '+(212+slump)+' L194 '+(224+slump)
+                                   : 'M170 '+(234+slump/3)+' L180 '+(214+slump)+' L190 '+(234+slump/3));
+    legs.setAttribute('d', nDown<4 ? 'M171 262 L180 236 L189 262' : 'M164 262 L180 244 L196 262');
+    count.textContent=(4-nDown)+' / 4 walls standing';
+    var lines=['Same person. Lights on.','Same person. The others carry its weight.','Same person. The roof is going.','Same person. The roof came down.','Same person. No structure left.'];
+    same.textContent=lines[nDown];
+  }
+  update();
+
+  // trying harder doesn't turn the light on
+  var lampHit=document.getElementById('lampHit'), msgT=null;
+  function tryLamp(){
+    var nDown=W.filter(function(w){return down[w.k];}).length;
+    if(nDown===0){ bulb.classList.remove('flicker'); void bulb.offsetWidth; return; }
+    [bulb,glow].forEach(function(e){ e.classList.remove('flicker'); void e.getBoundingClientRect(); e.classList.add('flicker'); });
+    same.textContent="Trying harder doesn't turn the light on.";
+    clearTimeout(msgT); msgT=setTimeout(function(){ update(); },2400);
+  }
+  lampHit.addEventListener('click',tryLamp);
+  lampHit.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tryLamp(); } });
+})();
+
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('#cases .tab'));
+  function pick(i,focus){
+    tabs.forEach(function(t,j){
+      var on=i===j; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1;
+      var p=document.getElementById(t.getAttribute('aria-controls')); if(on) p.removeAttribute('hidden'); else p.setAttribute('hidden','');
+    });
+    if(focus) tabs[i].focus();
+  }
+  // keep the box one height so the page doesn't jump between tabs
+  function lock(){
+    var ps=[].slice.call(document.querySelectorAll('#cases .panel')), h=0;
+    ps.forEach(function(p){ p.style.minHeight=''; var was=p.hidden; p.hidden=false; h=Math.max(h,p.offsetHeight); p.hidden=was; });
+    ps.forEach(function(p){ p.style.minHeight=h+'px'; });
+  }
+  lock(); window.addEventListener('resize',lock);
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(i);});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();pick((i+1)%tabs.length,true);}
+      if(e.key==='ArrowLeft'){e.preventDefault();pick((i+tabs.length-1)%tabs.length,true);}
+    });
+  });
+})();
+</script>
+
+  <script data-goatcounter="https://beccagadd.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js">
+        </script>
+<script>
+  // second GoatCounter site (rebeccagadd): count.js only reports to the first data-goatcounter tag,
+  // so mirror the same pageview to the second site once it has loaded.
+  (function(){
+    var sent=false, tries=0;
+    function send(){
+      if(sent) return true;
+      if(!window.goatcounter || !window.goatcounter.url) return false;
+      if('visibilityState' in document && document.visibilityState!=='visible') return false;
+      var u=window.goatcounter.url();
+      sent=true;
+      if(!u) return true;
+      u=u.replace('//beccagadd.goatcounter.com/','//rebeccagadd.goatcounter.com/');
+      try{ if(navigator.sendBeacon){ navigator.sendBeacon(u); } else { new Image().src=u; } }catch(e){}
+      return true;
+    }
+    var t=setInterval(function(){ if(send() || ++tries>600) clearInterval(t); },100);
+    document.addEventListener('visibilitychange', send);
+  })();
+</script>
+<script>try{var k='arguments-seen',a=JSON.parse(sessionStorage.getItem(k)||'[]');if(a.indexOf('load-bearing')<0){a.push('load-bearing');sessionStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
+</body>
+</html>

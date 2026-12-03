@@ -161,7 +161,7 @@
 
   /* ---------- read marks ---------- */
   .etitle .t{position:relative;}
-  /* grand master pop-up */
+  /* grandmaster pop-up */
   .gm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(23,17,20,.42);opacity:0;pointer-events:none;transition:opacity .3s ease;}
   .gm.open{opacity:1;pointer-events:auto;cursor:pointer;}
   .gm-card{position:relative;width:min(290px,100%);background:#fffaf7;border:2px solid var(--ink);border-radius:18px;padding:22px 20px 20px;text-align:center;box-shadow:0 12px 32px rgba(23,17,20,.18);transform:scale(.92);transition:transform .3s ease;}
@@ -172,6 +172,7 @@
   .gm.open .gm-berries span:nth-child(2){animation-delay:.12s}
   .gm.open .gm-berries span:nth-child(3){animation-delay:.24s}
   .gm.open .gm-berries span:nth-child(4){animation-delay:.36s}
+  .gm.open .gm-berries span:nth-child(5){animation-delay:.48s}
   @keyframes berry{to{opacity:1;transform:translateY(0) rotate(var(--r,0deg));}}
   .gm-kicker{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
   .gm-title{margin-top:8px;font-size:21px;font-weight:800;line-height:1.1;letter-spacing:-.015em;}
@@ -283,14 +284,14 @@
     </li>
 
     <li>
-      <div class="entry pending">
+      <a class="entry" href="load-bearing.html">
         <span class="eno">05</span>
         <span>
           <span class="etitle"><span class="t">Load Bearing</span></span>
-          <span class="ethesis" style="display:block">A life does not fail for lack of effort. It fails for lack of structure.</span>
+          <span class="ethesis" style="display:block">You're not broken. You're in a structure that can't hold you.</span>
         </span>
-        <span class="estatus pending">Coming Soon</span>
-      </div>
+        <span class="estatus live">Argued</span>
+      </a>
     </li>
 
   </ol>
@@ -409,14 +410,14 @@
 
 <div class="gm" id="gm" role="dialog" aria-modal="true" aria-labelledby="gm-title">
   <div class="gm-card">
-    <div class="gm-berries" aria-hidden="true"><span style="--r:-10deg"></span><span style="--r:6deg"></span><span style="--r:-4deg"></span><span style="--r:12deg"></span></div>
-    <div class="gm-kicker">4 / 4 read</div>
-    <div class="gm-title" id="gm-title">Congrats, you're an<br><b style="white-space:nowrap">argument grand master</b>.</div>
+    <div class="gm-berries" aria-hidden="true"><span style="--r:-10deg"></span><span style="--r:6deg"></span><span style="--r:-4deg"></span><span style="--r:12deg"></span><span style="--r:-8deg"></span></div>
+    <div class="gm-kicker">5 / 5 read</div>
+    <div class="gm-title" id="gm-title">Congrats, you're an<br><b style="white-space:nowrap">argument grandmaster</b>.</div>
   </div>
 </div>
 <script>
 (function(){
-  var SLUGS=['loss-function','null-pointer','empty-seats','shuffle-off'];
+  var SLUGS=['loss-function','null-pointer','empty-seats','shuffle-off','load-bearing'];
   var gm=document.getElementById('gm');
   /* a refresh of the home page starts the collection over */
   try{ var nav=performance.getEntriesByType('navigation')[0]; if(nav&&nav.type==='reload'){ sessionStorage.removeItem('arguments-seen'); sessionStorage.removeItem('arguments-grandmaster'); } }catch(e){}
