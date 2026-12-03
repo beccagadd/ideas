@@ -69,8 +69,8 @@
   .wall.down .rubble{opacity:1;}
   .lamp-glow{transition:opacity .5s;}
   #glowEl,#person,#lampG,#roof,#beam,#roofG{pointer-events:none;}
-  #roofG{transform-box:view-box;transition:transform .85s cubic-bezier(.6,0,.8,.4);}
-  #roofG.fallen{transition:transform .7s cubic-bezier(.7,0,1,.6);}
+  #roofG{transform-box:view-box;transition:transform .85s cubic-bezier(.6,0,.8,.4),transform-origin .85s cubic-bezier(.6,0,.8,.4);}
+  #roofG.fallen{transition:transform .7s cubic-bezier(.7,0,1,.6),transform-origin .7s cubic-bezier(.7,0,1,.6);}
   #lampG{transition:opacity .3s;}
   .lamphit{fill:transparent;pointer-events:all;cursor:pointer;outline:none;}
   .lamphit:focus-visible{stroke:var(--lamp);stroke-width:2;}
@@ -418,9 +418,16 @@
       var px = dir<0 ? edge.x : edge.x+edge.w;
       roofG.style.transformOrigin=px+'px '+BEAM+'px';
       roofG.style.transform='rotate('+(dir*17)+'deg)';
-    } else if(nDown>=3){
+    } else if(nDown===3){
+      // one wall left: the roof leans on it like a lean-to, far edge on the ground
+      var last=standing[0], px3=last.x+last.w/2;
+      var reach = dir<0 ? px3-14 : 346-px3;
+      var ang = Math.asin(Math.min(1,(GROUND-BEAM)/reach))*180/Math.PI;
+      roofG.style.transformOrigin=px3+'px '+BEAM+'px';
+      roofG.style.transform='rotate('+(dir*ang)+'deg)';
+    } else if(nDown===4){
       roofG.style.transformOrigin='180px '+BEAM+'px';
-      roofG.style.transform='translate('+(dir*34)+'px,'+(nDown===4?132:118)+'px) rotate('+(dir*(nDown===4?3:9))+'deg) scale(.92)';
+      roofG.style.transform='translate('+(dir*34)+'px,132px) rotate('+(dir*3)+'deg) scale(.92)';
     } else {
       roofG.style.transform='none';
     }
