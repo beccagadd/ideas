@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressure Vessel — an argument, not a product</title>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><g transform='rotate(12 13 13)'><path d='M20.5 6.5 C23 4.5 25 5 25.5 5.5 C24.5 7.5 23 8.2 21.5 8.5 C23 9.5 23.4 11 23.2 12 C20.8 11.8 19.4 10.6 18.8 9.2 Z' fill='%237fae84' stroke='%235e8f64' stroke-width='0.9'/><path d='M13 5.6 C6.8 5.6 2.4 10 2.6 14.6 C2.8 19.6 8 24 13 24 C18 24 22.4 19 22.4 14 C22.4 9.4 18.4 5.6 13 5.6 Z' fill='%23e6332f' stroke='%23b2211e' stroke-width='1.2'/><g fill='%23fdf3c9'><circle cx='8.4' cy='11.4' r='1.1'/><circle cx='13.4' cy='9.8' r='1.1'/><circle cx='17.8' cy='12.2' r='1.1'/><circle cx='6.9' cy='16.2' r='1.1'/><circle cx='11.6' cy='14.6' r='1.1'/><circle cx='16.2' cy='16.8' r='1.1'/><circle cx='10.2' cy='19.6' r='1.1'/><circle cx='14.6' cy='20.6' r='1.1'/></g></g></svg>">
+<meta name="description" content="Identity isn't a label. It's the pattern that holds under tension. An argument about what a self is for.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pressure Vessel">
+<meta property="og:description" content="Identity isn't a label. It's the pattern that holds under tension.">
+<meta property="og:url" content="https://beccagadd.github.io/ideas/pressure-vessel.html">
+<meta property="og:image" content="https://beccagadd.github.io/ideas/og-card-pressure-vessel.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pressure Vessel">
+<meta name="twitter:description" content="Identity isn't a label. It's the pattern that holds under tension.">
+<meta name="twitter:image" content="https://beccagadd.github.io/ideas/og-card-pressure-vessel.png">
+<style>
+  :root{
+    --bg:#1b1d20;
+    --panel:#24272b;
+    --ink:#efe9dd;
+    --dim:#bdb4a5;
+    --muted:#8d8579;
+    --brass:#d6a44a;
+    --hot:#e5533d;
+    --cool:#7fc7b5;
+    --line:rgba(239,233,221,.85);
+    --mono:"SF Mono","Cascadia Code","Fira Code","Courier New",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background-color:var(--bg);
+    background-image:radial-gradient(rgba(239,233,221,.07) 1.2px, transparent 1.4px);
+    background-size:28px 28px;
+    color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+  header{padding:64px 0 18px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:700;}
+  h1{font-size:clamp(46px,11vw,84px);line-height:.95;letter-spacing:-.02em;margin:14px 0 14px;font-weight:800;}
+  .sub{font-size:19px;color:var(--dim);max-width:34ch;}
+
+  /* ---------- the argument ---------- */
+  .step{padding:34px 0 6px;border-top:1px solid rgba(239,233,221,.18);margin-top:34px;}
+  .step:first-of-type{border-top:none;margin-top:8px;padding-top:22px;}
+  .num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--brass);font-weight:700;}
+  .step h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:8px 0 14px;font-weight:800;}
+  .step p{max-width:62ch;margin-bottom:14px;}
+  .step p.quiet{color:var(--dim);}
+  .pull{margin:18px 0 6px;padding:2px 0 2px 16px;border-left:3px solid var(--brass);font-size:21px;line-height:1.35;font-weight:800;max-width:30ch;}
+  .final{margin-top:26px;font-size:clamp(26px,6vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.015em;max-width:20ch;}
+  .final span{color:var(--brass);}
+  .spec{margin:18px 0;border:1.5px solid rgba(239,233,221,.5);border-radius:6px;background:var(--panel);font-family:var(--mono);font-size:13px;}
+  .spec .row{padding:12px 14px 13px;border-bottom:1px dashed rgba(239,233,221,.22);}
+  .spec .row:last-child{border-bottom:none;}
+  .spec .row b{color:var(--brass);letter-spacing:.08em;text-transform:uppercase;font-size:12px;}
+  .spec .row p{margin:6px 0 0;font-family:var(--sans);font-size:15px;line-height:1.55;max-width:none;}
+  .spec .row i{color:var(--dim);font-style:normal;}
+
+  /* ---------- the machine ---------- */
+  .rig{margin:24px 0 8px;border:1.5px solid rgba(239,233,221,.5);border-radius:8px;background:var(--panel);padding:14px 12px 14px;position:relative;}
+  .rig .corner{position:absolute;top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;}
+  .rig .tl{left:12px}.rig .tr{right:12px}
+  svg.machine{display:block;width:100%;height:auto;margin-top:12px;overflow:visible;}
+  .shell{fill:none;stroke:var(--line);stroke-width:2;}
+  .ring{fill:none;stroke:var(--brass);stroke-width:2;opacity:0;transition:opacity .9s ease;}
+  .ring.on{opacity:.9;}
+  .tring{fill:none;stroke:var(--line);stroke-width:1.6;opacity:.75;transition:opacity .6s,stroke .6s;}
+  .tring.gone{opacity:0;}
+  #them.empty .shell{stroke:var(--hot);stroke-dasharray:5 4;}
+  #themBody{transition:opacity .08s;}
+  #them.blown #themBody,#you.blown #youCrush{opacity:0;}
+  .rig.dead .controls button{opacity:.35;}
+  .status .reset{font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink);background:transparent;border:1.5px solid rgba(239,233,221,.45);border-radius:5px;padding:7px 12px;text-decoration:none;cursor:pointer;}
+  .status .reset:hover,.status .reset:focus-visible{border-color:var(--brass);color:var(--brass);outline:none;}
+  .status{align-items:center;}
+  .shard{fill:var(--panel);stroke:var(--line);stroke-width:1.6;stroke-linejoin:round;}
+  .rig.jolt{animation:jolt .45s ease-out;}
+  @keyframes jolt{0%{transform:translate(0,0)}15%{transform:translate(-5px,3px)}30%{transform:translate(5px,-3px)}45%{transform:translate(-3px,2px)}60%{transform:translate(2px,-1px)}100%{transform:none}}
+  .press{transition:fill-opacity .7s ease;}
+  #youBody{transform-box:view-box;transform-origin:105px 171px;transition:transform .7s cubic-bezier(.3,1.4,.6,1);}
+  .needle{transform-box:view-box;transition:transform .45s cubic-bezier(.3,1.5,.6,1);}
+  .needle.slow{transition:transform 1.8s cubic-bezier(.4,0,.2,1);}
+  .needle line{stroke:var(--hot);stroke-width:2.4;stroke-linecap:round;}
+  .face{fill:#17191c;stroke:var(--brass);stroke-width:2.5;}
+  .tick{stroke:var(--dim);stroke-width:1.2;}
+  .redzone{fill:none;stroke:var(--hot);stroke-width:4;opacity:.85;}
+  .shake{animation:shake .35s linear infinite;}
+  @keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(1.2px,-.6px)}75%{transform:translate(-1.2px,.6px)}}
+  #tape{opacity:0;transition:opacity .35s;}
+  #tape.on{opacity:1;}
+  .crack{fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;opacity:0;transition:opacity .4s;}
+  .crack.on{opacity:1;}
+  #pipe{opacity:0;transition:opacity .5s;}
+  #pipe.on{opacity:1;}
+  #flow{stroke:var(--hot);stroke-width:2;stroke-dasharray:4 7;animation:flow .7s linear infinite;animation-play-state:paused;}
+  #pipe.on #flow{animation-play-state:running;}
+  @keyframes flow{to{stroke-dashoffset:-11}}
+  .puff{fill:rgba(239,233,221,.55);}
+  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;fill:var(--dim);text-anchor:middle;}
+  .controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
+  .controls button,.add{font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink);background:transparent;border:1.5px solid rgba(239,233,221,.45);border-radius:5px;padding:11px 4px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;}
+  .controls button:hover,.controls button:focus-visible{border-color:var(--brass);color:var(--brass);outline:none;}
+  .add{display:block;width:100%;margin-top:12px;background:var(--hot);border-color:var(--hot);color:#fff;font-size:13px;}
+  .add:hover,.add:focus-visible{filter:brightness(1.08);outline:2px solid var(--ink);outline-offset:2px;}
+  #bHold{border-color:var(--cool);color:var(--cool);}
+  .sides{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;text-align:center;}
+  .sides span{padding-bottom:5px;border-bottom:1.5px solid;}
+  .sides .hid{color:var(--brass);border-color:rgba(214,164,74,.6);}
+  .sides .ext{color:var(--hot);border-color:rgba(229,83,61,.6);}
+  .sides .int{color:var(--cool);border-color:rgba(127,199,181,.6);}
+  .sides + .controls{margin-top:8px;}
+  .cap{min-height:3.3em;margin:12px 4px 0;font-size:16px;line-height:1.45;font-weight:700;}
+  .status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 4px 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
+  .status button{font:inherit;color:var(--muted);background:none;border:0;cursor:pointer;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;}
+  @media (max-width:420px){ .controls button{font-size:10px;letter-spacing:.02em;} .rig .corner{font-size:9.5px;letter-spacing:.06em;} }
+
+  details.receipts{border-top:1px solid rgba(239,233,221,.22);border-bottom:1px solid rgba(239,233,221,.22);margin:56px 0 40px;}
+  details.receipts summary{cursor:pointer;list-style:none;padding:18px 2px;font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;}
+  details.receipts summary::-webkit-details-marker{display:none;}
+  details.receipts summary::after{content:" +";color:var(--brass);}
+  details.receipts[open] summary::after{content:" \2212";color:var(--brass);}
+  details.receipts ul{list-style:none;padding:0 0 16px;}
+  details.receipts li{padding:11px 0;border-bottom:1px solid rgba(239,233,221,.13);font-size:14.5px;color:var(--dim);max-width:66ch;}
+  details.receipts li:last-child{border-bottom:none;}
+  details.receipts li b{color:var(--ink);font-weight:600;}
+  details.receipts a{color:var(--brass);}
+  footer{padding:0 0 64px;color:var(--dim);font-size:15px;}
+  footer a{color:var(--brass);text-decoration:none;font-weight:700;}
+  footer a:hover{text-decoration:underline;}
+  @media (prefers-reduced-motion:reduce){ #youBody,.needle,.needle.slow{transition:none;} .shake{animation:none;} }
+
+/* the cursor is a little pressure gauge; the needle jumps over anything you can tap (computers only) */
+html { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10.5' fill='%2317191c' stroke='%23efe9dd' stroke-width='4'/%3E%3Ccircle cx='14' cy='14' r='10.5' fill='none' stroke='%23d6a44a' stroke-width='2'/%3E%3Cpath d='M14 14 L8.5 10' stroke='%23e5533d' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23efe9dd'/%3E%3C/svg%3E") 14 14, auto; }
+a, button, summary, [role="button"], [tabindex="0"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10.5' fill='%2317191c' stroke='%23efe9dd' stroke-width='4'/%3E%3Ccircle cx='14' cy='14' r='10.5' fill='none' stroke='%23d6a44a' stroke-width='2'/%3E%3Cpath d='M14 14 L20 10.5' stroke='%23e5533d' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23efe9dd'/%3E%3C/svg%3E") 14 14, pointer !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">06 · One vessel · One gauge</div>
+    <h1>Pressure<br>Vessel</h1>
+    <p class="sub">An argument about identity, tension, and what a self is actually for.</p>
+  </header>
+
+  <section class="step" id="s1">
+    <div class="num">01</div>
+    <h2>Underneath the story</h2>
+    <p>Ask someone who they are and you'll get labels: a job, a hometown, a personality type. They're true, but they aren't the self. They're what the self outputs.</p>
+    <p>Underneath the story is a pattern that becomes most evident under tension. Its job is to regulate tension: keeping a person steady while life pushes on them, and shaping what they do when it does. Two people can tell the same story about themselves and be completely different underneath.</p>
+    <div class="pull">Identity isn't a label. It's the pattern that holds under tension.</div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="num">02</div>
+    <h2>Feelings are tension registration</h2>
+    <p>The identity machine runs on tension. A deadline, a cold room, a partner going quiet: each one is tension, and a feeling is the registration of that tension. It tells you where the tension is, how strong it is, and whether it's coming from you or from the room.</p>
+    <p>Read that way, a feeling isn't something to get rid of. It's information about what's actually happening.</p>
+    <p class="quiet">The brain treats it that way too. Putting a feeling into words turns down the amygdala's alarm. The feeling, once read, becomes data.</p>
+    <div class="pull">A feeling isn't a problem. It's a reading.</div>
+  </section>
+
+  <section class="step" id="s2b">
+    <div class="num">03</div>
+    <h2>Older than language</h2>
+    <p>This isn't only human. The whole animal kingdom runs on tension registration. Ibis flying in a V formation track the air each neighbor leaves behind and flap in sync with it, so every bird rides the lift from the one ahead.</p>
+    <p>Groups read tension too, and they follow whoever reads it best. In an elephant herd, the oldest matriarch is the one who can tell a familiar family's call from a stranger's, and a real threat from a false alarm. Herds led by older matriarchs raise more calves. In groups on the move, a few individuals who know where to go can steer everyone else.</p>
+    <p>Leadership goes to coherence. The group follows the one most aligned with reality, because that's who keeps it alive.</p>
+    <div class="pull">The pack follows whoever reads reality best.</div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="num">04</div>
+    <h2>Externalize or internalize</h2>
+    <p>Tension has to be regulated. You can mask it: act like nothing's wrong. It looks controlled from outside, but the tension stays in and the body carries it. In lab studies, people told to hide their feelings showed less on their faces and more in their bodies: their sympathetic nervous systems ran hotter than people who let the feeling show.</p>
+    <p>You can avoid it: keep your distance from whatever's causing it, so it never fully lands. You can project it: export the tension to someone else through blame, rage, or contempt. You feel better because they're carrying it now. You can outsource it: use someone else's stability to regulate your own. You stay steady as long as they do, and it works until they run out of capacity. Or you can internalize it: feel it, read it, and update. This is the slow option, and the only one that builds structure. Try them.</p>
+    <div class="rig">
+      <span class="corner tl">Fig. 1 — Identity machine</span><span class="corner tr">Max load: you</span>
+      <svg class="machine" viewBox="0 0 360 270" role="img" aria-label="Two pressure vessels with gauges, labeled You and Someone else">
+        <!-- ground -->
+        <path d="M14 238H346" stroke="rgba(239,233,221,.5)" stroke-width="1.5"/>
+        <!-- pipe -->
+        <g id="pipe">
+          <path d="M168 191H232M168 203H232" stroke="var(--line)" stroke-width="2"/>
+          <path id="flow" d="M232 197H168"/>
+          <rect x="190" y="186" width="8" height="22" rx="2" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/>
+        </g>
+        <!-- you -->
+        <g id="you">
+          <g id="youCrush">
+          <g id="youBody">
+            <rect class="press" id="youFill" x="42" y="114" width="126" height="114" rx="42" fill="var(--hot)" fill-opacity="0"/>
+            <g id="youRings"></g>
+            <rect class="shell" x="40" y="112" width="130" height="118" rx="44"/>
+            <path class="crack" id="crack1" d="M62 128 l8 10 -6 6 9 11"/>
+            <path class="crack" id="crack2" d="M150 196 l-9 6 5 7 -8 9"/>
+          </g>
+          </g>
+          <g id="youTop">
+          <path d="M105 112V96" stroke="var(--line)" stroke-width="3"/>
+          <g id="youGauge">
+            <circle class="face" cx="105" cy="66" r="30"/>
+            <g id="youTicks"></g>
+            <path class="redzone" id="youRed"/>
+            <g class="needle" id="youNeedle"><line x1="105" y1="66" x2="105" y2="44"/></g>
+            <circle cx="105" cy="66" r="3" fill="var(--ink)"/>
+            <g id="tape" transform="rotate(-11 105 64)">
+              <rect x="70" y="52" width="70" height="24" rx="2" fill="#e7dcc2" stroke="#b9ab8b" stroke-width="1"/>
+              <text x="105" y="69" text-anchor="middle" font-family="Marker Felt,Comic Sans MS,cursive" font-size="15" font-weight="700" fill="#2a2a2a">FINE :)</text>
+            </g>
+          </g>
+          </g>
+          <text class="lbl" x="105" y="258">YOU</text>
+        </g>
+        <!-- them -->
+        <g id="them">
+          <g id="themBody">
+          <rect class="press" id="themFill" x="234" y="146" width="92" height="82" rx="30" fill="var(--hot)" fill-opacity="0"/>
+          <rect class="tring" id="tr3" x="242" y="154" width="76" height="66" rx="22"/>
+          <rect class="tring" id="tr2" x="237" y="149" width="86" height="76" rx="27"/>
+          <rect class="shell" x="232" y="144" width="96" height="86" rx="32"/>
+          </g>
+          <g id="themTop">
+          <path d="M280 144V132" stroke="var(--line)" stroke-width="3"/>
+          <g id="themGauge">
+            <circle class="face" cx="280" cy="110" r="22"/>
+            <g id="themTicks"></g>
+            <path class="redzone" id="themRed"/>
+            <g class="needle" id="themNeedle"><line x1="280" y1="110" x2="280" y2="94"/></g>
+            <circle cx="280" cy="110" r="2.4" fill="var(--ink)"/>
+          </g>
+          </g>
+          <text class="lbl" x="280" y="258">SOMEONE ELSE</text>
+        </g>
+        <g id="debris"></g>
+        <g id="puffs"></g>
+      </svg>
+      <button class="add" id="bAdd" type="button">+ Add tension</button>
+      <div class="sides" aria-hidden="true"><span class="hid">Hide</span><span class="ext">Externalize</span><span class="int">Internalize</span></div>
+      <div class="controls" role="group" aria-label="What the machine does with the tension">
+        <button type="button" id="bCover">Mask</button>
+        <button type="button" id="bVent">Project</button>
+        <button type="button" id="bBorrow">Outsource</button>
+        <button type="button" id="bHold">Internalize</button>
+      </div>
+      <p class="cap" id="cap" aria-live="polite">Add tension, then choose what the machine does with it.</p>
+      <div class="status"><span id="count">Your structure: 1 · Theirs: 3</span><button type="button" class="reset" id="bReset">&#8634; Reset</button></div>
+    </div>
+    <div class="pull">Masking hides the tension. Exporting moves it. Only internalizing the tension builds structure.</div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="num">05</div>
+    <h2>How the machine is developed</h2>
+    <p>A child learns their readings are real when someone reads them back accurately: you're scared, that was unfair, you're tired. Every accurate reflection tells the child the instrument works.</p>
+    <p>Gaslighting does the opposite. The child registers that something is wrong, and the adult in power says nothing is. Now the child has to choose, and a child almost always picks relationship stability over their own reading. They learn to distrust the gauge. The tension doesn't go away, because it was never false. It just stops being allowed to count.</p>
+    <div class="pull">You learn to trust your gauge when someone reads it back to you correctly.</div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="num">06</div>
+    <h2>Attachment is architecture</h2>
+    <p>Attachment styles get described as personalities. They're builds: what a machine looks like after it formed under a particular kind of tension.</p>
+    <div class="spec">
+      <div class="row"><b>Anxious</b><p>Structure that lives outside. <i>Stability is outsourced to another person, so any distance registers as self-collapse.</i></p></div>
+      <div class="row"><b>Avoidant</b><p>Fragile structure, rigid boundaries. <i>Closeness adds tension the structure can't bear, so everyone is kept at a distance.</i></p></div>
+      <div class="row"><b>Disorganized</b><p>No stable strategy. <i>Closeness both regulates the tension and causes it, so the machine reaches and retreats at the same time.</i></p></div>
+      <div class="row"><b>Secure</b><p>Internal structure, flexible boundaries. <i>Tension gets internalized instead of outsourced, so it can withstand closeness without collapsing and be alone without falling apart.</i></p></div>
+    </div>
+    <div class="pull">Attachment styles aren't personalities. They're builds.</div>
+  </section>
+
+
+  <section class="step" id="s7">
+    <div class="num">07</div>
+    <h2>Drift and collapse</h2>
+    <p>A machine stays accurate by checking its readings against reality. When it starts checking against other people's reactions, approval, or the story it wants to be true, it drifts. Drift can last for years, because it feels better at first. You avoid the people who read you accurately and keep the ones who confirm the distortion.</p>
+    <p>Eventually the tension gets too big to mask, export, or outsource, and the structure collapses. It feels like failure, but it's the moment the gap between the story and reality can no longer be maintained.</p>
+    <div class="pull">Collapse isn't failure. It's the story giving way to reality.</div>
+  </section>
+
+  <section class="step" id="s8">
+    <div class="num">08</div>
+    <h2>Reorganization</h2>
+    <p>Collapse can resolve in one of two ways. The machine either fragments, or it finally internalizes the tension it's been deflecting and builds structure strong enough to bear it. What decides the direction is whether there's an honest registration of what happened, someone who reflects it back accurately, willingness to update the self-model, and boundaries that hold while the repair happens.</p>
+    <p class="quiet">Psychologists who study trauma have a name for the second path: post-traumatic growth.</p>
+    <div class="pull">Tension that gets internalized becomes structure.</div>
+  </section>
+
+  <section class="step" id="s9">
+    <div class="num">09</div>
+    <h2>Agency</h2>
+    <p>A fragile machine is predictable. It has to mask, project, outsource, or avoid, because those are the only moves its structure allows. A coherent identity has more options. It can hold tension without reacting, think before acting, and choose.</p>
+    <p class="final">Identity is the pattern that holds under tension. <span>Agency is the freedom created by a coherent pattern.</span></p>
+  </section>
+
+  <details class="receipts">
+    <summary>Receipts</summary>
+    <ul>
+      <li><b>The whole argument.</b> Identity as the architecture that regulates tension, with suppression, projection, predatory dependency, mirroring, gaslighting, attachment, masking, drift, collapse and reorganization. (Gadd, <a href="https://www.researchgate.net/publication/397869701_The_Identity_Machine_Coherence_Under_Tension_and_the_Architecture_of_Identity">The Identity Machine: Coherence Under Tension and the Architecture of Identity</a>, 2026.)</li>
+      <li><b>Naming a feeling quiets the alarm.</b> Labeling the emotion in a face reduced amygdala activity compared with just looking at it. (Lieberman et al., "Putting Feelings Into Words," <i>Psychological Science</i>, 2007.)</li>
+      <li><b>Hidden tension stays in the body.</b> People told to suppress their reaction to a disgusting film showed less expression and more sympathetic activation. (Gross, "Antecedent- and Response-Focused Emotion Regulation," <i>Journal of Personality and Social Psychology</i>, 1998.)</li>
+      <li><b>Habitual suppression costs.</b> People who routinely suppress emotion report worse wellbeing and closer relationships suffer. (Gross &amp; John, <i>Journal of Personality and Social Psychology</i>, 2003.)</li>
+      <li><b>Birds read the air.</b> Ibis in V formation position themselves to catch the upwash from the bird ahead and flap in phase with it, which shows they sense or predict their neighbors' wakes. (Portugal et al., "Upwash exploitation and downwash avoidance by flap phasing in ibis formation flight," <i>Nature</i>, 2014.)</li>
+      <li><b>Herds follow the best reader.</b> Older elephant matriarchs are better at telling familiar callers from strangers, and their families produce more calves (McComb et al., <i>Science</i>, 2001); they are also better at judging how dangerous a predator is (McComb et al., "Leadership in elephants: the adaptive value of age," <i>Proceedings of the Royal Society B</i>, 2011).</li>
+      <li><b>A few informed individuals steer the group.</b> In moving animal groups, the larger the group, the smaller the share of informed individuals needed to guide it accurately. (Couzin, Krause, Franks &amp; Levin, "Effective leadership and decision-making in animal groups on the move," <i>Nature</i>, 2005.)</li>
+      <li><b>The mirror.</b> D. W. Winnicott argued the infant first finds itself in the caregiver's face: what the baby sees there is a reflection of itself. ("Mirror-role of Mother and Family in Child Development," 1967.)</li>
+      <li><b>Gaslighting runs on power.</b> Gaslighting works through unequal relationships, making the target seem and feel unreliable. (Sweet, "The Sociology of Gaslighting," <i>American Sociological Review</i>, 2019.)</li>
+      <li><b>Attachment builds.</b> Mary Ainsworth's Strange Situation sorted infants into secure, anxious and avoidant patterns (Ainsworth et al., 1978); Hazan and Shaver found the same patterns in adult love (1987).</li>
+      <li><b>Growth after collapse.</b> Tedeschi and Calhoun describe post-traumatic growth: positive change that comes from struggling with a crisis, not from the crisis itself. (<i>Psychological Inquiry</i>, 2004.)</li>
+    </ul>
+  </details>
+
+  <footer>
+    <p>This page argues one thing and then stops, like a closed valve. If it changed how you think about identity, it worked.</p>
+    <p style="margin-top:16px;"><a href="index.html">&larr; back to the index</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function pt(cx,cy,r,v){var a=(-120+2.4*v)*Math.PI/180;return [cx+r*Math.sin(a),cy-r*Math.cos(a)];}
+  function dial(cx,cy,r,ticks,red){
+    for(var v=0;v<=100;v+=10){var a=pt(cx,cy,r-3,v),b=pt(cx,cy,r-(v%50?7:10),v);el('line',{class:'tick',x1:a[0],y1:a[1],x2:b[0],y2:b[1]},ticks);}
+    var s=pt(cx,cy,r-5,80),e=pt(cx,cy,r-5,100);
+    red.setAttribute('d','M'+s[0]+' '+s[1]+' A'+(r-5)+' '+(r-5)+' 0 0 1 '+e[0]+' '+e[1]);
+  }
+  dial(105,66,30,document.getElementById('youTicks'),document.getElementById('youRed'));
+  dial(280,110,22,document.getElementById('themTicks'),document.getElementById('themRed'));
+
+  var yN=document.getElementById('youNeedle'),tN=document.getElementById('themNeedle');
+  var yG=document.getElementById('youGauge'),tG=document.getElementById('themGauge');
+  var yF=document.getElementById('youFill'),tF=document.getElementById('themFill');
+  var body=document.getElementById('youBody'),rings=document.getElementById('youRings');
+  var tape=document.getElementById('tape'),pipe=document.getElementById('pipe');
+  var c1=document.getElementById('crack1'),c2=document.getElementById('crack2');
+  var them=document.getElementById('them'),cap=document.getElementById('cap'),count=document.getElementById('count');
+  var puffs=document.getElementById('puffs');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var S, addBtn=document.getElementById('bAdd');
+  function reset(){
+    S={p:0,hidden:0,covered:false,walls:1,tp:0,tw:3,piped:false,out:0,dead:false};
+    while(rings.firstChild)rings.removeChild(rings.firstChild);
+    var db=document.getElementById('debris');while(db.firstChild)db.removeChild(db.firstChild);
+    them.classList.remove('blown');document.getElementById('you').classList.remove('blown');
+    ['themTop','youTop','youCrush','themBody'].forEach(function(id){document.getElementById(id).removeAttribute('transform');});
+    document.querySelector('.rig').classList.remove('dead');addBtn.textContent='+ Add tension';
+    say('Add tension, then choose what the machine does with it.');
+    draw();
+  }
+  function say(t){cap.textContent=t;}
+  function needle(n,cx,cy,v,slow){
+    n.classList.toggle('slow',!!slow);
+    n.style.transformOrigin=cx+'px '+cy+'px';
+    n.style.transform='rotate('+(-120+2.4*Math.min(v,104))+'deg)';
+  }
+  function draw(slow){
+    needle(yN,105,66,S.covered?S.p:S.p,slow);
+    needle(tN,280,110,S.tp);
+    yF.setAttribute('fill-opacity',Math.min((S.p+S.hidden)/170,.6).toFixed(2));
+    tF.setAttribute('fill-opacity',Math.min(S.tp/170,.6).toFixed(2));
+    tape.classList.toggle('on',S.covered);
+    var h=S.hidden, sx=1+Math.min(h,150)/420, sy=1+Math.min(h,150)/700;
+    body.style.transform='scale('+sx.toFixed(3)+','+sy.toFixed(3)+')';
+    c1.classList.toggle('on',h>=60);c2.classList.toggle('on',h>=100);
+    yG.classList.toggle('shake',!S.covered&&S.p>=100);
+    tG.classList.toggle('shake',S.tp>=100);
+    pipe.classList.toggle('on',S.piped);
+    document.getElementById('tr2').classList.toggle('gone',S.tw<3);
+    document.getElementById('tr3').classList.toggle('gone',S.tw<2);
+    them.classList.toggle('empty',S.tw<1);
+    count.textContent='Your structure: '+S.walls+' · Theirs: '+S.tw;
+  }
+  function addRing(){
+    var i=S.walls-1, inset=5*i;
+    var r=el('rect',{class:'ring',x:40+inset,y:112+inset,width:130-2*inset,height:118-2*inset,rx:Math.max(44-inset,10)},rings);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('on');});});
+  }
+  function uncover(){
+    if(!S.covered)return '';
+    S.p+=S.hidden;S.hidden=0;S.covered=false;
+    return 'Mask off: it was all still in there. ';
+  }
+
+  function dead(){ if(S.dead){say('The machine collapsed. Reset to try again.');return true;} return false; }
+  document.getElementById('bAdd').onclick=function(){
+    if(S.dead){reset();return;}
+    var load=Math.round(30/(1+0.35*(S.walls-1)));
+    if(S.p+S.hidden>=100){
+      var masked=S.covered;
+      S.dead=true;S.piped=false;draw();
+      document.querySelector('.rig').classList.add('dead');addBtn.textContent='\u21ba Reset';
+      implode(YOU);
+      say(masked?'It said fine right up until it collapsed.':'Over capacity. The machine collapsed.');
+      return;
+    }
+    if(S.covered){S.hidden+=load;draw();say(S.hidden>=100?'Still says fine. The vessel is at capacity.':'Still says fine.');return;}
+    S.p+=load;draw();
+    if(S.p>=100)say('Redline. At capacity. Something has to happen.');
+    else if(S.walls>1)say('Same load as before. Lower reading. The structure is doing its job.');
+    else say('Tension’s building. Pick what the machine does with it.');
+  };
+  document.getElementById('bCover').onclick=function(){
+    if(dead())return;
+    if(!S.p&&!S.covered){say('Nothing to mask yet. Add tension first.');return;}
+    S.hidden+=S.p;S.p=0;S.covered=true;draw();
+    say(S.hidden>=100?'The gauge says fine. The vessel is cracking.':'The gauge says fine. The tension is still in there.');
+  };
+  document.getElementById('bVent').onclick=function(){
+    if(dead())return;
+    var pre=uncover();
+    if(!S.p){draw();say('Nothing to project yet. Add tension first.');return;}
+    if(S.tw<1){draw();say(pre+'There’s nobody left to project onto. It’s all on you.');return;}
+    var amt=S.p;S.p=0;
+    if(S.tp>=100){S.tw=0;S.piped=false;steam();draw();implode(THEM);
+      say(pre+'They were already at capacity. They collapsed under what you exported.');return;}
+    S.tp+=amt;
+    steam();draw();
+    say(pre+(S.tp>=100?'Your gauge reads zero. Theirs is in the red. Nothing got built.':'You feel better. They don’t.'));
+  };
+  document.getElementById('bBorrow').onclick=function(){
+    if(dead())return;
+    var pre=uncover();
+    if(!S.p){draw();say('Nothing to outsource yet. Add tension first.');return;}
+    if(S.tw<1){draw();say(pre+'There’s nobody left to outsource to. It’s all on you.');return;}
+    S.out+=S.p;S.p=0;S.tw--;S.piped=true;
+    if(S.tw<1){
+      S.piped=false;S.p=S.out;S.out=0;draw();implode(THEM);
+      say(pre+'They ran out of capacity. Everything you outsourced is back on you, all at once.');
+      return;
+    }
+    draw();
+    say(pre+'Steady, as long as they stay steady.');
+  };
+  document.getElementById('bHold').onclick=function(){
+    if(dead())return;
+    var pre=uncover();
+    if(!S.p){draw();say('Nothing to internalize yet. Add tension first.');return;}
+    S.p=0;
+    if(S.walls<6){S.walls++;addRing();}
+    draw(true);
+    say(pre+(S.walls>=4?'Every load you internalize becomes structure. That’s the whole machine.':'Slow. But the tension you internalize becomes structure.'));
+  };
+  document.getElementById('bReset').onclick=reset;
+
+  var THEM={grp:'them',body:'themBody',top:'themTop',cx:280,base:230,h:86,stemB:144,w:36,pk:21},
+      YOU={grp:'you',body:'youCrush',top:'youTop',cx:105,base:230,h:118,stemB:112,w:50,pk:26};
+  function implode(o){
+    var db=document.getElementById('debris'),grp=document.getElementById(o.grp),top=document.getElementById(o.top),body=document.getElementById(o.body),rig=document.querySelector('.rig');
+    var GROUND=236,CX=o.cx,BASE=o.base;
+    function heap(){
+      grp.classList.add('blown');body.removeAttribute('transform');
+      var n=11,pts=[(CX-o.w)+','+GROUND],cr='';
+      for(var i=1;i<n;i++){var x=CX-o.w+2*o.w*i/n,hh=(i%2?o.pk*(.55+.45*Math.sin(i*1.7)*Math.sin(i*1.7)):o.pk*.35)*(1-Math.abs(i-n/2)/(n*.75));pts.push(x.toFixed(1)+','+(GROUND-hh).toFixed(1));}
+      pts.push((CX+o.w)+','+GROUND);
+      el('polygon',{class:'shard',points:pts.join(' ')},db);
+      for(var j=0;j<3;j++){var x0=CX-o.w*.6+j*o.w*.6;cr+='M'+x0.toFixed(1)+' '+(GROUND-4)+' l6 -4 5 3 ';}
+      el('path',{d:cr,fill:'none',stroke:'var(--hot)','stroke-width':1.6,'stroke-linecap':'round'},db);
+    }
+    function setTop(y,r){top.setAttribute('transform','translate(0,'+y.toFixed(1)+') rotate('+r.toFixed(1)+' '+CX+' '+o.stemB+')');}
+    var LAND=(GROUND-o.pk)-o.stemB, TILT=o.grp==='you'?-16:18;
+    if(reduce){heap();setTop(LAND,TILT);return;}
+    var ring=el('circle',{cx:CX,cy:BASE-o.h/2,r:o.h*.95,fill:'none',stroke:'var(--hot)','stroke-width':2},db),t0=null,G={y:0,vy:0,r:0,done:false,bounced:0};
+    function step(ts){
+      if(!t0)t0=ts;var k=(ts-t0)/1000,more=true;
+      if(k<.28){
+        var j=2*Math.sin(k*90);body.setAttribute('transform','translate('+j.toFixed(1)+',0)');
+      }else if(k<.62){
+        var c=(k-.28)/.34,e=c*c*c, sx=1-.45*e, sy=1-.86*e;
+        body.setAttribute('transform','translate('+CX+','+BASE+') scale('+sx.toFixed(3)+','+sy.toFixed(3)+') translate('+(-CX)+','+(-BASE)+')');
+        if(ring){ring.setAttribute('r',(o.h*.95*(1-c)+4).toFixed(1));ring.style.opacity=(1-c*.8).toFixed(2);}
+        G.y=(1-sy)*o.h;setTop(G.y,0);
+      }else{
+        if(ring){ring.remove();ring=null;heap();G.vy=-4;rig.classList.remove('jolt');void rig.offsetWidth;rig.classList.add('jolt');}
+        if(!G.done){G.vy+=.5;G.y+=G.vy;G.r+=(TILT-G.r)*.12;
+          if(G.y>=LAND){G.y=LAND;if(G.bounced<2&&Math.abs(G.vy)>1.5){G.vy*=-.35;G.bounced++;}else G.done=true;}
+          setTop(G.y,G.r);}
+        more=!G.done;
+      }
+      if(more)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function steam(){
+    if(reduce)return;
+    for(var i=0;i<7;i++)(function(i){
+      var c=el('circle',{class:'puff',cx:150,cy:150,r:4+Math.random()*4},puffs);
+      var dx=110+Math.random()*30, dy=-10+Math.random()*30, t0=null, d=700+i*60;
+      function step(ts){if(!t0)t0=ts+i*70;var k=Math.max(0,Math.min((ts-t0)/d,1));
+        c.setAttribute('cx',150+dx*k);c.setAttribute('cy',150+dy*k-18*Math.sin(k*Math.PI));
+        c.setAttribute('r',(5+8*k).toFixed(1));c.style.opacity=(1-k).toFixed(2);
+        if(k<1)requestAnimationFrame(step);else c.remove();}
+      requestAnimationFrame(step);
+    })(i);
+  }
+  reset();
+})();
+</script>
+
+  <script data-goatcounter="https://beccagadd.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js">
+        </script>
+<script>
+  // second GoatCounter site (rebeccagadd): count.js only reports to the first data-goatcounter tag,
+  // so mirror the same pageview to the second site once it has loaded.
+  (function(){
+    var sent=false, tries=0;
+    function send(){
+      if(sent) return true;
+      if(!window.goatcounter || !window.goatcounter.url) return false;
+      if('visibilityState' in document && document.visibilityState!=='visible') return false;
+      var u=window.goatcounter.url();
+      sent=true;
+      if(!u) return true;
+      u=u.replace('//beccagadd.goatcounter.com/','//rebeccagadd.goatcounter.com/');
+      try{ if(navigator.sendBeacon){ navigator.sendBeacon(u); } else { new Image().src=u; } }catch(e){}
+      return true;
+    }
+    var t=setInterval(function(){ if(send() || ++tries>600) clearInterval(t); },100);
+    document.addEventListener('visibilitychange', send);
+  })();
+</script>
+<script>try{var k='arguments-seen',a=JSON.parse(sessionStorage.getItem(k)||'[]');if(a.indexOf('pressure-vessel')<0){a.push('pressure-vessel');sessionStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
+</body>
+</html>

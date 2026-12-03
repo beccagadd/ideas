@@ -173,6 +173,7 @@
   .gm.open .gm-berries span:nth-child(3){animation-delay:.24s}
   .gm.open .gm-berries span:nth-child(4){animation-delay:.36s}
   .gm.open .gm-berries span:nth-child(5){animation-delay:.48s}
+  .gm.open .gm-berries span:nth-child(6){animation-delay:.6s}
   @keyframes berry{to{opacity:1;transform:translateY(0) rotate(var(--r,0deg));}}
   .gm-kicker{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
   .gm-title{margin-top:8px;font-size:21px;font-weight:800;line-height:1.1;letter-spacing:-.015em;}
@@ -298,14 +299,14 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
     </li>
 
     <li>
-      <div class="entry pending">
+      <a class="entry" href="pressure-vessel.html">
         <span class="eno">06</span>
         <span>
-          <span class="etitle">Pressure Vessel</span>
+          <span class="etitle"><span class="t">Pressure Vessel</span></span>
           <span class="ethesis" style="display:block">Identity isn't a label. It's the pattern that holds under tension.</span>
         </span>
-        <span class="estatus pending">Coming Soon</span>
-      </div>
+        <span class="estatus live">Argued</span>
+      </a>
     </li>
 
   </ol>
@@ -424,14 +425,14 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
 
 <div class="gm" id="gm" role="dialog" aria-modal="true" aria-labelledby="gm-title">
   <div class="gm-card">
-    <div class="gm-berries" aria-hidden="true"><span style="--r:-10deg"></span><span style="--r:6deg"></span><span style="--r:-4deg"></span><span style="--r:12deg"></span><span style="--r:-8deg"></span></div>
-    <div class="gm-kicker">5 / 5 read</div>
+    <div class="gm-berries" aria-hidden="true"><span style="--r:-10deg"></span><span style="--r:6deg"></span><span style="--r:-4deg"></span><span style="--r:12deg"></span><span style="--r:-8deg"></span><span style="--r:9deg"></span></div>
+    <div class="gm-kicker">6 / 6 read</div>
     <div class="gm-title" id="gm-title">Congrats, you're an<br><b style="white-space:nowrap">argument grandmaster</b>.</div>
   </div>
 </div>
 <script>
 (function(){
-  var SLUGS=['loss-function','null-pointer','empty-seats','shuffle-off','load-bearing'];
+  var SLUGS=['loss-function','null-pointer','empty-seats','shuffle-off','load-bearing','pressure-vessel'];
   var gm=document.getElementById('gm');
   /* a refresh of the home page starts the collection over */
   try{ var nav=performance.getEntriesByType('navigation')[0]; if(nav&&nav.type==='reload'){ sessionStorage.removeItem('arguments-seen'); sessionStorage.removeItem('arguments-grandmaster'); } }catch(e){}
