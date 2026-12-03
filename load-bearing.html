@@ -50,6 +50,8 @@
 
   /* ---------- the house ---------- */
   .plan{margin:26px 0 8px;border:1.5px solid var(--line);border-radius:6px;padding:14px 12px 16px;position:relative;background:rgba(10,30,60,.25);}
+  .plan.still{padding-bottom:6px;}
+  .plan.still .house{margin-top:14px;}
   .plan .corner{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;}
   .plan .tl{top:8px;left:12px}.plan .tr{top:8px;right:12px}
   .house{display:block;width:100%;height:auto;margin-top:10px;overflow:visible;}
@@ -57,6 +59,7 @@
   .house .ghost{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4;opacity:0;transition:opacity .4s;}
   .wall{cursor:pointer;outline:none;}
   .wall .body{fill:rgba(214,232,255,.10);stroke:var(--line);stroke-width:2;}
+  .wall .standing .body{fill:url(#bricks);}
   .wall .brick{stroke:var(--line);stroke-width:1;opacity:.55;}
   .wall .crack{fill:none;stroke:var(--crack);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .35s;}
   .wall .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;fill:var(--dim);text-anchor:middle;transition:fill .3s;}
@@ -146,6 +149,7 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
   </header>
 
 
+
   <section class="step" id="s1">
     <div class="num">01</div>
     <h2>The verdict</h2>
@@ -166,6 +170,35 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
     <div class="num">03</div>
     <h2>The walls</h2>
     <p>A life stands on load-bearing structures. A stable family gives you support, encouragement and a safe place to develop. Money gives you a launching pad and room to make mistakes. Friends catch you when family can't. A home with a system keeps daily life from eating your attention.</p>
+    <div class="plan still" aria-hidden="true">
+      <span class="corner tl">Section A–A</span><span class="corner tr">Scale: 1 life = 1 house</span>
+      <svg class="house" viewBox="0 0 360 300">
+        <defs>
+          <pattern id="bricksStill" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H20M0 6H20M5 0V6M15 6V12" stroke="rgba(214,232,255,.55)" stroke-width="1" fill="none"/></pattern>
+          <radialGradient id="glowStill" cx="50%" cy="40%" r="50%"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path class="stroke" d="M8 262H352"/>
+        <path d="M8 262 l-6 8 M28 262 l-6 8 M48 262 l-6 8 M68 262 l-6 8 M88 262 l-6 8 M108 262 l-6 8 M128 262 l-6 8 M148 262 l-6 8 M168 262 l-6 8 M188 262 l-6 8 M208 262 l-6 8 M228 262 l-6 8 M248 262 l-6 8 M268 262 l-6 8 M288 262 l-6 8 M308 262 l-6 8 M328 262 l-6 8 M348 262 l-6 8" stroke="rgba(214,232,255,.45)" stroke-width="1"/>
+        <ellipse cx="180" cy="190" rx="120" ry="90" fill="url(#glowStill)"/>
+        <path class="stroke" d="M14 110 L180 40 L346 110"/>
+        <path class="stroke" d="M14 110H346" stroke-width="3"/>
+        <line x1="180" y1="110" x2="180" y2="136" stroke="var(--line)" stroke-width="1.5"/>
+        <path class="stroke" d="M171 148 L174 138 L186 138 L189 148 Z"/>
+        <circle cx="180" cy="150" r="4" fill="#ffd166"/>
+        <g class="stroke">
+          <circle cx="180" cy="196" r="9"/><path d="M180 205 V236"/><path d="M166 224 L180 212 L194 224"/><path d="M171 262 L180 236 L189 262"/>
+          <path d="M176.5 198.5 Q180 201.7 183.5 198.5" stroke-width="1.4"/>
+        </g>
+        <circle cx="177" cy="194" r="1.1" fill="var(--line)"/><circle cx="183" cy="194" r="1.1" fill="var(--line)"/>
+        <g fill="url(#bricksStill)" stroke="var(--line)" stroke-width="2">
+          <rect x="30" y="110" width="26" height="152"/><rect x="112" y="110" width="22" height="152"/>
+          <rect x="226" y="110" width="22" height="152"/><rect x="304" y="110" width="26" height="152"/>
+        </g>
+        <g font-family="SF Mono,Cascadia Code,Fira Code,Courier New,monospace" font-size="10.5" letter-spacing="1.5" fill="var(--dim)" text-anchor="middle">
+          <text x="43" y="286">FAMILY</text><text x="123" y="286">MONEY</text><text x="237" y="286">FRIENDS</text><text x="317" y="286">HOME</text>
+        </g>
+      </svg>
+    </div>
     <div class="pull">You don't notice any of them while they hold. You only notice when one is gone.</div>
   </section>
 
@@ -334,7 +367,6 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
     el('rect',{'class':'ghost',x:w.x,y:BEAM,width:w.w,height:h},g);
     var st=el('g',{'class':'standing'},g);
     el('rect',{'class':'body',x:w.x,y:BEAM,width:w.w,height:h,fill:'url(#bricks)'},st);
-    el('rect',{x:w.x,y:BEAM,width:w.w,height:h,fill:'rgba(214,232,255,.08)'},st);
     var c1=el('path',{'class':'crack c1',d:'M'+(w.x+w.w*.3)+' '+(BEAM+30)+' l6 10 l-5 9 l7 12'},st);
     var c2=el('path',{'class':'crack c2',d:'M'+(w.x+w.w*.7)+' '+(BEAM+70)+' l-6 9 l5 10 l-7 11 l6 9 M'+(w.x+w.w*.2)+' '+(BEAM+100)+' l8 6 l-3 9'},st);
     var c3=el('path',{'class':'crack c3',d:'M'+(w.x+2)+' '+(BEAM+8)+' l'+(w.w-4)+' 14 M'+(w.x+w.w-2)+' '+(BEAM+128)+' l-'+(w.w-6)+' 10'},st);
