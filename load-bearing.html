@@ -90,6 +90,9 @@
   .count{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
   .hint{font-family:var(--mono);font-size:13px;color:var(--muted);margin:10px 4px 0;}
   .hint b{color:var(--lamp);font-weight:700;}
+  .stillhit{fill:transparent;pointer-events:all;cursor:pointer;outline:none;}
+  .stillhit:focus-visible{stroke:var(--lamp);stroke-width:2;}
+  .pop{pointer-events:none;}
 
   /* ---------- the argument ---------- */
   .step{padding:34px 0 6px;border-top:1px solid rgba(214,232,255,.22);margin-top:34px;}
@@ -154,7 +157,7 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
     <div class="num">01</div>
     <h2>The walls</h2>
     <p>A life stands on load-bearing structures. A stable family gives you support, encouragement and a safe place to develop. Money gives you a launching pad and room to make mistakes. Friends catch you when family can't. A home with a system keeps daily life from eating your attention.</p>
-    <div class="plan still" aria-hidden="true">
+    <div class="plan still">
       <span class="corner tl">Section A–A</span><span class="corner tr">Scale: 1 life = 1 house</span>
       <svg class="house" viewBox="0 0 360 300">
         <defs>
@@ -181,6 +184,13 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
         <g font-family="SF Mono,Cascadia Code,Fira Code,Courier New,monospace" font-size="10.5" letter-spacing="1.5" fill="var(--dim)" text-anchor="middle">
           <text x="43" y="286">FAMILY</text><text x="123" y="286">MONEY</text><text x="237" y="286">FRIENDS</text><text x="317" y="286">HOME</text>
         </g>
+        <g id="stillHits">
+          <rect class="stillhit" data-w="family" x="22" y="106" width="42" height="190" role="button" tabindex="0" aria-label="Family wall"/>
+          <rect class="stillhit" data-w="money" x="102" y="106" width="42" height="190" role="button" tabindex="0" aria-label="Money wall"/>
+          <rect class="stillhit" data-w="friends" x="216" y="106" width="42" height="190" role="button" tabindex="0" aria-label="Friends wall"/>
+          <rect class="stillhit" data-w="home" x="296" y="106" width="42" height="190" role="button" tabindex="0" aria-label="Home wall"/>
+        </g>
+        <g id="stillPops"></g>
       </svg>
     </div>
     <div class="pull">You don't notice any of them while they hold. You only notice when one is gone.</div>
@@ -535,6 +545,45 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
       if(e.key==='ArrowRight'){e.preventDefault();pick((i+1)%tabs.length,true);}
       if(e.key==='ArrowLeft'){e.preventDefault();pick((i+tabs.length-1)%tabs.length,true);}
     });
+  });
+})();
+</script>
+
+<script>
+/* step 01: tap a wall and what it gives you floats out */
+(function(){
+  var NS='http://www.w3.org/2000/svg', pops=document.getElementById('stillPops');
+  if(!pops) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W={
+    family:{x:43, say:'support', icon:function(g){mk('path',{d:'M0 3 C-6 -3 -2 -8 0 -4 C2 -8 6 -3 0 3 Z',fill:'#f7a1c2',stroke:'#e7789f','stroke-width':.8},g);}},
+    money:{x:123, say:'a floor', icon:function(g){mk('circle',{r:6,fill:'#ffd166',stroke:'#c99a2e','stroke-width':1},g);var t=mk('text',{y:3.2,'text-anchor':'middle','font-size':8.5,'font-weight':800,fill:'#7a5a12','font-family':'var(--sans)'},g);t.textContent='$';}},
+    friends:{x:237, say:'a catch', icon:function(g){mk('circle',{cy:-5,r:2.6,fill:'none',stroke:'#eef5ff','stroke-width':1.4},g);mk('path',{d:'M0 -2.4 V3.5 M-3.6 0 L0 -1 L3.6 0 M-2.6 7 L0 3.5 L2.6 7',fill:'none',stroke:'#eef5ff','stroke-width':1.4,'stroke-linecap':'round'},g);}},
+    home:{x:317, say:'a system', icon:function(g){mk('path',{d:'M-6 0 L0 -6 L6 0 V6 H-6 Z',fill:'rgba(214,232,255,.15)',stroke:'#eef5ff','stroke-width':1.3,'stroke-linejoin':'round'},g);mk('rect',{x:-1.6,y:1.8,width:3.2,height:4.2,fill:'#ffd166'},g);}}
+  };
+  function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function burst(key){
+    var w=W[key];
+    if(reduce)return;
+    var parts=[];
+    for(var i=0;i<6;i++){var g=mk('g',{class:'pop'},pops);w.icon(g);
+      parts.push({g:g,x:w.x+(Math.random()-.5)*14,y:200-Math.random()*40,vx:(Math.random()-.5)*1.6,vy:-(1.6+Math.random()*1.6),s:.7+Math.random()*.6,d:i*90});}
+    var t0=null;
+    function step(ts){
+      if(!t0)t0=ts;var k=ts-t0,alive=false;
+      parts.forEach(function(p){var kk=k-p.d;if(kk<0){p.g.style.opacity=0;alive=true;return;}
+        var f=Math.min(kk/1300,1);if(f<1)alive=true;
+        var x=p.x+p.vx*kk/16+Math.sin(kk/180+p.d)*3, y=p.y+p.vy*kk/16;
+        p.g.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+') scale('+p.s.toFixed(2)+')');
+        p.g.style.opacity=(f<.15?f/.15:1-(f-.15)/.85).toFixed(2);});
+      if(alive)requestAnimationFrame(step);else parts.forEach(function(p){p.g.remove();});
+    }
+    requestAnimationFrame(step);
+  }
+  [].forEach.call(document.querySelectorAll('.stillhit'),function(r){
+    var go=function(){burst(r.getAttribute('data-w'));};
+    r.addEventListener('click',go);
+    r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
   });
 })();
 </script>
