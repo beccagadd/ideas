@@ -145,53 +145,6 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
     <p class="sub">An argument about failure, structure, and what holds a life up.</p>
   </header>
 
-  <div class="plan" id="plan">
-    <span class="corner tl">Section A–A</span><span class="corner tr">Scale: 1 life = 1 house</span>
-    <svg class="house" id="house" viewBox="0 0 360 300" role="group" aria-label="A house held up by four walls: money, family, friends and home. Tap a wall to take it out; tap again to rebuild it.">
-      <defs>
-        <pattern id="bricks" width="20" height="12" patternUnits="userSpaceOnUse">
-          <path d="M0 0H20M0 6H20M5 0V6M15 6V12" class="brick" stroke="rgba(214,232,255,.55)" stroke-width="1" fill="none"/>
-        </pattern>
-        <radialGradient id="glow" cx="50%" cy="40%" r="50%">
-          <stop offset="0" stop-color="#ffd166" stop-opacity=".55"/>
-          <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <!-- ground -->
-      <path class="stroke" d="M8 262H352"/>
-      <path d="M8 262 l-6 8 M28 262 l-6 8 M48 262 l-6 8 M68 262 l-6 8 M88 262 l-6 8 M108 262 l-6 8 M128 262 l-6 8 M148 262 l-6 8 M168 262 l-6 8 M188 262 l-6 8 M208 262 l-6 8 M228 262 l-6 8 M248 262 l-6 8 M268 262 l-6 8 M288 262 l-6 8 M308 262 l-6 8 M328 262 l-6 8 M348 262 l-6 8" stroke="rgba(214,232,255,.45)" stroke-width="1"/>
-      <!-- light -->
-      <ellipse id="glowEl" class="lamp-glow" cx="180" cy="190" rx="120" ry="90" fill="url(#glow)"/>
-      <!-- roof + beam drawn by script -->
-      <g id="roofG">
-      <path id="roof" class="stroke" d=""/>
-      <path id="beam" class="stroke" d="" stroke-width="3"/>
-      <g id="lampG">
-        <line id="cord" x1="180" y1="110" x2="180" y2="138" stroke="var(--line)" stroke-width="1.5"/>
-        <path id="shade" class="stroke" d=""/>
-        <circle id="bulb" class="bulb" cx="180" cy="146" r="4"/>
-        <circle id="lampHit" class="lamphit" cx="180" cy="140" r="18" role="button" tabindex="0" aria-label="Lamp. Tap to try turning it on."/>
-      </g>
-      </g>
-      <!-- the person -->
-      <g id="person" class="person">
-        <circle id="head" cx="180" cy="196" r="9" class="stroke"/>
-        <circle id="eyeL" cx="177" cy="194" r="1.1" fill="var(--line)"/>
-        <circle id="eyeR" cx="183" cy="194" r="1.1" fill="var(--line)"/>
-        <path id="mouth" class="stroke" stroke-width="1.4" d=""/>
-        <path id="torso" class="stroke" d="M180 205 V236"/>
-        <path id="arms" class="stroke" d="M166 224 L180 212 L194 224"/>
-        <path id="legs" class="stroke" d="M171 262 L180 236 L189 262"/>
-      </g>
-      <!-- walls are built by script -->
-      <g id="walls"></g>
-    </svg>
-    <div class="status">
-      <span class="same" id="same">Same person.</span>
-      <span class="count" id="count">4 / 4 walls standing</span>
-    </div>
-    <p class="hint" id="hint">Tap a wall to take it out. Tap again to <b>rebuild</b> it.</p>
-  </div>
 
   <section class="step" id="s1">
     <div class="num">01</div>
@@ -276,7 +229,54 @@ a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url(
     <div class="num">08</div>
     <h2>The collapse</h2>
     <p>That's why real failure rarely has one cause. It's family, money, home and mental health coming down in the same stretch, each fall putting more weight on whatever is still standing. From outside, it looks like a person falling apart.</p>
-    <div class="pull">But it's really a building losing its load-bearing walls.</div>
+    <div class="plan" id="plan">
+      <span class="corner tl">Section A–A</span><span class="corner tr">Scale: 1 life = 1 house</span>
+      <svg class="house" id="house" viewBox="0 0 360 300" role="group" aria-label="A house held up by four walls: money, family, friends and home. Tap a wall to take it out; tap again to rebuild it.">
+        <defs>
+          <pattern id="bricks" width="20" height="12" patternUnits="userSpaceOnUse">
+            <path d="M0 0H20M0 6H20M5 0V6M15 6V12" class="brick" stroke="rgba(214,232,255,.55)" stroke-width="1" fill="none"/>
+          </pattern>
+          <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+            <stop offset="0" stop-color="#ffd166" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- ground -->
+        <path class="stroke" d="M8 262H352"/>
+        <path d="M8 262 l-6 8 M28 262 l-6 8 M48 262 l-6 8 M68 262 l-6 8 M88 262 l-6 8 M108 262 l-6 8 M128 262 l-6 8 M148 262 l-6 8 M168 262 l-6 8 M188 262 l-6 8 M208 262 l-6 8 M228 262 l-6 8 M248 262 l-6 8 M268 262 l-6 8 M288 262 l-6 8 M308 262 l-6 8 M328 262 l-6 8 M348 262 l-6 8" stroke="rgba(214,232,255,.45)" stroke-width="1"/>
+        <!-- light -->
+        <ellipse id="glowEl" class="lamp-glow" cx="180" cy="190" rx="120" ry="90" fill="url(#glow)"/>
+        <!-- roof + beam drawn by script -->
+        <g id="roofG">
+        <path id="roof" class="stroke" d=""/>
+        <path id="beam" class="stroke" d="" stroke-width="3"/>
+        <g id="lampG">
+          <line id="cord" x1="180" y1="110" x2="180" y2="138" stroke="var(--line)" stroke-width="1.5"/>
+          <path id="shade" class="stroke" d=""/>
+          <circle id="bulb" class="bulb" cx="180" cy="146" r="4"/>
+          <circle id="lampHit" class="lamphit" cx="180" cy="140" r="18" role="button" tabindex="0" aria-label="Lamp. Tap to try turning it on."/>
+        </g>
+        </g>
+        <!-- the person -->
+        <g id="person" class="person">
+          <circle id="head" cx="180" cy="196" r="9" class="stroke"/>
+          <circle id="eyeL" cx="177" cy="194" r="1.1" fill="var(--line)"/>
+          <circle id="eyeR" cx="183" cy="194" r="1.1" fill="var(--line)"/>
+          <path id="mouth" class="stroke" stroke-width="1.4" d=""/>
+          <path id="torso" class="stroke" d="M180 205 V236"/>
+          <path id="arms" class="stroke" d="M166 224 L180 212 L194 224"/>
+          <path id="legs" class="stroke" d="M171 262 L180 236 L189 262"/>
+        </g>
+        <!-- walls are built by script -->
+        <g id="walls"></g>
+      </svg>
+      <div class="status">
+        <span class="same" id="same">Same person.</span>
+        <span class="count" id="count">4 / 4 walls standing</span>
+      </div>
+      <p class="hint" id="hint">Tap a wall to take it out. Tap again to <b>rebuild</b> it.</p>
+    </div>
+    <div class="pull">But it's really a structure losing its load-bearing walls.</div>
   </section>
 
   <section class="step" id="s9">
