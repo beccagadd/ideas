@@ -70,6 +70,23 @@
   .spec .row b{color:var(--brass);letter-spacing:.08em;text-transform:uppercase;font-size:12px;}
   .spec .row p{margin:6px 0 0;font-family:var(--sans);font-size:15px;line-height:1.55;max-width:none;}
   .spec .row i{color:var(--dim);font-style:normal;}
+  /* little attachment diagrams: you on the left, someone else on the right */
+  .spec .row.att{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;}
+  .att svg{width:104px;height:auto;display:block;overflow:visible;}
+  @media (max-width:560px){.spec .row.att{grid-template-columns:1fr;gap:8px;} .att svg{width:132px;margin:4px 0 2px;}}
+  .att .v{fill:none;stroke:var(--line);stroke-width:1.6;}
+  .att .vo{fill:rgba(214,164,74,.18);stroke:var(--line);stroke-width:1.6;}
+  .att .rg{fill:none;stroke:var(--brass);stroke-width:1.5;}
+  .att .pp{stroke:var(--brass);stroke-width:4;stroke-linecap:round;}
+  .att .flow{stroke:var(--hot);stroke-width:1.6;stroke-dasharray:3 4;animation:attflow .8s linear infinite;}
+  @keyframes attflow{to{stroke-dashoffset:7}}
+  .att .away{animation:attaway 2.6s ease-in-out infinite;}
+  .att .near{animation:attnear 2.6s ease-in-out infinite;}
+  @keyframes attaway{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+  @keyframes attnear{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+  .att .torn{animation:atttorn 1.4s ease-in-out infinite;}
+  @keyframes atttorn{0%,100%{transform:translateX(0)}25%{transform:translateX(9px)}75%{transform:translateX(-8px)}}
+  @media (prefers-reduced-motion:reduce){.att .flow,.att .away,.att .near,.att .torn{animation:none;}}
 
   /* ---------- the machine ---------- */
   .rig{margin:24px 0 8px;border:1.5px solid rgba(239,233,221,.5);border-radius:8px;background:var(--panel);padding:14px 12px 14px;position:relative;}
@@ -304,14 +321,14 @@ a, button, summary, [role="button"], [tabindex="0"] { cursor: url("data:image/sv
   <section class="step" id="s5">
     <div class="num">06</div>
     <h2>Attachment is architecture</h2>
-    <p>Attachment styles get described as personalities. They're builds: what a machine looks like after it formed under a particular kind of tension.</p>
+    <p>Attachment styles get described as personalities. They're really the ways a pattern handles tension, shaped by the conditions it formed in.</p>
     <div class="spec">
-      <div class="row"><b>Anxious</b><p>Structure that lives outside. <i>Stability is outsourced to another person, so any distance registers as self-collapse.</i></p></div>
-      <div class="row"><b>Avoidant</b><p>Fragile structure, rigid boundaries. <i>Closeness adds tension the structure can't bear, so everyone is kept at a distance.</i></p></div>
-      <div class="row"><b>Disorganized</b><p>No stable strategy. <i>Closeness both regulates the tension and causes it, so the machine reaches and retreats at the same time.</i></p></div>
-      <div class="row"><b>Secure</b><p>Internal structure, flexible boundaries. <i>Tension gets internalized instead of outsourced, so it can withstand closeness without collapsing and be alone without falling apart.</i></p></div>
+      <div class="row att"><svg viewBox="0 0 80 50" aria-hidden="true"><rect class="v" x="6" y="16" width="22" height="24" rx="8"/><line class="pp" x1="28" y1="28" x2="52" y2="28"/><line class="flow" x1="30" y1="28" x2="50" y2="28"/><rect class="vo" x="52" y="16" width="22" height="24" rx="8"/><rect class="rg" x="56" y="20" width="14" height="16" rx="5"/></svg><div><b>Anxious</b><p>Structure that lives outside. <i>Stability is outsourced to another person, so any distance registers as self-collapse.</i></p></div></div>
+      <div class="row att"><svg viewBox="0 0 80 50" aria-hidden="true"><g class="away"><rect x="6" y="16" width="22" height="24" rx="8" fill="none" stroke="var(--line)" stroke-width="3.4"/></g><g class="near"><rect class="vo" x="52" y="16" width="22" height="24" rx="8"/><rect class="rg" x="56" y="20" width="14" height="16" rx="5"/></g></svg><div><b>Avoidant</b><p>Fragile structure, rigid boundaries. <i>Closeness adds tension the structure can't bear, so everyone is kept at a distance.</i></p></div></div>
+      <div class="row att"><svg viewBox="0 0 80 50" aria-hidden="true"><g class="torn"><rect class="v" x="14" y="16" width="22" height="24" rx="8"/></g><rect class="vo" x="52" y="16" width="22" height="24" rx="8"/><rect class="rg" x="56" y="20" width="14" height="16" rx="5"/></svg><div><b>Disorganized</b><p>No stable strategy. <i>Closeness both regulates the tension and causes it, so the machine reaches and retreats at the same time.</i></p></div></div>
+      <div class="row att"><svg viewBox="0 0 80 50" aria-hidden="true"><rect class="vo" x="6" y="16" width="22" height="24" rx="8"/><rect class="rg" x="10" y="20" width="14" height="16" rx="5"/><line class="pp" x1="28" y1="28" x2="52" y2="28"/><rect class="vo" x="52" y="16" width="22" height="24" rx="8"/><rect class="rg" x="56" y="20" width="14" height="16" rx="5"/></svg><div><b>Secure</b><p>Internal structure, flexible boundaries. <i>Tension gets internalized instead of outsourced, so it can withstand closeness without collapsing and be alone without falling apart.</i></p></div></div>
     </div>
-    <div class="pull">Attachment styles aren't personalities. They're builds.</div>
+    <div class="pull">Attachment styles aren't personalities. They're learned responses to tension.</div>
   </section>
 
 
