@@ -190,6 +190,7 @@ figure { margin: 0; }
 .lp-num.good { color: var(--accent); }
 .lp-num.bad { color: var(--warn); }
 .lp-num.hid { color: var(--line); }
+.lp-note { opacity: 0.75; font-style: italic; }
 .lp-arrow { font-size: 1rem; margin-left: 0.2rem; }
 .chart .l-act-real { stroke: var(--accent); stroke-width: 2.5; fill: none; }
 .chart .lp-rep.real { stroke: var(--ink); opacity: 0.55; }
@@ -1083,7 +1084,6 @@ html.is-sheet-open { overflow: hidden; }
     approval: { rep: [62, 96, 120, 136, 146, 151], act: [62, 78, 80, 66, 44, 24] },
     reality:  { rep: [62, 100, 124, 140, 150, 155], act: [62, 99, 123, 139, 149, 154] }
   };
-  var cap = fig.querySelector('figcaption').outerHTML;
   fig.innerHTML =
     '<p class="label">Loss function</p>' +
     '<div class="lp-top dial">' +
@@ -1105,14 +1105,14 @@ html.is-sheet-open { overflow: hidden; }
       '<div class="lp-stat"><span class="readout mono">Reported error</span><span class="lp-num" data-r="rep">67%</span></div>' +
       '<div class="lp-stat"><span class="readout mono">Distance from reality</span><span class="lp-num" data-r="act">67%</span></div>' +
     '</div>' +
-    '<p class="hint" aria-live="polite">Pick what the model is scored against, then train it.</p>' + cap;
+    '<p class="hint"><span class="lp-msg" aria-live="polite"></span> <span class="lp-note">Illustrative, not measured data.</span></p>';
 
   var btns = fig.querySelectorAll('.lp-top [data-t]');
   var train = fig.querySelector('.lp-train');
   var rep = fig.querySelector('.lp-rep'), act = fig.querySelector('.lp-act');
   var tRep = fig.querySelector('.lp-trep'), tAct = fig.querySelector('.lp-tact');
   var nRep = fig.querySelector('[data-r="rep"]'), nAct = fig.querySelector('[data-r="act"]');
-  var hint = fig.querySelector('.hint');
+  var hint = fig.querySelector('.lp-msg');
   var target = 'approval', running = false, raf = 0;
 
   function pct(y) { return Math.round((160 - y) / 146 * 100); }
@@ -1173,7 +1173,7 @@ html.is-sheet-open { overflow: hidden; }
         if (k < 1) { raf = requestAnimationFrame(step); return; }
         tRep.setAttribute('class', 't-warn'); tRep.setAttribute('y', '146'); tRep.textContent = 'reported';
         tAct.setAttribute('class', 't-warn'); tAct.textContent = 'actual';
-        hint.textContent = 'The reported error fell the whole time. It was getting better at being approved of, and further from the truth.';
+        hint.textContent = 'The reported error fell because it was getting better at being approved of, while it moved further from the truth.';
       }
       raf = requestAnimationFrame(step);
     }, reduce ? 0 : 650);
