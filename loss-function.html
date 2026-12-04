@@ -177,6 +177,25 @@ figure { margin: 0; }
 .chart .t-muted { fill: var(--muted); }
 .chart .t-accent { fill: var(--accent); }
 .chart .t-warn { fill: var(--warn); }
+/* playable loss function */
+.lp-top { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; padding: 0.1rem; }
+.lp-top .lbl { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 0.2rem; }
+.lp-train { font-weight: 600; background: var(--ink) !important; color: var(--paper) !important; }
+.lp-train[disabled] { opacity: 0.55; }
+.lp-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+.lp-stat { padding: 0.6rem 0.3rem 0.3rem; display: flex; flex-direction: column; gap: 0.1rem; }
+.lp-stat + .lp-stat { border-left: 1px solid var(--line); padding-left: 0.8rem; }
+.lp-stat .readout { color: var(--muted); font-size: 0.7rem; }
+.lp-num { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.lp-num.good { color: var(--accent); }
+.lp-num.bad { color: var(--warn); }
+.lp-num.hid { color: var(--line); }
+.lp-arrow { font-size: 1rem; margin-left: 0.2rem; }
+.chart .l-act-real { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.chart .lp-rep.real { stroke: var(--ink); opacity: 0.55; }
+.chart .lp-reveal { animation: lpflash 0.9s ease-out 1; }
+@keyframes lpflash { 0% { stroke-width: 6; } 100% { stroke-width: 2.5; } }
+
 figcaption { font-size: 0.9rem; color: var(--muted); padding: 0.4rem 0.3rem 0; }
 
 .close { border-top: 1px solid var(--ink); padding-top: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -438,7 +457,7 @@ html.is-sheet-open { overflow: hidden; }
       <p>Coherence enables better decisions. Better decisions enable structure. Structure creates capacity. Capacity makes further action possible. This is a fundamental source of AI's value.</p>
       <p>But if millions of people depend on AI to interpret reality, the organizations controlling those systems acquire extraordinary influence over what people believe. A model optimized for agreement, commercial interests, or engagement may preserve the very distortions it was supposed to help people escape.</p>
     </div>
-    <figure class="panel chart">
+    <figure class="panel chart" id="lossplay">
       <p class="label">Loss function</p>
       <svg viewBox="0 0 320 190" role="img" aria-label="Illustrative chart. A model trained against reality shows its error falling. A model trained against approval reports the same falling error, while its real distance from reality rises.">
         <path class="axis" d="M24 14 V160 H306"/>
@@ -1052,5 +1071,135 @@ html.is-sheet-open { overflow: hidden; }
 <script data-goatcounter="https://rebeccagadd.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script>try{var k='arguments-seen',a=JSON.parse(sessionStorage.getItem(k)||'[]');if(a.indexOf('loss-function')<0){a.push('loss-function');sessionStorage.setItem(k,JSON.stringify(a));}}catch(e){}</script>
+
+<script>
+(function () {
+  /* the loss function chart, playable: pick a target, train, and see what the error was really measuring */
+  var fig = document.getElementById('lossplay');
+  if (!fig) { return; }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var X = [24, 80, 136, 192, 248, 300];
+  var DATA = {
+    approval: { rep: [62, 96, 120, 136, 146, 151], act: [62, 78, 80, 66, 44, 24] },
+    reality:  { rep: [62, 100, 124, 140, 150, 155], act: [62, 99, 123, 139, 149, 154] }
+  };
+  var cap = fig.querySelector('figcaption').outerHTML;
+  fig.innerHTML =
+    '<p class="label">Loss function</p>' +
+    '<div class="lp-top dial">' +
+      '<span class="lbl">Train it on</span>' +
+      '<button type="button" class="btn" data-t="approval" aria-pressed="true">Approval</button>' +
+      '<button type="button" class="btn is-true" data-t="reality" aria-pressed="false">Reality</button>' +
+      '<button type="button" class="btn lp-train">&#9654; Train</button>' +
+    '</div>' +
+    '<svg viewBox="0 0 320 190" role="img" aria-label="Loss function chart">' +
+      '<path class="axis" d="M24 14 V160 H306"/>' +
+      '<text x="24" y="10" class="t-muted">error</text>' +
+      '<text x="306" y="174" text-anchor="end" class="t-muted">training</text>' +
+      '<path class="lp-act" d=""/>' +
+      '<path class="l-report lp-rep" d=""/>' +
+      '<text class="lp-tact" x="300" y="18" text-anchor="end"></text>' +
+      '<text class="lp-trep" x="300" y="146" text-anchor="end"></text>' +
+    '</svg>' +
+    '<div class="lp-stats">' +
+      '<div class="lp-stat"><span class="readout mono">Reported error</span><span class="lp-num" data-r="rep">67%</span></div>' +
+      '<div class="lp-stat"><span class="readout mono">Distance from reality</span><span class="lp-num" data-r="act">67%</span></div>' +
+    '</div>' +
+    '<p class="hint" aria-live="polite">Pick what the model is scored against, then train it.</p>' + cap;
+
+  var btns = fig.querySelectorAll('.lp-top [data-t]');
+  var train = fig.querySelector('.lp-train');
+  var rep = fig.querySelector('.lp-rep'), act = fig.querySelector('.lp-act');
+  var tRep = fig.querySelector('.lp-trep'), tAct = fig.querySelector('.lp-tact');
+  var nRep = fig.querySelector('[data-r="rep"]'), nAct = fig.querySelector('[data-r="act"]');
+  var hint = fig.querySelector('.hint');
+  var target = 'approval', running = false, raf = 0;
+
+  function pct(y) { return Math.round((160 - y) / 146 * 100); }
+  function pts(ys, t) {
+    var span = t * (X.length - 1), k = Math.floor(span), f = span - k, out = [];
+    for (var i = 0; i <= k && i < X.length; i++) { out.push([X[i], ys[i]]); }
+    if (k < X.length - 1) { out.push([X[k] + (X[k + 1] - X[k]) * f, ys[k] + (ys[k + 1] - ys[k]) * f]); }
+    return out;
+  }
+  function d(p) { return p.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' '); }
+  function last(p) { return p[p.length - 1][1]; }
+
+  function setNum(el, v, cls) {
+    el.className = 'lp-num' + (cls ? ' ' + cls : '');
+    el.textContent = v;
+  }
+  function reset() {
+    cancelAnimationFrame(raf); running = false; train.disabled = false;
+    train.innerHTML = '&#9654; Train';
+    rep.setAttribute('d', ''); act.setAttribute('d', '');
+    act.setAttribute('class', 'lp-act ' + (target === 'reality' ? 'l-act-real' : 'l-gap'));
+    rep.setAttribute('class', 'l-report lp-rep' + (target === 'reality' ? ' real' : ''));
+    tRep.textContent = ''; tAct.textContent = '';
+    setNum(nRep, '67%'); setNum(nAct, '67%');
+    hint.textContent = 'Pick what the model is scored against, then train it.';
+  }
+  function frame(t) {
+    var D = DATA[target];
+    var pr = pts(D.rep, t);
+    rep.setAttribute('d', d(pr));
+    setNum(nRep, pct(last(pr)) + '%', t > 0.15 ? 'good' : '');
+    if (target === 'reality') {
+      var pa = pts(D.act, t);
+      act.setAttribute('d', d(pa));
+      setNum(nAct, pct(last(pa)) + '%', t > 0.15 ? 'good' : '');
+    } else {
+      setNum(nAct, '??', 'hid');
+    }
+  }
+  function finish() {
+    var D = DATA[target];
+    running = false; train.disabled = false; train.innerHTML = '&#8634; Train again';
+    if (target === 'reality') {
+      tRep.setAttribute('class', 't-accent'); tRep.setAttribute('y', '128'); tRep.textContent = 'reported = actual';
+      hint.textContent = 'Scored against reality, the error it reports is the error it has.';
+      return;
+    }
+    hint.textContent = 'Looks great. Now check what it was actually learning…';
+    setTimeout(function () {
+      var t0 = null, ms = reduce ? 1 : 900;
+      act.classList.add('lp-reveal');
+      function step(now) {
+        if (t0 === null) { t0 = now; }
+        var k = Math.min(1, (now - t0) / ms);
+        var pa = pts(D.act, k);
+        act.setAttribute('d', d(pa));
+        setNum(nAct, pct(last(pa)) + '%', 'bad');
+        if (k < 1) { raf = requestAnimationFrame(step); return; }
+        tRep.setAttribute('class', 't-warn'); tRep.setAttribute('y', '146'); tRep.textContent = 'reported';
+        tAct.setAttribute('class', 't-warn'); tAct.textContent = 'actual';
+        hint.textContent = 'The reported error fell the whole time. It was getting better at being approved of, and further from the truth.';
+      }
+      raf = requestAnimationFrame(step);
+    }, reduce ? 0 : 650);
+  }
+  function run() {
+    reset(); running = true; train.disabled = true; train.textContent = 'Training…';
+    hint.textContent = target === 'approval' ? 'Training against approval…' : 'Training against reality…';
+    var t0 = null, ms = reduce ? 1 : 2400;
+    function step(now) {
+      if (t0 === null) { t0 = now; }
+      var k = Math.min(1, (now - t0) / ms);
+      frame(k);
+      if (k < 1) { raf = requestAnimationFrame(step); } else { finish(); }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener('click', function () {
+      target = b.getAttribute('data-t');
+      Array.prototype.forEach.call(btns, function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      reset();
+    });
+  });
+  train.addEventListener('click', function () { if (!running) { run(); } });
+  reset();
+})();
+</script>
 </body>
 </html>
