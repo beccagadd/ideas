@@ -129,6 +129,10 @@
   .status button{font:inherit;color:var(--muted);background:none;border:0;cursor:pointer;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;}
   @media (max-width:420px){ .controls button{font-size:10px;letter-spacing:.02em;} .rig .corner{font-size:9.5px;letter-spacing:.06em;} }
 
+  /* ---------- the pipe: brass, straight down each section, an elbow at every break ---------- */
+  .pipe{position:relative;padding-left:72px;}
+  .pipesvg{position:absolute;left:0;top:0;width:58px;height:100%;overflow:visible;pointer-events:none;}
+  @media (max-width:560px){ .pipe{padding-left:50px;} .pipesvg{width:42px;} }
   details.receipts{border-top:1px solid rgba(239,233,221,.22);border-bottom:1px solid rgba(239,233,221,.22);margin:56px 0 40px;}
   details.receipts summary{cursor:pointer;list-style:none;padding:18px 2px;font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;}
   details.receipts summary::-webkit-details-marker{display:none;}
@@ -181,6 +185,8 @@ a, button, summary, [role="button"], [tabindex="0"] { cursor: url("data:image/sv
     </svg>
   </header>
 
+  <div class="pipe">
+    <svg class="pipesvg" id="pipesvg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
   <section class="step" id="s1">
     <div class="num">01</div>
     <h2>Underneath the story</h2>
@@ -331,6 +337,8 @@ a, button, summary, [role="button"], [tabindex="0"] { cursor: url("data:image/sv
     <p>A fragile machine is predictable. It has to mask, project, outsource, or avoid, because those are the only moves its structure allows. A coherent identity has more options. It can hold tension without reacting, think before acting, and choose.</p>
     <p class="final">Identity is the pattern that holds under tension. <span>Agency is the freedom created by a coherent pattern.</span></p>
   </section>
+
+  </div>
 
   <details class="receipts">
     <summary>Receipts</summary>
@@ -542,6 +550,47 @@ a, button, summary, [role="button"], [tabindex="0"] { cursor: url("data:image/sv
 (function(){var v=document.getElementById('valve');if(!v)return;
   function go(){v.classList.remove('turn');void v.getBoundingClientRect();v.classList.add('turn');}
   v.addEventListener('click',go);v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+})();
+</script>
+
+<script>
+/* draws the pipe: an elbow into 01, one straight run down the page, a T branch out to every section number, an elbow out at the end */
+(function(){
+  var wrap=document.querySelector('.pipe'),svg=document.getElementById('pipesvg');if(!wrap||!svg)return;
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+  function pipe(d,W){
+    el('path',{d:d,fill:'none',stroke:'rgba(239,233,221,.75)','stroke-width':W+3.5,'stroke-linejoin':'round'});
+    el('path',{d:d,fill:'none',stroke:'var(--brass)','stroke-width':W,'stroke-linejoin':'round'});
+    el('path',{d:d,fill:'none',stroke:'rgba(255,236,190,.5)','stroke-width':W*.26,'stroke-linejoin':'round'});
+  }
+  function flange(x,y,W,vertical){
+    var L=W+9,T=small()?4.5:5.5;
+    el('rect',vertical?{x:x-T/2,y:y-L/2,width:T,height:L,rx:1.2}:{x:x-L/2,y:y-T/2,width:L,height:T,rx:1.2}).setAttribute('style','fill:var(--hot);stroke:rgba(239,233,221,.75);stroke-width:1.2');
+  }
+  function small(){return window.innerWidth<=560;}
+  function build(){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var sm=small(), A=sm?9:13, B=sm?38:54, R=sm?13:19, W=sm?9:12;
+    var wr=wrap.getBoundingClientRect(), H=wrap.offsetHeight;
+    var ys=[].map.call(wrap.querySelectorAll('.step h2'),function(n){var r=n.getBoundingClientRect(),lh=parseFloat(getComputedStyle(n).lineHeight)||r.height;return r.top-wr.top+Math.min(lh,r.height)/2;});
+    if(!ys.length)return;
+    var y0=ys[0], yEnd=H-14;
+    svg.setAttribute('viewBox','0 0 '+(sm?42:58)+' '+H);
+    /* main run: in from 01, down, out at the end */
+    pipe('M'+B+' '+y0+' L'+(A+R)+' '+y0+' Q'+A+' '+y0+' '+A+' '+(y0+R)+' L'+A+' '+(yEnd-R)+' Q'+A+' '+yEnd+' '+(A+R)+' '+yEnd+' L'+B+' '+yEnd,W);
+    /* T branches out to each later section */
+    ys.slice(1).forEach(function(y){pipe('M'+A+' '+y+' L'+B+' '+y,W);});
+    /* couplings: a collar on the run at each T, a flange at every open end */
+    var G=sm?13:18;
+    ys.slice(1).forEach(function(y){flange(B,y,W,true);});
+    /* elbows: a flange on the open end and a coupling just past each bend */
+    flange(B,y0,W,true);flange(A,y0+R+G,W,false);
+    flange(B,yEnd,W,true);flange(A,yEnd-R-G,W,false);
+  }
+  build();window.addEventListener('load',build);window.addEventListener('resize',build);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+  if('ResizeObserver' in window)new ResizeObserver(function(){build();}).observe(wrap);
 })();
 </script>
 
