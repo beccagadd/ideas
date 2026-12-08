@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreams. · Becca Gadd</title>
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><g transform='rotate(12 13 13)'><path d='M20.5 6.5 C23 4.5 25 5 25.5 5.5 C24.5 7.5 23 8.2 21.5 8.5 C23 9.5 23.4 11 23.2 12 C20.8 11.8 19.4 10.6 18.8 9.2 Z' fill='%237fae84' stroke='%235e8f64' stroke-width='0.9'/><path d='M13 5.6 C6.8 5.6 2.4 10 2.6 14.6 C2.8 19.6 8 24 13 24 C18 24 22.4 19 22.4 14 C22.4 9.4 18.4 5.6 13 5.6 Z' fill='%23e6332f' stroke='%23b2211e' stroke-width='1.2'/><g fill='%23fdf3c9'><circle cx='8.4' cy='11.4' r='1.1'/><circle cx='13.4' cy='9.8' r='1.1'/><circle cx='17.8' cy='12.2' r='1.1'/><circle cx='6.9' cy='16.2' r='1.1'/><circle cx='11.6' cy='14.6' r='1.1'/><circle cx='16.2' cy='16.8' r='1.1'/><circle cx='10.2' cy='19.6' r='1.1'/><circle cx='14.6' cy='20.6' r='1.1'/></g></g></svg>">
+  <meta name="description" content="A dream log. Written down on waking.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dreams.">
+  <meta property="og:description" content="A dream log. Written down on waking.">
+  <meta property="og:url" content="https://beccagadd.io/dreams.html">
+  <meta property="og:image" content="https://beccagadd.io/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --ink:#171114; --night:#1d1520; --paper:#fbf8f3; --accent:#e6332f;
+    --pink:#f9cddd; --pinkdeep:#e07ba4; --muted:#b79fad; --rule:#4a3644;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
+    background:var(--night); color:var(--paper);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px;}
+  .wavy-pink{height:8px;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="8" viewBox="0 0 24 8"><path d="M0 4 Q6 0 12 4 T24 4" fill="none" stroke="%23f9cddd" stroke-width="2.4"/></svg>');background-repeat:repeat-x;background-size:24px 8px;}
+  .wavy-red{height:8px;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="8" viewBox="0 0 24 8"><path d="M0 4 Q6 0 12 4 T24 4" fill="none" stroke="%23e6332f" stroke-width="2.4"/></svg>');background-repeat:repeat-x;background-size:24px 8px;}
+
+  header{background:var(--ink);padding:38px 0 30px;position:relative;overflow:hidden;}
+  .back{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);text-decoration:none;font-weight:700;}
+  .back:hover{color:var(--pinkdeep);}
+  .eyebrow{margin-top:22px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+  h1{font-size:clamp(48px,10vw,96px);font-weight:800;letter-spacing:-.025em;line-height:.95;margin-top:14px;color:var(--pink);}
+  h1 .dot{color:var(--accent);}
+  .sub{margin-top:16px;font-size:18px;color:var(--muted);max-width:56ch;}
+  .moon{position:absolute;right:max(28px,6%);top:34px;width:min(120px,24vw);height:auto;}
+  .star{animation:tw 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box;}
+  .star:nth-of-type(2n){animation-delay:1.1s} .star:nth-of-type(3n){animation-delay:2s}
+  @keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+  @media (prefers-reduced-motion: reduce){.star{animation:none;opacity:.8}}
+
+  .indexhead{display:flex;justify-content:space-between;align-items:baseline;padding:34px 0 10px;}
+  .indexhead h2{font-size:14px;letter-spacing:.2em;text-transform:uppercase;}
+  .indexhead .count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+  ol.registry{list-style:none;padding-top:10px;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="8" viewBox="0 0 24 8"><path d="M0 4 Q6 0 12 4 T24 4" fill="none" stroke="%23f9cddd" stroke-width="2.4"/></svg>');background-repeat:repeat-x;background-position:top;background-size:24px 8px;}
+  ol.registry li{padding-bottom:8px;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="6" viewBox="0 0 18 6"><path d="M0 3 Q4.5 0 9 3 T18 3" fill="none" stroke="%236b4f60" stroke-width="1.6"/></svg>');background-repeat:repeat-x;background-position:bottom;background-size:18px 6px;}
+  ol.registry li:last-child{background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="8" viewBox="0 0 24 8"><path d="M0 4 Q6 0 12 4 T24 4" fill="none" stroke="%23f9cddd" stroke-width="2.4"/></svg>');background-size:24px 8px;padding-bottom:14px;}
+
+  .entry{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:baseline;padding:24px 0;list-style:none;}
+  .entry::-webkit-details-marker{display:none;}
+  summary.entry:focus-visible{outline:3px solid var(--accent);outline-offset:4px;}
+  .eno{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);}
+  .etitle{display:block;font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.015em;line-height:1.1;transition:color .12s ease;}
+  summary.entry:hover .etitle, details[open] .etitle{color:var(--pink);}
+  .ethesis{display:block;margin-top:8px;font-size:16px;color:var(--muted);max-width:56ch;}
+  .edate{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);border:2px solid var(--rule);border-radius:12px;padding:8px 14px 7px;white-space:nowrap;}
+  details[open] .edate{border-color:var(--pinkdeep);}
+  .dbody{padding:2px 0 26px 82px;max-width:calc(62ch + 82px);}
+  .dbody p{margin-bottom:14px;font-size:17px;color:#efe4e9;}
+  .dbody p:last-child{margin-bottom:0;}
+  @media (max-width:560px){
+    .entry{grid-template-columns:44px 1fr;}
+    .edate{grid-column:2;justify-self:start;margin-top:14px;}
+    .eno{font-size:20px;}
+    .dbody{padding-left:0;}
+    .moon{width:64px;top:22px;right:18px;}
+    .eyebrow{max-width:24ch;}
+  }
+
+  .rules{padding:40px 0;}
+  .rules h2{font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;}
+  .rules ul{list-style:none;max-width:62ch;}
+  .rules li{padding:12px 0 16px;display:flex;gap:16px;align-items:baseline;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="6" viewBox="0 0 18 6"><path d="M0 3 Q4.5 0 9 3 T18 3" fill="none" stroke="%236b4f60" stroke-width="1.6"/></svg>');background-repeat:repeat-x;background-position:bottom;background-size:18px 6px;}
+  .rules li:last-child{background-image:none;}
+  .rules .rno{flex:0 0 auto;font-weight:800;color:var(--pinkdeep);font-variant-numeric:tabular-nums;}
+
+  footer{background:var(--ink);padding:34px 0 64px;}
+  footer p{color:#e9c9d6;font-size:15px;max-width:56ch;}
+  footer .sig{font-weight:800;color:var(--pink);font-size:17px;margin-bottom:10px;}
+  footer .heart{color:var(--accent);}
+  footer a{color:var(--pink);font-weight:700;text-decoration:none;}
+
+html { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-1%20-1%2028%2028%27%3E%3Cg%20transform%3D%27rotate%2812%2013%2013%29%27%3E%3Cpath%20d%3D%27M20.5%206.5%20C23%204.5%2025%205%2025.5%205.5%20C24.5%207.5%2023%208.2%2021.5%208.5%20C23%209.5%2023.4%2011%2023.2%2012%20C20.8%2011.8%2019.4%2010.6%2018.8%209.2%20Z%27%20fill%3D%27%237fae84%27%20stroke%3D%27%235e8f64%27%20stroke-width%3D%270.9%27/%3E%3Cpath%20d%3D%27M13%205.6%20C6.8%205.6%202.4%2010%202.6%2014.6%20C2.8%2019.6%208%2024%2013%2024%20C18%2024%2022.4%2019%2022.4%2014%20C22.4%209.4%2018.4%205.6%2013%205.6%20Z%27%20fill%3D%27%23e6332f%27%20stroke%3D%27%23b2211e%27%20stroke-width%3D%271.2%27/%3E%3Cg%20fill%3D%27%23fdf3c9%27%3E%3Ccircle%20cx%3D%278.4%27%20cy%3D%2711.4%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2713.4%27%20cy%3D%279.8%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2717.8%27%20cy%3D%2712.2%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%276.9%27%20cy%3D%2716.2%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2711.6%27%20cy%3D%2714.6%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2716.2%27%20cy%3D%2716.8%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2710.2%27%20cy%3D%2719.6%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2714.6%27%20cy%3D%2720.6%27%20r%3D%271.1%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 6 6, auto; }
+a, button, summary, [role="button"], [role="tab"], [tabindex="0"] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%27-1%20-1%2028%2028%27%3E%3Cg%20transform%3D%27rotate%28-18%2016%2016%29%27%3E%3Cg%20transform%3D%27rotate%2812%2013%2013%29%27%3E%3Cpath%20d%3D%27M20.5%206.5%20C23%204.5%2025%205%2025.5%205.5%20C24.5%207.5%2023%208.2%2021.5%208.5%20C23%209.5%2023.4%2011%2023.2%2012%20C20.8%2011.8%2019.4%2010.6%2018.8%209.2%20Z%27%20fill%3D%27%237fae84%27%20stroke%3D%27%235e8f64%27%20stroke-width%3D%270.9%27/%3E%3Cpath%20d%3D%27M13%205.6%20C6.8%205.6%202.4%2010%202.6%2014.6%20C2.8%2019.6%208%2024%2013%2024%20C18%2024%2022.4%2019%2022.4%2014%20C22.4%209.4%2018.4%205.6%2013%205.6%20Z%27%20fill%3D%27%23e6332f%27%20stroke%3D%27%23b2211e%27%20stroke-width%3D%271.2%27/%3E%3Cg%20fill%3D%27%23fdf3c9%27%3E%3Ccircle%20cx%3D%278.4%27%20cy%3D%2711.4%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2713.4%27%20cy%3D%279.8%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2717.8%27%20cy%3D%2712.2%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%276.9%27%20cy%3D%2716.2%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2711.6%27%20cy%3D%2714.6%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2716.2%27%20cy%3D%2716.8%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2710.2%27%20cy%3D%2719.6%27%20r%3D%271.1%27/%3E%3Ccircle%20cx%3D%2714.6%27%20cy%3D%2720.6%27%20r%3D%271.1%27/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 6 6, pointer !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Arguments</a>
+    <div class="eyebrow">A dream log · Written down on waking</div>
+    <h1>Dreams<span class="dot">.</span></h1>
+    <p class="sub">This is where I keep what happens at night.</p>
+  </div>
+  <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M78 14 A46 46 0 1 0 106 78 A36 36 0 0 1 78 14 Z" fill="#f9cddd" stroke="#e07ba4" stroke-width="2.4" stroke-linejoin="round"/>
+    <g fill="#fdf3c9"><circle class="star" cx="96" cy="26" r="2.6"/><circle class="star" cx="110" cy="50" r="1.8"/><circle class="star" cx="88" cy="48" r="1.6"/><circle class="star" cx="14" cy="18" r="2"/><circle class="star" cx="104" cy="100" r="2.2"/></g>
+  </svg>
+</header>
+<div class="wavy-pink" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <div class="indexhead">
+    <h2>The Log</h2>
+    <span class="count" id="count"></span>
+  </div>
+
+  <ol class="registry" id="registry">
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">01</span>
+          <span>
+            <span class="etitle">Camera Roll</span>
+            <span class="ethesis">A landlord, a break-in, and my phone.</span>
+          </span>
+          <span class="edate">Undated</span>
+        </summary>
+        <div class="dbody"><p>My landlord broke into my house, got into my phone, and sent himself all of my nudes.</p><p>A man I had been talking to was in the dream too. He went to the landlord's house, and the two of them looked at them together.</p></div>
+      </details>
+    </li>
+
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">02</span>
+          <span>
+            <span class="etitle">Under Arrest</span>
+            <span class="ethesis">Arrested without knowing why, and unable to stay awake to find out.</span>
+          </span>
+          <span class="edate">February 18, 2026</span>
+        </summary>
+        <div class="dbody"><p>I was being arrested and I didn't know why. I felt like I had been drugged. I was fighting to stay conscious because I wanted to understand what was happening and follow the story, but I couldn't keep myself awake.</p><p>Being awake felt stable. Falling asleep felt like being pulled back into something that was still going on. I wanted to go back in and find out what it was.</p></div>
+      </details>
+    </li>
+
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">03</span>
+          <span>
+            <span class="etitle">Dripping Upstairs</span>
+            <span class="ethesis">A house where somebody died, and what was in the sink.</span>
+          </span>
+          <span class="edate">May 26, 2026</span>
+        </summary>
+        <div class="dbody"><p>My mother suddenly died.</p><p>Then I was in a house where somebody had died. My point of view had shifted. I may have been a man, or a detective, looking into the house.</p><p>I noticed something dripping, so I went upstairs. There was a bed covered in blood, and a headless body in the sink.</p><p>Somewhere in it was the line: I'm not crazy, I'm just mad.</p></div>
+      </details>
+    </li>
+
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">04</span>
+          <span>
+            <span class="etitle">It's Starting</span>
+            <span class="ethesis">Society begins to collapse, and I try to get my family out before anyone else notices.</span>
+          </span>
+          <span class="edate">May 26, 2026</span>
+        </summary>
+        <div class="dbody"><p>Society was starting to collapse, maybe because AI had taken people's jobs and broken the economy. My mom had seen it coming and had emergency kits and supplies ready.</p><p>A strange, aggressive person showed up at the door, and there was another one outside. Something about how they were acting made me realize: it's starting. It was about to get dangerous, and we needed to leave before everybody else figured out what was happening. I told my family, we gotta go now.</p><p>I started organizing everyone, my mom, my dad and my sister, and working out what each person needed to bring: basic clothes and underwear, toiletries, first aid, the supplies my mom had prepared, and three work laptops. Civilization was collapsing and I was still worried about losing my job. I thought about going to my grandparents' house because it was more remote. I thought I might have to leave my cat behind.</p><p>I knew people would soon be competing for resources. I wondered how long until somebody stole everything we had. I remember thinking: nobody's gonna fucking cooperate. This is gonna be bad.</p></div>
+      </details>
+    </li>
+
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">05</span>
+          <span>
+            <span class="etitle">Rinse Repeat</span>
+            <span class="ethesis">Twenty showers, one floral towel, a squishy puzzle, and shampoo I keep finding and losing.</span>
+          </span>
+          <span class="edate">June 19, 2026</span>
+        </summary>
+        <div class="dbody"><p>I was inside an enormous, strange building that was a school, a library and an office all at once. People were working at desks and in cubicles, and scattered through the building were about twenty makeshift personal showers.</p><p>All I was trying to do was take a shower and wash my hair, but I couldn't find shampoo. I had short-term memory loss, like it was built into how the dream worked. I'd go into somebody's shower, find something, leave, and forget which shower I had just been in. I was carrying a floral towel, and the towel was somehow a clue to which shower had been mine.</p><p>I kept ending up back at the same problem, announcing, "I still haven't showered." I was aware the whole time of how ridiculous it was, and I kept doing it anyway. That's why I kept laughing. By about the twelfth attempt I was hysterical, and people were asking if I was okay.</p><p>My mom was helping me find my way around. Instead of taking me straight there, she took me the long way, through the front of the office, still in my towel, past a bunch of men working at their desks. They looked at me as I went by. I thought it was extraordinarily funny.</p><p>All through the dream, people kept bringing me things they had made or wanted to show me: artwork, arcade games, strange objects, elaborate projects. I was something of an observer. They would present a thing and I would look it over and react.</p><p>A man named Clive gave me a kind of totem. It showed a blonde version of Clive above two darker figures. I tried to work out who the other two were and started guessing names: Tim, Bob, Clove, Chad. They turned out to be Clive's shadow versions. The totem was different versions of him.</p><p>Another man had made a puzzle workbook, like something out of Highlights, except enormous. It rolled up into a square about a foot across and unrolled to many feet long, and the whole thing was gelatinous. I touched it and said, "Oh my God, it's squishy."</p><p>At another point I had enormous tangles in my hair. A man brought out a big pair of scissors to cut them out. I said, absolutely fucking not. I got two huge wads of tangled hair out myself, like giant fuzzballs, and dropped both of them in his lap. He said, "What the fuck?" I rolled away in an office chair.</p><p>Eventually my hair was wet. I went back to where everyone was working and stood in front of a giant industrial fan to dry it, hair blowing like a chaotic shampoo commercial. I was still laughing.</p></div>
+      </details>
+    </li>
+
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">06</span>
+          <span>
+            <span class="etitle">Front Seat</span>
+            <span class="ethesis">A hotel, an approval desk, a gauntlet of cells, and a roller coaster that runs off the roof.</span>
+          </span>
+          <span class="edate">June 21, 2026</span>
+        </summary>
+        <div class="dbody"><p>I was in a hotel, and I had to go down to a lower floor to get approval for an app I was trying to download. In the dream it was AutoCAD, but it was really a music creation app. The approval came from a hotel guard, and you were supposed to hand over an explicit photo of your body. The guards were letting us take a blurry picture of ourselves instead, and then they'd approve it and skip the rest.</p><p>The lower level was full of bros and chads having dick-measuring contests. I was the only woman down there. A man I know was down there too, but he wasn't doing any of that. We got into the elevator together.</p><p>We still had to get past all the other guys. Somewhere in there it became a train, and the guys were in what were almost prison cells. As we passed they threw things at us, food and whatever else. He was sort of protecting me. Then somebody threw up on me, and I stood there shaking, in shock. I was done. I just wanted to go back to my apartment.</p><p>Instead we came out on the roof. There was a roller coaster that ran off the edge of the building, and the dream ended with us strapped to the very front of it, like the front of a train, speeding through the night. I was in front, a girl was behind me, and he was behind her. "You're Alive" by Illenium was playing. We were laughing and having a good time, all speed.</p><p>Then the girl leaned a little too far to the right and her face was torn off by a metal pipe. We were covered in blood. I looked back at him in horror, and then his face went too.</p></div>
+      </details>
+    </li>
+
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">07</span>
+          <span>
+            <span class="etitle">Outstretched Arm</span>
+            <span class="ethesis">Eyelash extensions, a collapsing water park, and a friend who reaches out without a word.</span>
+          </span>
+          <span class="edate">June 22, 2026</span>
+        </summary>
+        <div class="dbody"><p>I had gotten eyelash extensions and felt so pretty that I cried.</p><p>Then someone was cutting me, again and again, and it hurt. They blamed the way I was moving instead of taking responsibility for hurting me. I refused to manage their feelings about it.</p><p>At another point I was being carried out with my belongings: my mattress, my stuffed animals, my books.</p><p>Then I was in a water park, and the machinery was collapsing. I was caught in it, and it kept pulling me to the left, where I was going to be cut apart. I was about to die and I was calm as fuck.</p><p>A friend of mine was there. He didn't say anything. He stretched out his arm like Zeus, and I understood right away that I was supposed to jump to him. I jumped, and he caught me before the machinery could. He hurt his thumb doing it.</p><p>Afterward he said, "I don't think I would have done that for anyone else." He rested on my stomach while I brushed his hair.</p></div>
+      </details>
+    </li>
+
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">08</span>
+          <span>
+            <span class="etitle">Unopened Room</span>
+            <span class="ethesis">A bedroom I had never gone into, and what was on the walls.</span>
+          </span>
+          <span class="edate">December 4, 2026</span>
+        </summary>
+        <div class="dbody"><p>I was living with a man I know. He was leaving for some reason, maybe going off to college. We lived in the same house and had never even kissed. We were basically ignoring each other.</p><p>There was a room in the house that had been set aside as my bedroom. In all the time I had lived there, I had never gone in. Because he was ignoring me, I decided to go in and lie down.</p><p>The room had been decorated. On the bed were balloons with a band that said Happy Valentine's Day. Across the upper part of the wall were printouts of the sweet and encouraging things I had said to him, like "Your mission will align, it'll work out." He had been collecting them.</p><p>And there were letters. He had been writing to me every day, the whole time we seemed to be ignoring each other. One said, you're my dream girl.</p><p>I started crying and asked him when he had put it all up. He said, "Yesterday."</p></div>
+      </details>
+    </li>
+
+    <li>
+      <details class="dream">
+        <summary class="entry">
+          <span class="eno">09</span>
+          <span>
+            <span class="etitle">On Call</span>
+            <span class="ethesis">A friends trip that is an aquarium that is a mall, and a backpack I can't put down.</span>
+          </span>
+          <span class="edate">December 8, 2026</span>
+        </summary>
+        <div class="dbody"><p>I was on a trip with friends. We were unpacking and getting the snacks out when a friend from high school handed me a protein box and said he knew I liked them. It wasn't quite the right one, but I thanked him and ate it.</p><p>Then I realized we were in an aquarium. I looked down and I was dressed as Elsa. My mom had put me in the costume because she thought it would match the place, blue on blue, and I hadn't noticed until that moment. It was Halloween. The aquarium had little pop-up shops all through it, selling trinkets. Then it was a mall, and we kept moving between the two.</p><p>A man was pulling his dog around a corner. The dog's foot caught on the corner and he kept yanking. The dog was yelping. I told him the dog's foot was hurt, and he said, he's fine. He didn't see anything wrong with it. I explained that when a dog is stuck you lean down and pick him up. You don't pull, because he could be caught on something.</p><p>By then the dog had passed out from the pain. I had an aspirin, so I asked someone what the dosage was and split the pill. I gave the dog his half, left the rest with the man, and told him to carry the dog around for a few days.</p><p>We wandered the mall, shopping, and my friends kept walking ahead and leaving me behind. I kept losing them, so I started designing a system to track them. Then I found them. We went into a store full of skimpy clothes. I saw some I kind of wanted, but another girl took the last ones. One of my friends said, don't watch me, I'm going to try on a dress for an event.</p><p>The whole time I was carrying a backpack, because I work in AI and I need to be available in case there's an outage. I was carrying so many things, everywhere I went. People said: everyone is carrying other people's loads. We have to stop carrying so many things.</p><p>The hospital came last. A man I know was there, telling me about his career as an engineer and the things he'd worked on. Someone nearby was being given CO2, and he explained why: they smoked a lot, and it helped their fingers, which would fall off otherwise.</p></div>
+      </details>
+    </li>
+
+  </ol>
+
+  <section class="rules">
+    <h2>Rules of the Log</h2>
+    <ul>
+      <li><span class="rno">1</span><span>One dream per entry.</span></li>
+      <li><span class="rno">2</span><span>Written down as it happened.</span></li>
+    </ul>
+  </section>
+
+</div>
+
+<div class="wavy-red" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <p class="sig">This log will grow at the speed of sleep. <span class="heart">♥</span></p>
+    <p style="margin-top:18px;"><a href="index.html">Back to the arguments &rarr;</a></p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var n=document.querySelectorAll('#registry > li').length;
+    document.getElementById('count').textContent = n + (n===1?' dream':' dreams') + ' logged';
+  })();
+</script>
+<script data-goatcounter="https://beccagadd.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+  // second GoatCounter site (rebeccagadd): count.js only reports to the first data-goatcounter tag,
+  // so mirror the same pageview to the second site once it has loaded.
+  (function(){
+    var sent=false, tries=0;
+    function send(){
+      if(sent) return true;
+      if(!window.goatcounter || !window.goatcounter.url) return false;
+      if('visibilityState' in document && document.visibilityState!=='visible') return false;
+      var u=window.goatcounter.url();
+      sent=true;
+      if(!u) return true;
+      u=u.replace('//beccagadd.goatcounter.com/','//rebeccagadd.goatcounter.com/');
+      try{ if(navigator.sendBeacon){ navigator.sendBeacon(u); } else { new Image().src=u; } }catch(e){}
+      return true;
+    }
+    var t=setInterval(function(){ if(send() || ++tries>600) clearInterval(t); },100);
+    document.addEventListener('visibilitychange', send);
+  })();
+</script>
+</body>
+</html>
